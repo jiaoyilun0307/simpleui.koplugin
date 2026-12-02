@@ -16085,3 +16085,21 @@ msgstr "{start_day2} {start_month_short} – {end_day2} {end_month_short} {end_y
 
 msgid "Started %s"
 msgstr "Started %s"
+
+msgid "%1, reversed"
+msgstr "%1, reversed"
+
+msgid "Arrange collections"
+msgstr "[待翻译] Arrange collections"
+
+msgid "Folders mixed"
+msgstr "[待翻译] Folders mixed"
+
+msgid "Reverse"
+msgstr "[待翻译] Reverse"
+
+msgid "With Fast Book Closing on, the notice only shows when the Home Screen has to be rebuilt."
+msgstr "With Fast Book Closing on, the notice only shows when the Home Screen has to be rebuilt."
+
+msgid "recently opened"
+msgstr "recently opened"
