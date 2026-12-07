@@ -16115,3 +16115,6 @@ msgstr "No custom quotes found. Add a .lua file to koreader/settings/simpleui/su
 
 msgid "Place .lua files in koreader/settings/simpleui/sui_quotes"
 msgstr "Place .lua files in koreader/settings/simpleui/sui_quotes"
+
+msgid "WORD_CLOCK_UNITS_FIRST"
+msgstr "WORD_CLOCK_UNITS_FIRST"
