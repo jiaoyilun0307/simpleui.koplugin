@@ -16118,3 +16118,30 @@ msgstr "Place .lua files in koreader/settings/simpleui/sui_quotes"
 
 msgid "WORD_CLOCK_UNITS_FIRST"
 msgstr "WORD_CLOCK_UNITS_FIRST"
+
+msgid "Choose a book"
+msgstr "[待翻译] Choose a book"
+
+msgid "Choose cover image…"
+msgstr "正在Choose cover image…"
+
+msgid "Could not copy the image to this folder."
+msgstr "Could not copy the image to this folder."
+
+msgid "Hidden folders"
+msgstr "[待翻译] Hidden folders"
+
+msgid "Hide folder from history"
+msgstr "[待翻译] Hide folder from history"
+
+msgid "Remove cover image"
+msgstr "[待翻译] Remove cover image"
+
+msgid "Remove this folder's cover image?"
+msgstr "Remove this folder's cover image?"
+
+msgid "Search all subfolders"
+msgstr "[待翻译] Search all subfolders"
+
+msgid "Show folder in history"
+msgstr "[待翻译] Show folder in history"
