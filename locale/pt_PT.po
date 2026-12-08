@@ -41,8 +41,17 @@ msgstr "Navegação, capas e pastas"
 msgid "Captions"
 msgstr "Legendas"
 
+msgid "Choose a book"
+msgstr "Escolher um livro"
+
+msgid "Choose cover image…"
+msgstr "Escolher imagem da capa…"
+
 msgid "Colors, fonts and icons"
 msgstr "Cores, tipos de letra e ícones"
+
+msgid "Could not copy the image to this folder."
+msgstr "Não foi possível copiar a imagem para esta pasta."
 
 msgid "Covers in List View"
 msgstr "Capas na Vista de Lista"
@@ -148,8 +157,17 @@ msgstr "Progresso e Detalhes"
 msgid "Progress in List"
 msgstr "Progresso na Lista"
 
+msgid "Remove cover image"
+msgstr "Remover imagem da capa"
+
+msgid "Remove this folder's cover image?"
+msgstr "Remover a imagem da capa desta pasta?"
+
 msgid "Reverse Sorting"
 msgstr "Inverter Ordenação"
+
+msgid "Search all subfolders"
+msgstr "Pesquisar em todas as subpastas"
 
 msgid "Series in List"
 msgstr "Séries na Lista"
@@ -3860,6 +3878,10 @@ msgstr "Oculto"
 msgid "Hidden books"
 msgstr "Livros ocultos"
 
+#: features/sui_source_menu.lua:153
+msgid "Hidden folders"
+msgstr "Pastas ocultas"
+
 #: features/library/sui_finished_books.lua:66
 msgid "Hide"
 msgstr "Ocultar"
@@ -3888,6 +3910,10 @@ msgstr "Ocultar Sublinhado de Seleção"
 #: screens/sui_menu.lua:1001
 msgid "Hide Wi-Fi Icon When Off"
 msgstr "Ocultar Ícone Wi-Fi Quando Desligado"
+
+#: features/library/sui_history_patches.lua:51
+msgid "Hide folder from history"
+msgstr "Ocultar pasta do histórico"
 
 #: features/sui_menu_hide.lua:617
 msgid ""
@@ -8082,6 +8108,10 @@ msgstr "Mostrar novamente todos os itens de menu ocultos?"
 #: modules/module_recent.lua:50
 msgid "Show finished books"
 msgstr "Mostrar livros terminados"
+
+#: features/library/sui_history_patches.lua:51
+msgid "Show folder in history"
+msgstr "Mostrar pasta no histórico"
 
 #: modules/reading_stats/module_reading_stats.lua:1748
 msgid "Show icons"
