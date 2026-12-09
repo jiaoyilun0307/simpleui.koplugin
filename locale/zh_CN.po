@@ -16273,3 +16273,27 @@ msgstr "[待翻译] Search all subfolders"
 
 msgid "Show folder in history"
 msgstr "[待翻译] Show folder in history"
+
+msgid "Hide Shell Scripts"
+msgstr "Hide Shell Scripts"
+
+msgid "Leaves .sh files, such as the KOReader launcher on Kindle, out of the library folders."
+msgstr "Leaves .sh files, such as the KOReader launcher on Kindle, out of the library folders."
+
+msgid "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the library, history or collections.\nAlways active when Navpager is selected."
+msgstr "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the library, history or collections.\nAlways active when Navpager is selected."
+
+msgid "Shows the Calibre tags of each book."
+msgstr "Shows the Calibre tags of each book."
+
+msgid "Shows the current and total pages (e.g. 3/12) in the title bar when browsing the library, history or collections."
+msgstr "Shows the current and total pages (e.g. 3/12) in the title bar when browsing the library, history or collections."
+
+msgid "Tags in List"
+msgstr "Tags in List"
+
+msgid "Tap to update"
+msgstr "[待翻译] Tap to update"
+
+msgid "Update available: %s"
+msgstr "Update available: %s"
