@@ -82,7 +82,12 @@
 --                             Screen reappears; must be cheap (no DB).
 --                             true = changed in place, "rebuild" = the page
 --                             must be rebuilt
---   During both calls ctx carries the module's own col_w, grow_h, text_alpha,
+--   M.onActionStates(content, ctx) → true | false | "rebuild"
+--                             sync, while the screen is shown, after a quick
+--                             action may have changed state (on/off, icon,
+--                             label); same returns as onResume. Only for
+--                             modules that also declare onResume.
+--   During these calls ctx carries the module's own col_w, grow_h, text_alpha,
 --   ink and palette, as during its build.
 --   M.refreshNow(screen)     modules with their own refresh timer (clock)
 --   M.static = true          never changes once built
@@ -144,7 +149,7 @@
 --       Registry.register(MyModule)           -- already-loaded table
 --       -- or Registry.register("myplugin/module_foo")  -- require-able path
 --   end
---   -- On plugin teardown:
+--   -- To remove it:
 --   if Registry then Registry.unregister("myplugin_foo_id") end
 --
 -- NOTE: module_header is intentionally absent — it has been split into

@@ -514,6 +514,21 @@ local function _displaceScreen(ctx)
     end
 end
 
+-- ── close: main menu ─────────────────────────────────────────────────────────
+
+-- KOReader's main menu (the container of a TouchMenu) is closing: a menu item
+-- may have switched what a quick action shows (e.g. the SSH server), so the
+-- states are refreshed once it is gone. Never consumes the call.
+local function _interceptMenuClose(widget)
+    local menu = type(widget) == "table" and widget[1]
+    if type(menu) == "table" and menu.tab_item_table and menu.close_callback then
+        UIManager:nextTick(function()
+            require("features/sui_quickactions").refreshStates()
+        end)
+    end
+    return false
+end
+
 -- ── close: navbar restore ───────────────────────────────────────────────────
 
 local function _wasNavbarInjected(widget)
@@ -886,6 +901,10 @@ local function registerWindowSteps()
         intercept = NativeWidgets.interceptClose,
     }
     WindowHooks.register{
+        id = "menu_close", point = CLOSE, order = close.MENU_CLOSE,
+        intercept = _interceptMenuClose,
+    }
+    WindowHooks.register{
         id = "navbar_restore", point = CLOSE, order = close.NAVBAR_RESTORE,
         match = _wasNavbarInjected, before = _restoreNavbarTab,
     }
@@ -919,10 +938,6 @@ end
 
 function M.install(plugin)
     M.patchWindowHooks(plugin)
-end
-
-function M.uninstall(plugin)
-    WindowHooks.uninstall(plugin)
 end
 
 return M

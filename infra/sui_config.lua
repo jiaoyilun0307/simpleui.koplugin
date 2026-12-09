@@ -167,7 +167,7 @@ function M.nextCustomQAId()          return _QA_lazy().nextCustomQAId()         
 -- 3. Topbar & Tab Configurations
 -- ===========================================================================
 
-M.TOPBAR_ITEMS = { "clock", "wifi", "bluetooth", "brightness", "battery", "disk", "ram", "custom_text" }
+M.TOPBAR_ITEMS = { "clock", "wifi", "bluetooth", "brightness", "warmth", "battery", "disk", "ram", "custom_text" }
 
 -- TOPBAR_ITEMS filtered to what this device can actually display.
 function M.getAvailableTopbarItems()
@@ -185,6 +185,10 @@ function M.getAvailableTopbarItems()
             else
                 list[#list + 1] = k
             end
+        elseif k == "warmth" then
+            if require("device"):hasNaturalLight() then
+                list[#list + 1] = k
+            end
         else
             list[#list + 1] = k
         end
@@ -200,6 +204,7 @@ function M.TOPBAR_ITEM_LABEL(k)
             wifi        = _("WiFi"),
             bluetooth   = _("Bluetooth"),
             brightness  = _("Brightness"),
+            warmth      = _("Warmth"),
             battery     = _("Battery"),
             disk        = _("Disk Usage"),
             ram         = _("RAM Usage"),
@@ -3355,16 +3360,6 @@ function M.applyFirstRunLibraryDefaults()
         end
         if fm.coverbrowser then fm.coverbrowser:setupFileManagerDisplayMode(MODE) end
     end)
-end
-
-function M.reset()
-    _tabs_cache, _navbar_mode_cache = nil, nil
-    local Wifi = package.loaded["infra/sui_wifi"]
-    if Wifi then Wifi.reset() end
-    M.cover_extraction_pending, M._cover_extract_queue, M._cover_extract_pending, M._cover_extract_specs = false, {}, {}, {}
-    _Device, _NetworkMgr, _has_home_key, _topbar_item_labels, _SQ3, _lfs_mod, _BookInfoManager, _topbar_cfg_menu_cache, _ReadCollection = nil, nil, nil, nil, nil, nil, nil, nil, nil
-    _QA_lazy().clearQAKeyCache()
-    M.clearCoverCache()
 end
 
 return M

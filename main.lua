@@ -24,12 +24,11 @@ local FMPatches    = require("infra/patches/sui_filemanager_patches")
 local CoverTransition = require("features/sui_cover_transition")
 local HookState    = require("infra/sui_hook_state")
 local WindowHooks  = require("infra/sui_window_hooks")
-local Memory       = require("infra/sui_memory")
 local Text         = require("infra/sui_text")
 local SUISettings  = require("infra/sui_store")
 
 -- Installer of the settings menu builders, loaded on first use by
--- _ensureMenus and dropped on teardown so a hot update loads the new one.
+-- _ensureMenus.
 local _menu_installer
 
 -- Hook state of the statistics sync patch on ReaderStatistics.
@@ -38,46 +37,15 @@ local STATS_SYNC_STATE = "_simpleui_stats_sync"
 -- ---------------------------------------------------------------------------
 -- ReaderStatistics class-table accessor
 -- ---------------------------------------------------------------------------
--- KOReader loads plugins via dofile(), not require(), so the statistics plugin
--- is never registered in package.loaded under a predictable key. The path also
--- differs between platforms (Kobo: relative "plugins/…", Linux deb/Android:
--- absolute path under /usr/lib/koreader or the data dir). We try every known
--- strategy in order and cache the result so subsequent calls are free.
-local _rs_module_cache  -- nil = not yet resolved, false = not available
-
+-- The class table PluginLoader loaded and instantiates, so a patch on it
+-- reaches every live ReaderStatistics instance. nil when the statistics
+-- plugin is disabled or missing.
 local function _requireStatistics()
-    if _rs_module_cache ~= nil then return _rs_module_cache or nil end
-
-    -- 1. Check package.loaded for any key containing "statistics.koplugin".
-    --    On Kobo the key is "plugins/statistics.koplugin/main"; on other
-    --    platforms it may differ, so we scan all loaded modules.
-    for key, m in pairs(package.loaded) do
-        if type(key) == "string" and key:find("statistics.koplugin", 1, true) then
-            _rs_module_cache = m
-            return m
-        end
+    local ok, PluginLoader = pcall(require, "pluginloader")
+    if not (ok and PluginLoader) then return nil end
+    for _i, plugin in ipairs(PluginLoader.enabled_plugins or {}) do
+        if plugin.name == "statistics" then return plugin end
     end
-
-    -- 2. Scan package.path for a statistics.koplugin directory and dofile it,
-    --    exactly as PluginLoader does. This works on all platforms because
-    --    PluginLoader:loadPlugins() already added every plugin root to
-    --    package.path before SimpleUI:init() runs.
-    for path_entry in package.path:gmatch("[^;]+") do
-        -- path_entry looks like "/some/dir/statistics.koplugin/?.lua"
-        local plugin_root = path_entry:match("^(.*statistics%.koplugin)/")
-        if plugin_root then
-            local mainfile = plugin_root .. "/main.lua"
-            local ok, m = pcall(dofile, mainfile)
-            if ok and m then
-                _rs_module_cache = m
-                return m
-            end
-        end
-    end
-
-    -- Not available (statistics plugin disabled or not installed).
-    _rs_module_cache = false
-    return nil
 end
 
 local SimpleUIPlugin = WidgetContainer:new{
@@ -186,13 +154,7 @@ function SimpleUIPlugin:init()
         local p_root = src:match("^@?(.+)/[^/]+$")
         if p_root then
             local ok, meta = pcall(dofile, p_root .. "/_meta.lua")
-            if ok and type(meta) == "table" and meta.name == "simpleui" then
-                current_version = meta.version
-            end
-        end
-        if not current_version then
-            local meta_ok, meta = pcall(require, "_meta")
-            if meta_ok and type(meta) == "table" and meta.name == "simpleui" then
+            if ok and type(meta) == "table" then
                 current_version = meta.version
             end
         end
@@ -297,10 +259,6 @@ function SimpleUIPlugin:init()
             Config.setBookCloseTarget(Config.BOOK_CLOSE_TARGET.HOMESCREEN)
             Config.applyFirstRunLibraryDefaults()
         end
-        logger.info("simpleui[diag]: init first_run=", _sui_first_run,
-            "onboarding_done=", SUISettings:get("simpleui_onboarding_done"),
-            "start_with=", G_reader_settings:readSetting("start_with"),
-            "has_document=", self.ui and self.ui.document ~= nil)
 
         if SUISettings:nilOrTrue("simpleui_enabled") then
             Patches.installAll(self)
@@ -360,7 +318,7 @@ function SimpleUIPlugin:init()
                 -- mirroring what close_dialog_callback does natively.
                 local ok_fs, FS = pcall(require, "apps/filemanager/filemanagerfilesearcher")
                 if ok_fs and FS then
-                    FMPatches.patchFileSearcherHold(self)
+                    FMPatches.patchFileSearcherHold()
 
                     -- Register the TBR row_func on the FileSearcher class.
                     -- Note: row_func here accepts an optional 4th arg (close_cb)
@@ -524,7 +482,7 @@ function SimpleUIPlugin:init()
             do
                 local RS = _requireStatistics()
                 local state = RS and RS.onSyncBookStats
-                    and HookState.acquire(RS, STATS_SYNC_STATE, self)
+                    and HookState.acquire(RS, STATS_SYNC_STATE)
                 if state then
                     local orig_onSyncBookStats = RS.onSyncBookStats
                     HookState.add(state, RS, "onSyncBookStats", function(self_rs, ...)
@@ -734,71 +692,6 @@ function SimpleUIPlugin:onCloseWidget()
     end
 end
 
--- Removes the file-dialog button `id` from the file manager and from the
--- file searcher's shared button table, keeping that table's index consistent.
-local function _removeFileDialogButton(id, FM, FS)
-    if FM and FM.instance and FM.instance.removeFileDialogButtons then
-        pcall(function() FM.instance:removeFileDialogButtons(id) end)
-    end
-    local buttons = FS and FS.file_dialog_added_buttons
-    local idx = buttons and buttons.index and buttons.index[id]
-    if not idx then return end
-    pcall(function()
-        table.remove(buttons, idx)
-        buttons.index[id] = nil
-        for other, i in pairs(buttons.index) do
-            if i > idx then buttons.index[other] = i - 1 end
-        end
-        if #buttons == 0 then FS.file_dialog_added_buttons = nil end
-    end)
-end
-
-function SimpleUIPlugin:onTeardown()
-    -- Flush the plugin settings store so any in-memory writes are persisted
-    -- before the plugin is unloaded or KOReader exits.
-    SUISettings:flush()
-    if self._stats_prewarm then
-        UIManager:unschedule(self._stats_prewarm)
-        self._stats_prewarm = nil
-    end
-    if self._topbar_timer then
-        UIManager:unschedule(self._topbar_timer)
-        self._topbar_timer = nil
-    end
-    Patches.teardownAll(self)
-    -- Hand the UI font slots back to the system font before the module cache
-    -- is cleared.
-    local style = package.loaded["features/sui_style"]
-    if style and style.restoreUIFont then pcall(style.restoreUIFont) end
-    pcall(function() QSBar.uninstall() end)
-    I18n.uninstall()
-    -- Give modules with internal caches and scheduled work a chance to
-    -- release them before their package.loaded entry is cleared, so the GC
-    -- can collect the old tables right away.
-    Memory.reset()
-    local FM = package.loaded["apps/filemanager/filemanager"]
-    local FS = package.loaded["apps/filemanager/filemanagerfilesearcher"]
-    for _, button_id in ipairs({ "sui_tbr", "sui_browse_author", "sui_book_stats" }) do
-        _removeFileDialogButton(button_id, FM, FS)
-    end
-    -- Evict all plugin modules from the Lua module cache so that a hot update
-    -- (files replaced on disk without restarting KOReader) picks up new code
-    -- on the next plugin load, instead of reusing the old in-memory versions.
-    _menu_installer = nil
-    -- Restore ReaderStatistics:onSyncBookStats and clear any in-flight
-    -- stats-sync guard so a hot reload cannot leave openStatsDB blocked.
-    local RS = _requireStatistics()
-    if RS then HookState.release(RS, STATS_SYNC_STATE, self, true) end
-    local ok_cfg, Cfg = pcall(require, "infra/sui_config")
-    if ok_cfg and Cfg and Cfg.endStatsSyncGuard then
-        Cfg.endStatsSyncGuard()
-    end
-    require("infra/sui_paths").unloadModules()
-    -- Reclaim the unloaded plugin's heap and native buffers before the reader
-    -- starts allocating.
-    collectgarbage("collect")
-end
-
 -- ---------------------------------------------------------------------------
 -- System events
 -- ---------------------------------------------------------------------------
@@ -871,6 +764,12 @@ function SimpleUIPlugin:onSuspend()
     pcall(function() SUISettings:flush() end)
 end
 
+-- KOReader asks every widget to save on exit, before suspend and for USB
+-- mass storage: writes left in memory by setNoFlush go to disk here.
+function SimpleUIPlugin:onFlushSettings()
+    SUISettings:flushPending()
+end
+
 function SimpleUIPlugin:onResume()
     self._simpleui_suspended = false
     -- Time asleep is not reading time.
@@ -924,6 +823,8 @@ end
 
 -- Refreshes the bars and screens after wakeup, once nothing covers them.
 function SimpleUIPlugin:_resumeScreens(reader_active)
+    -- Actions may have changed state while asleep (Wi-Fi, servers).
+    Bottombar.refreshActionStates(self)
     if SUISettings:nilOrTrue("simpleui_topbar_enabled") then
         -- Small delay to let the wakeup transition finish before refreshing
         -- the topbar. Avoids a race with ScreenWidget:onResume() and

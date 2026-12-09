@@ -739,10 +739,6 @@ local function cancelWarmup(id)
     end
 end
 
-local function cancelAllWarmups()
-    for id in pairs(_warmup_steps) do cancelWarmup(id) end
-end
-
 -- Makes the cover `slot` shows, ready in its cache. `deck` is the build's
 -- context: { id, SH, pfx, bookData, show_badge, on_peeks, ... }.
 local function warmSlot(deck, slot)
@@ -953,13 +949,6 @@ for _i, elem in ipairs(SHOW_ELEMS) do
     M.setting_suffixes[#M.setting_suffixes + 1] = SETTING_SHOW_PREFIX .. elem
 end
 
-function M.reset()
-    cancelAllWarmups()
-    _SH = nil
-    BookStats.invalidate()
-    _tilt_cache:clear()
-end
-
 -- No-op: called from main.lua:onCloseDocument as a fallback when the closed
 -- book's md5 could not be resolved (the normal path is
 -- invalidateCacheForMd5, below). A full flush isn't needed here — every
@@ -1059,13 +1048,12 @@ local function build(id, w, ctx)
     local c = ctx.cfg and ctx.cfg[id]
     local source = c and c.source or getSource(id, pfx)
 
-    logger.dbg("coverdeck: build source=" .. tostring(source)
-        .. " current_fp=" .. tostring(ctx.current_fp)
-        .. " recent_fps=" .. tostring(ctx.recent_fps and #ctx.recent_fps or "nil"))
+    logger.dbg("coverdeck: build source=", source, "current_fp=", ctx.current_fp,
+        "recent_fps=", ctx.recent_fps and #ctx.recent_fps)
 
     local fps = getFps(source, ctx, showFinished(id, pfx))
     if not fps or #fps == 0 then
-        logger.dbg(string.format("coverdeck: no books found (source=%s)", tostring(source)))
+        logger.dbg("coverdeck: no books found, source=", source)
         if ctx.kbStops then ctx.kbStops(id, {}) end
         return _emptyPlaceholder(w, getHeight(id, ctx), ctx.text_alpha, ctx.ink)
     end
@@ -1888,7 +1876,5 @@ end
 function M.getSummary(inst_id, pfx)
     return sourceLabel(getSource(inst_id, pfx), _)
 end
-
-Memory.onReset(M.reset)
 
 return M

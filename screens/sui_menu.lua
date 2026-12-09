@@ -384,6 +384,19 @@ SimpleUIPlugin._buildMenus = function(self)
         }
     end
 
+    -- Forward-declare _reapplyAllTitlebars here so it is in scope for every
+    -- closure below that calls it (visibility toggles, arrange on_save, etc).
+    -- A closure captures only the locals in scope where it is defined.
+    local _reapplyAllTitlebars
+    _reapplyAllTitlebars = function()
+        local Titlebar = require("screens/sui_titlebar")
+        local FM = package.loaded["apps/filemanager/filemanager"]
+        local fm = FM and FM.instance
+        local stack = require("infra/sui_core").getWindowStack()
+        Titlebar.reapplyAll(fm, stack)
+        if fm then UIManager:setDirty(fm[1], "ui") end
+    end
+
     -- -----------------------------------------------------------------------
     -- Pagination bar menu builder
     -- -----------------------------------------------------------------------
@@ -581,8 +594,8 @@ SimpleUIPlugin._buildMenus = function(self)
         }
 
         -- ── Number of pages in the title bar ─────────────────────────────────
-        -- The page count lives in the title bar subtitle, which only the classic
-        -- style has.
+        -- The classic style shows the page count in the title bar subtitle;
+        -- the tabs style at the right end of its bar.
         local Titlebar = require("screens/sui_titlebar")
         if Titlebar.getStyle() == Titlebar.STYLE_CLASSIC then
             items[#items + 1] = {
@@ -590,11 +603,23 @@ SimpleUIPlugin._buildMenus = function(self)
                 checked_func = function()
                     return SUISettings:isTrue("simpleui_bar_pagination_show_subtitle")
                 end,
-                help_text    = _("Shows \"Page X of Y\" in the title bar subtitle when browsing the library, history or collections.\nNavpager enables this automatically.\nNot available when Navpager is active."),
+                help_text    = _("Shows \"Page X of Y\" in the title bar subtitle when browsing the library, history or collections.\nAlways active when Navpager is selected."),
                 callback     = function()
                     local on = SUISettings:isTrue("simpleui_bar_pagination_show_subtitle")
                     SUISettings:saveSetting("simpleui_bar_pagination_show_subtitle", not on)
                     plugin:_scheduleRebuild()
+                end,
+                keep_menu_open = true,
+            }
+        else
+            local page_id = Titlebar.PAGE_ID
+            items[#items + 1] = {
+                text         = _("Show Page Count in Title Bar"),
+                checked_func = function() return Titlebar.isItemVisible(page_id) end,
+                help_text    = _("Shows the current and total pages (e.g. 3/12) in the title bar when browsing the library, history or collections."),
+                callback     = function()
+                    Titlebar.setItemVisible(page_id, not Titlebar.isItemVisible(page_id))
+                    _reapplyAllTitlebars()
                 end,
                 keep_menu_open = true,
             }
@@ -1226,19 +1251,6 @@ SimpleUIPlugin._buildMenus = function(self)
     -- -----------------------------------------------------------------------
     -- Title Bar menu builder
     -- -----------------------------------------------------------------------
-
-    -- Forward-declare _reapplyAllTitlebars here so it is in scope for every
-    -- closure below that calls it (visibility toggles, arrange on_save, etc).
-    -- A closure captures only the locals in scope where it is defined.
-    local _reapplyAllTitlebars
-    _reapplyAllTitlebars = function()
-        local Titlebar = require("screens/sui_titlebar")
-        local FM = package.loaded["apps/filemanager/filemanager"]
-        local fm = FM and FM.instance
-        local stack = require("infra/sui_core").getWindowStack()
-        Titlebar.reapplyAll(fm, stack)
-        if fm then UIManager:setDirty(fm[1], "ui") end
-    end
 
     -- Builds a visibility toggle list for one context ("fm" or "sub").
     local function makeTitleBarItemsForCtx(ctx)
@@ -3137,6 +3149,9 @@ SimpleUIPlugin._buildMenus = function(self)
                                     and "series_in_separate_line" or nil)
                             end,
                             { help_text = _("Shows the series name and number of each book.") }),
+                        check(_("Tags in List"), FC.getListTags,
+                            function() FC.setListTags(not FC.getListTags()) end,
+                            { help_text = _("Shows the Calibre tags of each book.") }),
                     },
                 },
                 {
@@ -3270,6 +3285,19 @@ SimpleUIPlugin._buildMenus = function(self)
                     return {
                         makeSeriesGroupingItem(FC),
                         makeFinishedBooksItem(FC),
+                        {
+                            text           = _("Hide Shell Scripts"),
+                            help_text      = _("Leaves .sh files, such as the KOReader launcher on Kindle, out of the library folders."),
+                            keep_menu_open = true,
+                            checked_func   = function()
+                                return require("features/library/sui_hide_scripts_patches").isEnabled()
+                            end,
+                            callback       = function()
+                                local HideScripts = require("features/library/sui_hide_scripts_patches")
+                                HideScripts.setEnabled(not HideScripts.isEnabled())
+                                _refreshFC()
+                            end,
+                        },
                         {
                             text           = _("Show Uncategorized Books"),
                             help_text      = _("Lists books without an author, series or tag as a separate group in the Authors, Series and Tags views."),
@@ -4324,10 +4352,7 @@ SimpleUIPlugin._buildMenus = function(self)
     local function makeAboutMenuItems(ctx_menu)
         local _plugin_dir = require("infra/sui_paths").getPluginDirNoSlash()
         local ok, Meta = pcall(dofile, _plugin_dir .. "/_meta.lua")
-        if not ok or type(Meta) ~= "table" or Meta.name ~= "simpleui" then
-            local rok, rmeta = pcall(require, "_meta")
-            Meta = (rok and type(rmeta) == "table" and rmeta.name == "simpleui" and rmeta) or {}
-        end
+        if not ok or type(Meta) ~= "table" then Meta = {} end
         return {
             {
                 text           = string.format(_("Version: %s"), Meta.version or "?"),

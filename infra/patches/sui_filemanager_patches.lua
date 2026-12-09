@@ -34,7 +34,7 @@ local M = {}
 -- ---------------------------------------------------------------------------
 
 -- True after the first FM show on boot; prevents the homescreen auto-open
--- from firing more than once. Reset in M.uninstall so re-enable works cleanly.
+-- from firing more than once.
 local _hs_boot_done = false
 
 -- Navbar keyboard-focus state (D-pad devices only).
@@ -66,9 +66,9 @@ local FM_REINIT_STATE = "_simpleui_fm_reinit"
 -- Patches FileChooser on the class (not per instance) to shrink it to the
 -- content area and to flag external path changes. Installed when the file
 -- manager first lays itself out.
-local function _installFileChooserNavbar(owner)
+local function _installFileChooserNavbar()
     local FileChooser = require("ui/widget/filechooser")
-    local fc_state = HookState.acquire(FileChooser, FC_NAVBAR_STATE, owner)
+    local fc_state = HookState.acquire(FileChooser, FC_NAVBAR_STATE)
     if fc_state then
         local orig_fc_init         = FileChooser.init
         local orig_fc_changeToPath = FileChooser.changeToPath
@@ -143,9 +143,8 @@ function M.patchFileManagerClass(plugin)
     -- FrameContainer with COLOR_WHITE that nobody clears → wallpaper disappears.
     --
     -- The hook state lives on the FileManager class table so it survives FM instance
-    -- recreation.  teardownAll releases it so a full disable→enable cycle reinstalls
-    -- the wrapper cleanly.
-    local layout_state = HookState.acquire(FileManager, FM_LAYOUT_STATE, plugin)
+    -- recreation.
+    local layout_state = HookState.acquire(FileManager, FM_LAYOUT_STATE)
     local setup_already_patched = layout_state == nil
     -- orig_setupLayout is declared here (outer scope) so the setupLayout closure
     -- below can capture it even though both are inside the guard block.
@@ -244,7 +243,7 @@ function M.patchFileManagerClass(plugin)
             end
         end
 
-        _installFileChooserNavbar(plugin)
+        _installFileChooserNavbar()
 
         -- Patch FileManager.reinit so that external callers requesting a folder
         -- work correctly when the homescreen is on top.
@@ -260,7 +259,7 @@ function M.patchFileManagerClass(plugin)
         --   4. Set _sui_show_folder_pending so that the calling TouchMenu closing
         --      afterwards does not trigger another _doShowHS.
         -- When the homescreen is NOT open the call is a transparent pass-through.
-        local reinit_state = HookState.acquire(FileManager, FM_REINIT_STATE, plugin)
+        local reinit_state = HookState.acquire(FileManager, FM_REINIT_STATE)
         if reinit_state then
             local orig_reinit = FileManager.reinit
             FileManager.reinit = function(fm_self, path, focused_file)
@@ -450,7 +449,6 @@ function M.patchFileManagerClass(plugin)
             -- Note: we intentionally do NOT require the "homescreen" tab to be
             -- present in the navbar. "Start with Home Screen" is a launch
             -- behaviour, independent of whether the user has kept the tab.
-            logger.info("simpleui[diag]: first FM setupLayout start_with_hs=", isStartWithHS())
             if isStartWithHS() then
                 plugin.active_action      = "homescreen"
                 fm_self._hs_autoopen_pending = true
@@ -595,27 +593,30 @@ function M.patchFileManagerClass(plugin)
         -- Navbar keyboard focus (D-pad devices only).
         -- Pushes a transparent InputContainer that captures directional keys
         -- while the user navigates tabs, then pops itself on Press or Back.
-        local function _enterNavbarKbFocus(return_fn)
+        -- `idx` focuses that tab instead of the active one; `under_windows`
+        -- places the capture right above the bar's widget, below windows
+        -- opened over it since, so they keep the keys until they close.
+        local _enterNavbarKbFocus
+        _enterNavbarKbFocus = function(return_fn, idx, under_windows)
             if not Device:hasDPad() then return end
             if not SUISettings:nilOrTrue("simpleui_bar_enabled") then return end
             if _navbar_kb_capture then return end  -- already active
 
             _navbar_kb_return_fn = return_fn or false
 
-            -- Find the index of the currently active tab.
+            -- Focus `idx`, or the currently active tab.
             local tabs = Config.loadTabConfig()
-            _navbar_kb_idx = 1
-            for i, t in ipairs(tabs) do
-                if t == plugin.active_action then _navbar_kb_idx = i; break end
+            _navbar_kb_idx = idx or 1
+            if not idx then
+                for i, t in ipairs(tabs) do
+                    if t == plugin.active_action then _navbar_kb_idx = i; break end
+                end
             end
 
-            -- Draw the bar with a focus-border on the active tab.
+            -- Draw the bar with a focus-border on the focused tab.
             local target0 = Menus._getNavbarTarget(liveFM())
             if target0 then
-                Bottombar.replaceBar(target0,
-                    Bottombar.buildBarWidgetWithKeyFocus(plugin.active_action, tabs, _navbar_kb_idx),
-                    tabs)
-                UIManager:setDirty(target0, "ui")
+                Bottombar.setKeyFocus(target0, _navbar_kb_idx, plugin.active_action, tabs)
             end
 
             -- Build the transparent key-capture overlay.
@@ -632,10 +633,7 @@ function M.patchFileManagerClass(plugin)
                 _navbar_kb_idx = ((_navbar_kb_idx - 1 + delta + #t2) % #t2) + 1
                 local target2 = Menus._getNavbarTarget(liveFM())
                 if target2 then
-                    Bottombar.replaceBar(target2,
-                        Bottombar.buildBarWidgetWithKeyFocus(plugin.active_action, t2, _navbar_kb_idx),
-                        t2)
-                    UIManager:setDirty(target2, "ui")
+                    Bottombar.setKeyFocus(target2, _navbar_kb_idx, plugin.active_action, t2)
                 end
             end
 
@@ -646,9 +644,7 @@ function M.patchFileManagerClass(plugin)
                 local fm2     = liveFM()
                 local target2 = Menus._getNavbarTarget(fm2)
                 if target2 then
-                    local t2 = Config.loadTabConfig()
-                    Bottombar.replaceBar(target2, Bottombar.buildBarWidget(plugin.active_action, t2), t2)
-                    UIManager:setDirty(target2, "ui")
+                    Bottombar.setKeyFocus(target2, nil, plugin.active_action, Config.loadTabConfig())
                 end
                 -- Call the return callback, or restore focus to the file chooser.
                 local ret_fn = _navbar_kb_return_fn
@@ -679,21 +675,43 @@ function M.patchFileManagerClass(plugin)
             function capture:onNavbarKbRight() _moveNavbar(1);  return true end
             function capture:onNavbarKbUp()    _exitNavbarKb(); return true end
             function capture:onNavbarKbBack()  _exitNavbarKb(); return true end
+            -- The capture closes before the action runs: events the action
+            -- sends must reach the windows beneath it. A toggle runs in place,
+            -- so the focus comes back to its tab once it has run.
             function capture:onNavbarKbPress()
+                local idx, ret_fn = _navbar_kb_idx, _navbar_kb_return_fn
                 _navbar_kb_capture = nil
+                _navbar_kb_return_fn = nil
                 UIManager:close(capture)
                 local t2     = Config.loadTabConfig()
-                local action = t2[_navbar_kb_idx]
+                local action = t2[idx]
                 local fm2    = liveFM()
                 if action and fm2 then
                     local target = Menus._getNavbarTarget(fm2)
+                    if target then target._navbar_kb_idx = nil end
                     plugin:_activateAction(action, target, { from_bar = true })
+                    if target and require("features/sui_quickactions").getKind(action) == "toggle" then
+                        UIManager:scheduleIn(0, function()
+                            if Menus._getNavbarTarget(liveFM()) == target then
+                                _enterNavbarKbFocus(ret_fn, idx, true)
+                            end
+                        end)
+                    end
                 end
                 return true
             end
 
             _navbar_kb_capture = capture
             UIManager:show(capture)
+            if under_windows and target0 then
+                local stack = UIManager._window_stack
+                for i = #stack - 1, 1, -1 do
+                    if stack[i].widget == target0 then
+                        table.insert(stack, i + 1, table.remove(stack))
+                        break
+                    end
+                end
+            end
         end
 
         -- Expose for ScreenWidget:onScreenFocusDown.
@@ -762,7 +780,7 @@ end
 
 local STARTWITH_STATE = "_simpleui_startwith"
 
-function M.patchStartWithMenu(plugin)
+function M.patchStartWithMenu()
     local FileManagerMenu = package.loaded["apps/filemanager/filemanagermenu"]
     if not FileManagerMenu then
         local ok, m = pcall(require, "apps/filemanager/filemanagermenu")
@@ -771,7 +789,7 @@ function M.patchStartWithMenu(plugin)
     if not FileManagerMenu then return end
     local orig_fn = FileManagerMenu.getStartWithMenuTable
     if not orig_fn then return end
-    local state = HookState.acquire(FileManagerMenu, STARTWITH_STATE, plugin)
+    local state = HookState.acquire(FileManagerMenu, STARTWITH_STATE)
     if not state then return end
 
     HookState.add(state, FileManagerMenu, "getStartWithMenuTable", function(fmm_self)
@@ -815,14 +833,14 @@ end
 -- because the recursive call is `util.purgeDir(fullpath)` via the table,
 -- not a local upvalue.
 --
--- The patch is applied once and reversed in teardownAll.
+-- Installed once; later installs find it in place.
 -- ---------------------------------------------------------------------------
 local PURGEDIR_STATE = "_simpleui_purgedir"
 
-function M.patchPurgeDir(plugin)
+function M.patchPurgeDir()
     local ok, ffiUtil = pcall(require, "ffi/util")
     if not ok or not ffiUtil or not ffiUtil.purgeDir then return end
-    local state = HookState.acquire(ffiUtil, PURGEDIR_STATE, plugin)
+    local state = HookState.acquire(ffiUtil, PURGEDIR_STATE)
     if not state then return end
 
     local lfs = require("libs/libkoreader-lfs")
@@ -862,10 +880,10 @@ end
 -- ---------------------------------------------------------------------------
 local FS_HOLD_STATE = "_simpleui_filesearcher_hold"
 
-function M.patchFileSearcherHold(plugin)
+function M.patchFileSearcherHold()
     local ok, FS = pcall(require, "apps/filemanager/filemanagerfilesearcher")
     if not (ok and FS) then return end
-    local state = HookState.acquire(FS, FS_HOLD_STATE, plugin)
+    local state = HookState.acquire(FS, FS_HOLD_STATE)
     if not state then return end
 
     local orig_onMenuHold = FS.onMenuHold
@@ -907,44 +925,15 @@ M.installFileChooserNavbar = _installFileChooserNavbar
 
 -- Releases the file chooser hooks of the first layout. Returns true when they
 -- were installed.
-function M.uninstallNavbar(plugin)
+function M.uninstallNavbar()
     local FileChooser = package.loaded["ui/widget/filechooser"]
-    return FileChooser and HookState.release(FileChooser, FC_NAVBAR_STATE, plugin, true) or false
+    return FileChooser and HookState.release(FileChooser, FC_NAVBAR_STATE) or false
 end
 
 function M.install(plugin)
-    M.patchPurgeDir(plugin)
+    M.patchPurgeDir()
     M.patchFileManagerClass(plugin)
-    M.patchStartWithMenu(plugin)
-end
-
-function M.uninstall(plugin)
-    local FS = package.loaded["apps/filemanager/filemanagerfilesearcher"]
-    if FS then HookState.release(FS, FS_HOLD_STATE, plugin, true) end
-
-    local FileManagerMenu = package.loaded["apps/filemanager/filemanagermenu"]
-    if FileManagerMenu then HookState.release(FileManagerMenu, STARTWITH_STATE, plugin, true) end
-
-    local FileManager = package.loaded["apps/filemanager/filemanager"]
-    if FileManager then
-        HookState.release(FileManager, FM_REINIT_STATE, plugin, true)
-        if HookState.release(FileManager, FM_LAYOUT_STATE, plugin, true)
-                and FileManager._simpleui_gesture_priority_applied then
-            UI.unapplyGesturePriorityHandleEvent(FileManager)
-        end
-    end
-
-    local ffiUtil = package.loaded["ffi/util"]
-    if ffiUtil then HookState.release(ffiUtil, PURGEDIR_STATE, plugin, true) end
-
-    _hs_boot_done = false
-    if _navbar_kb_capture then
-        UIManager:close(_navbar_kb_capture)
-        _navbar_kb_capture = nil
-    end
-    _navbar_kb_idx       = 1
-    _navbar_kb_return_fn = nil
-    _enterNavbarKbFocus_fn = nil
+    M.patchStartWithMenu()
 end
 
 return M

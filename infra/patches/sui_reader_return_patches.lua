@@ -338,10 +338,10 @@ end
 -- ---------------------------------------------------------------------------
 local SHOW_COROUTINE_STATE = "_simpleui_show_coroutine"
 
-function M.patchReaderShowCoroutine(plugin)
+function M.patchReaderShowCoroutine()
     local ok, ReaderUI = pcall(require, "apps/reader/readerui")
     if not ok or not ReaderUI then return end
-    local state = HookState.acquire(ReaderUI, SHOW_COROUTINE_STATE, plugin)
+    local state = HookState.acquire(ReaderUI, SHOW_COROUTINE_STATE)
     if not state then return end
 
     local orig = ReaderUI.showReaderCoroutine
@@ -625,19 +625,20 @@ end
 -- delivers only to the top widget. Since the screen sits on top, events like
 -- ShowColl / ShowCollList / ProfileExecute are never received by the FM. Fix:
 -- temporarily sink the screen to the bottom of the window stack so the FM's
--- plugins receive sendEvent normally, then restore.
+-- plugins receive sendEvent normally, then restore. Afterwards the quick
+-- actions follow any state the action changed (e.g. a server switched).
 -- ---------------------------------------------------------------------------
 
 local DISPATCHER_STATE = "_simpleui_dispatcher"
 
-function M.patchDispatcher(plugin)
+function M.patchDispatcher()
     local ok, Dispatcher = pcall(require, "dispatcher")
     if not (ok and Dispatcher) then return end
-    local state = HookState.acquire(Dispatcher, DISPATCHER_STATE, plugin)
+    local state = HookState.acquire(Dispatcher, DISPATCHER_STATE)
     if state then
         local orig_execute = Dispatcher.execute
 
-        HookState.add(state, Dispatcher, "execute", function(self, settings, exec_props)
+        local function executeUnderScreen(self, settings, exec_props)
             local SE = liveEngine()
             if not SE then return orig_execute(self, settings, exec_props) end
 
@@ -682,6 +683,13 @@ function M.patchDispatcher(plugin)
             if not ok2 then
                 logger.warn("simpleui: Dispatcher:execute error:", err)
             end
+        end
+
+        HookState.add(state, Dispatcher, "execute", function(self, settings, exec_props)
+            local res = executeUnderScreen(self, settings, exec_props)
+            local QA = package.loaded["features/sui_quickactions"]
+            if QA then QA.afterDispatch(settings) end
+            return res
         end)
     end
 end
@@ -689,16 +697,8 @@ end
 M.showHSCold = _showHSCold
 
 function M.install(plugin)
-    M.patchDispatcher(plugin)
-    M.patchReaderShowCoroutine(plugin)
-end
-
-function M.uninstall(plugin)
-    local ReaderUI = package.loaded["apps/reader/readerui"]
-    if ReaderUI then HookState.release(ReaderUI, SHOW_COROUTINE_STATE, plugin, true) end
-
-    local Dispatcher = package.loaded["dispatcher"]
-    if Dispatcher then HookState.release(Dispatcher, DISPATCHER_STATE, plugin, true) end
+    M.patchDispatcher()
+    M.patchReaderShowCoroutine()
 end
 
 return M
