@@ -16297,3 +16297,129 @@ msgstr "[待翻译] Tap to update"
 
 msgid "Update available: %s"
 msgstr "Update available: %s"
+
+msgid "%d BOOK"
+msgstr "%d BOOK"
+
+msgid "(missing)"
+msgstr "(missing)"
+
+msgid "All books"
+msgstr "[待翻译] All books"
+
+msgid "Always shows the file size, whatever the sort order. Turned off, the sort order picks the detail shown."
+msgstr "Always shows the file size, whatever the sort order. Turned off, the sort order picks the detail shown."
+
+msgid "Author A–Z"
+msgstr "Author A–Z"
+
+msgid "Battery Icon"
+msgstr "Battery Icon"
+
+msgid "Battery Percentage"
+msgstr "Battery Percentage"
+
+msgid "COLLECTION"
+msgstr "COLLECTION"
+
+msgid "Calibre metadata search"
+msgstr "[待翻译] Calibre metadata search"
+
+msgid "Charge bar"
+msgstr "[待翻译] Charge bar"
+
+msgid "Collection order"
+msgstr "[待翻译] Collection order"
+
+msgid "Cover Stack"
+msgstr "Cover Stack"
+
+msgid "File Size in List"
+msgstr "File Size in List"
+
+msgid "File search"
+msgstr "[待翻译] File search"
+
+msgid "Last opened"
+msgstr "[待翻译] Last opened"
+
+msgid "Library search"
+msgstr "[待翻译] Library search"
+
+msgid "Long press to configure"
+msgstr "[待翻译] Long press to configure"
+
+msgid "More Books"
+msgstr "More Books"
+
+msgid "My Books"
+msgstr "My Books"
+
+msgid "Not configured"
+msgstr "[待翻译] Not configured"
+
+msgid "Number inside"
+msgstr "[待翻译] Number inside"
+
+msgid "Progress bars get fully rounded ends, flat or framed."
+msgstr "Progress bars get fully rounded ends, flat or framed."
+
+msgid "READ %d DAY AGO"
+msgstr "READ %d DAY AGO"
+
+msgid "READ %d HOUR AGO"
+msgstr "READ %d HOUR AGO"
+
+msgid "READ %d MINUTE AGO"
+msgstr "READ %d MINUTE AGO"
+
+msgid "READ %d MONTH AGO"
+msgstr "READ %d MONTH AGO"
+
+msgid "READ %d WEEK AGO"
+msgstr "READ %d WEEK AGO"
+
+msgid "READ %d YEAR AGO"
+msgstr "READ %d YEAR AGO"
+
+msgid "READ JUST NOW"
+msgstr "READ JUST NOW"
+
+msgid "Random collection"
+msgstr "[待翻译] Random collection"
+
+msgid "Recently added"
+msgstr "[待翻译] Recently added"
+
+msgid "Rounded"
+msgstr "[待翻译] Rounded"
+
+msgid "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the library, history or collections.\nAlways active when Navpager is selected."
+msgstr "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the library, history or collections.\nAlways active when Navpager is selected."
+
+msgid "Simple UI requires KOReader 2026.03 or newer. Please update KOReader to use it."
+msgstr "Simple UI requires KOReader 2026.03 or newer. Please update KOReader to use it."
+
+msgid "Sort covers by"
+msgstr "[待翻译] Sort covers by"
+
+msgid "Specific collection"
+msgstr "[待翻译] Specific collection"
+
+msgid "Stack %1"
+msgstr "Stack %1"
+
+msgid "Stacks per row"
+msgstr "[待翻译] Stacks per row"
+
+msgid "Subtitle"
+msgstr "[待翻译] Subtitle"
+
+msgid "Symbol"
+msgstr "[待翻译] Symbol"
+
+msgid "Title A–Z"
+msgstr "Title A–Z"
+
+msgid "What the search button in the library title bar opens. A long press on the button also lets you choose. Calibre metadata search needs the Calibre plugin and only finds books sent from Calibre."
+msgstr "What the search button in the library title bar opens. A long press on the button also lets you choose. Calibre metadata search needs the Calibre plugin and only finds books sent from Calibre."
