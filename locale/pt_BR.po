@@ -14,14 +14,44 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.9\n"
 
+#: modules/cover_stack/sui_cover_stack_sources.lua:53
+msgid "%d BOOK"
+msgid_plural "%d BOOKS"
+msgstr[0] "%d LIVRO"
+msgstr[1] "%d LIVROS"
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:225
+msgid "(missing)"
+msgstr "(ausente)"
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:545
+msgid "All books"
+msgstr "Todos os livros"
+
 msgid "Also used by the Collections module on the Home Screen."
 msgstr "Também usado pelo módulo Coleções na Tela Inicial."
+
+#: screens/sui_menu.lua:3163
+msgid "Always shows the file size, whatever the sort order. Turned off, the sort order picks the detail shown."
+msgstr "Sempre mostra o tamanho do arquivo, qualquer que seja a ordenação. Desativado, a ordenação define o detalhe exibido."
 
 msgid "Another"
 msgstr "Outro"
 
+#: modules/cover_stack/sui_cover_stack_sources.lua:292
+msgid "Author A–Z"
+msgstr "Autor A–Z"
+
 msgid "Badges"
 msgstr "Emblemas"
+
+#: screens/sui_menu.lua:1032
+msgid "Battery Icon"
+msgstr "Ícone da Bateria"
+
+#: screens/sui_menu.lua:1043
+msgid "Battery Percentage"
+msgstr "Porcentagem da Bateria"
 
 msgid "Book Covers"
 msgstr "Capas dos Livros"
@@ -38,6 +68,19 @@ msgstr "Navegação"
 msgid "Browsing, covers and folders"
 msgstr "Navegação, capas e pastas"
 
+#: screens/sui_menu.lua:1035
+msgid "Charge bar"
+msgstr "Barra de carga"
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:452
+#: modules/cover_stack/sui_cover_stack_sources.lua:483
+msgid "COLLECTION"
+msgstr "COLEÇÃO"
+
+#: features/library/sui_search_action.lua:49
+msgid "Calibre metadata search"
+msgstr "Buscar nos metadados do Calibre"
+
 msgid "Captions"
 msgstr "Legendas"
 
@@ -47,11 +90,20 @@ msgstr "Escolher um livro"
 msgid "Choose cover image…"
 msgstr "Escolher imagem da capa…"
 
+#: modules/cover_stack/sui_cover_stack_sources.lua:293
+msgid "Collection order"
+msgstr "Ordem da coleção"
+
 msgid "Colors, fonts and icons"
 msgstr "Cores, fontes e ícones"
 
 msgid "Could not copy the image to this folder."
 msgstr "Não foi possível copiar a imagem para esta pasta."
+
+#: modules/cover_stack/sui_module_cover_stack.lua:286
+#: modules/sui_moduleregistry.lua:193
+msgid "Cover Stack"
+msgstr "Pilha de Capas"
 
 msgid "Covers in List View"
 msgstr "Capas na Visualização em Lista"
@@ -81,6 +133,14 @@ msgstr ""
 msgid "File Properties in List"
 msgstr "Propriedades do Arquivo na Lista"
 
+#: screens/sui_menu.lua:3160
+msgid "File Size in List"
+msgstr "Tamanho do Arquivo na Lista"
+
+#: features/library/sui_search_action.lua:47
+msgid "File search"
+msgstr "Pesquisa de arquivos"
+
 msgid "Flat View"
 msgstr "Vista Plana"
 
@@ -99,6 +159,14 @@ msgstr "Itens por Página"
 msgid "Landscape Mosaic Mode"
 msgstr "Modo Mosaico em Paisagem"
 
+#: modules/cover_stack/sui_cover_stack_sources.lua:289
+msgid "Last opened"
+msgstr "Última abertura"
+
+#: features/library/sui_search_action.lua:48
+msgid "Library search"
+msgstr "Pesquisa na biblioteca"
+
 msgid "List Progress Bar Style"
 msgstr "Estilo da Barra de Progresso na Lista"
 
@@ -108,6 +176,28 @@ msgid ""
 msgstr ""
 "Aparência das barras de progresso na Tela Inicial. As barras de progresso da "
 "lista da Biblioteca definidas como \"Estilo\" seguem esta opção."
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:218
+#: modules/cover_stack/sui_cover_stack_sources.lua:225
+msgid "Long press to configure"
+msgstr "Pressão longa para configurar"
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:281
+msgid "More Books"
+msgstr "Mais livros"
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:442
+msgid "My Books"
+msgstr "Meus livros"
+
+#: modules/cover_stack/sui_module_cover_stack.lua:145
+#: modules/cover_stack/sui_module_cover_stack.lua:188
+msgid "Not configured"
+msgstr "Não configurado"
+
+#: screens/sui_menu.lua:1036
+msgid "Number inside"
+msgstr "Número dentro"
 
 msgid "On Hold (List View)"
 msgstr "Em Pausa (Visualização em Lista)"
@@ -154,8 +244,60 @@ msgstr "Barra de Progresso no Mosaico"
 msgid "Progress and Details"
 msgstr "Progresso e Detalhes"
 
+#: screens/sui_menu.lua:4380
+msgid "Progress bars get fully rounded ends, flat or framed."
+msgstr "As barras de progresso ficam com as pontas totalmente arredondadas, simples ou com moldura."
+
 msgid "Progress in List"
 msgstr "Progresso na Lista"
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:508
+msgid "READ %d DAY AGO"
+msgid_plural "READ %d DAYS AGO"
+msgstr[0] "LIDO HÁ %d DIA"
+msgstr[1] "LIDO HÁ %d DIAS"
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:505
+msgid "READ %d HOUR AGO"
+msgid_plural "READ %d HOURS AGO"
+msgstr[0] "LIDO HÁ %d HORA"
+msgstr[1] "LIDO HÁ %d HORAS"
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:501
+msgid "READ %d MINUTE AGO"
+msgid_plural "READ %d MINUTES AGO"
+msgstr[0] "LIDO HÁ %d MINUTO"
+msgstr[1] "LIDO HÁ %d MINUTOS"
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:516
+msgid "READ %d MONTH AGO"
+msgid_plural "READ %d MONTHS AGO"
+msgstr[0] "LIDO HÁ %d MÊS"
+msgstr[1] "LIDO HÁ %d MESES"
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:512
+msgid "READ %d WEEK AGO"
+msgid_plural "READ %d WEEKS AGO"
+msgstr[0] "LIDO HÁ %d SEMANA"
+msgstr[1] "LIDO HÁ %d SEMANAS"
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:519
+msgid "READ %d YEAR AGO"
+msgid_plural "READ %d YEARS AGO"
+msgstr[0] "LIDO HÁ %d ANO"
+msgstr[1] "LIDO HÁ %d ANOS"
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:498
+msgid "READ JUST NOW"
+msgstr "LIDO AGORA MESMO"
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:547
+msgid "Random collection"
+msgstr "Coleção aleatória"
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:290
+msgid "Recently added"
+msgstr "Adicionados recentemente"
 
 msgid "Remove cover image"
 msgstr "Remover imagem da capa"
@@ -165,6 +307,10 @@ msgstr "Remover a imagem da capa desta pasta?"
 
 msgid "Reverse Sorting"
 msgstr "Inverter Ordenação"
+
+#: screens/sui_menu.lua:4379
+msgid "Rounded"
+msgstr "Arredondado"
 
 msgid "Search all subfolders"
 msgstr "Pesquisar em todas as subpastas"
@@ -183,6 +329,34 @@ msgstr "Mostrar todos os livros aqui"
 
 msgid "Show Uncategorized Books"
 msgstr "Mostrar Livros Sem Categoria"
+
+#: modules/cover_stack/sui_cover_stack_menu.lua:80
+msgid "Sort covers by"
+msgstr "Ordenar capas por"
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:549
+msgid "Specific collection"
+msgstr "Coleção específica"
+
+#: modules/cover_stack/sui_cover_stack_menu.lua:123
+msgid "Stack %1"
+msgstr "Pilha %1"
+
+#: modules/cover_stack/sui_cover_stack_menu.lua:113
+msgid "Stacks per row"
+msgstr "Pilhas por linha"
+
+#: modules/cover_stack/sui_cover_stack_menu.lua:146
+msgid "Subtitle"
+msgstr "Subtítulo"
+
+#: screens/sui_menu.lua:1034
+msgid "Symbol"
+msgstr "Símbolo"
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:291
+msgid "Title A–Z"
+msgstr "Título A–Z"
 
 msgid "Uniform Aspect Ratio (2:3)"
 msgstr "Proporção Uniforme (2:3)"
@@ -8238,6 +8412,10 @@ msgstr ""
 msgid "Simple UI is up to date (%s)."
 msgstr "O Simple UI está atualizado (%s)."
 
+#: main.lua:36
+msgid "Simple UI requires KOReader 2026.03 or newer. Please update KOReader to use it."
+msgstr "O Simple UI requer o KOReader 2026.03 ou mais recente. Atualize o KOReader para usá-lo."
+
 #: main.lua:203
 msgid ""
 "Simple UI was updated (%s → %s).\n"
@@ -9879,6 +10057,10 @@ msgstr "O que vamos ler hoje?"
 #: modules/critter/dialog.lua:531
 msgid "What should I read next?"
 msgstr "O que eu leio a seguir?"
+
+#: screens/sui_menu.lua:1799
+msgid "What the search button in the library title bar opens. A long press on the button also lets you choose. Calibre metadata search needs the Calibre plugin and only finds books sent from Calibre."
+msgstr "O que o botão de pesquisa da barra de título da biblioteca abre. Também é possível escolher ao manter pressionado o botão. A busca nos metadados do Calibre precisa do plugin Calibre e só encontra livros enviados pelo Calibre."
 
 #: modules/critter/dialog.lua:191
 msgid "What was it?"

@@ -1028,6 +1028,27 @@ SimpleUIPlugin._buildMenus = function(self)
                     plugin:_scheduleRebuild()
                 end,
             },
+            Config.makeRadioSubmenuItem{
+                text    = _("Battery Icon"),
+                options = {
+                    { value = "glyph",  label = _("Symbol") },
+                    { value = "fill",   label = _("Charge bar") },
+                    { value = "number", label = _("Number inside") },
+                },
+                get     = Config.getTopbarBatteryStyle,
+                set     = Config.setTopbarBatteryStyle,
+                refresh = function() plugin:_scheduleRebuild() end,
+            },
+            {
+                text           = _("Battery Percentage"),
+                keep_menu_open = true,
+                enabled_func   = function() return Config.getTopbarBatteryStyle() ~= "number" end,
+                checked_func   = function() return Config.getTopbarBatteryPercent() end,
+                callback = function()
+                    Config.setTopbarBatteryPercent(not Config.getTopbarBatteryPercent())
+                    plugin:_scheduleRebuild()
+                end,
+            },
             {
                 text         = _("Settings on Long Tap"),
                 help_text    = _("When enabled, long-pressing the top bar opens its settings menu.\nDisable this to prevent the settings menu from appearing on long tap."),
@@ -1791,6 +1812,21 @@ SimpleUIPlugin._buildMenus = function(self)
             }
         end
 
+        -- What the library search button opens, in both styles.
+        local SearchAction = require("features/library/sui_search_action")
+        local function fm() return require("apps/filemanager/filemanager").instance end
+        local search_row = Config.makeRadioSubmenuItem{
+            text         = _("Search Button"),
+            help_text    = _("What the search button in the library title bar opens. A long press on the button also lets you choose. Calibre metadata search needs the Calibre plugin and only finds books sent from Calibre."),
+            enabled_func = function()
+                local Titlebar = titlebar()
+                return Titlebar.isEnabled() and Titlebar.isItemVisible(Titlebar.SEARCH_ID)
+            end,
+            options      = function() return SearchAction.options(fm()) end,
+            get = function() return SearchAction.getEffective(fm()) end,
+            set = SearchAction.set,
+        }
+
         return Config.buildModuleMenu({
             master     = master,
             items      = items,
@@ -1798,6 +1834,7 @@ SimpleUIPlugin._buildMenus = function(self)
                 size  = { size_row },
                 extra = appendItem({ style_row }, makeBarSurfaceMenu("titlebar", ctx_menu)),
             },
+            behaviour  = { search_row },
         }, ctx_menu)
     end
 
@@ -3141,6 +3178,10 @@ SimpleUIPlugin._buildMenus = function(self)
                     sub_item_table = {
                         bimCheck(_("File Properties in List"), "hide_file_info", true,
                             { help_text = _("Shows the file type and size of each book.") }),
+                        check(_("File Size in List"), FC.getListFileSize,
+                            function() FC.setListFileSize(not FC.getListFileSize()) end,
+                            { enabled_func = function() return not BIM:getSetting("hide_file_info") end,
+                              help_text = _("Always shows the file size, whatever the sort order. Turned off, the sort order picks the detail shown.") }),
                         -- Turning it on keeps a series mode already chosen in the file browser.
                         check(_("Series in List"),
                             function() return BIM:getSetting("series_mode") ~= nil end,
@@ -4327,8 +4368,21 @@ SimpleUIPlugin._buildMenus = function(self)
                         radio          = true,
                         checked_func   = function() return (SUISettings:get("simpleui_style_progress_bar_type") or "flat") == "framed" end,
                         keep_menu_open = true,
+                        separator      = true,
                         callback       = function()
                             SUISettings:set("simpleui_style_progress_bar_type", "framed")
+                            refreshHomescreen()
+                            if ctx_menu and ctx_menu.refresh then ctx_menu.refresh() end
+                        end,
+                    },
+                    {
+                        text           = _("Rounded"),
+                        help_text      = _("Progress bars get fully rounded ends, flat or framed."),
+                        checked_func   = function() return SUISettings:isTrue("simpleui_style_progress_bar_rounded") end,
+                        keep_menu_open = true,
+                        callback       = function()
+                            SUISettings:set("simpleui_style_progress_bar_rounded",
+                                not SUISettings:isTrue("simpleui_style_progress_bar_rounded"))
                             refreshHomescreen()
                             if ctx_menu and ctx_menu.refresh then ctx_menu.refresh() end
                         end,

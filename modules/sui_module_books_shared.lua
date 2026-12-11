@@ -253,6 +253,12 @@ function SH.getBookCover(filepath, w, h, layered)
     return withShadow(w, h, layered, buildBookCover, filepath)
 end
 
+-- The cover filling the whole w × h box, with no shadow, or nil while it is
+-- not cached yet. For callers that draw one shadow for several covers.
+function SH.getPlainBookCover(filepath, w, h)
+    return buildBookCover(w, h, filepath)
+end
+
 -- ---------------------------------------------------------------------------
 -- getCroppedBookCover — for callers whose target box is NOT the plugin's
 -- fixed 3:2 shape and needs to be filled edge-to-edge with no distortion
@@ -528,9 +534,37 @@ SH._cacheGetRaw = function(fp)
 end
 SH._cachePut = _cachePut
 
+-- Bumped by every invalidateSidecarCache call: memos derived from book
+-- status compare it to know a book changed since they were taken.
+local _sidecar_generation = 0
+
+-- Book invalidated at each of the last _CHANGE_LOG_MAX generations, and the
+-- generation of the last full flush.
+local _CHANGE_LOG_MAX = 64
+local _change_log     = {}
+local _flushed_at     = 0
+
+function SH.sidecarGeneration() return _sidecar_generation end
+
+-- Books invalidated since generation `gen`, in order (repeats included), or
+-- nil when a full flush happened since or the log no longer reaches back.
+function SH.sidecarChangesSince(gen)
+    if gen < _flushed_at or gen < _sidecar_generation - _CHANGE_LOG_MAX then return nil end
+    local out = {}
+    for g = gen + 1, _sidecar_generation do out[#out + 1] = _change_log[g] end
+    return out
+end
+
 -- Drops everything cached for fp — sidecar data and BookInfoManager fields —
 -- or flushes everything (fp == nil).
 function SH.invalidateSidecarCache(fp)
+    _sidecar_generation = _sidecar_generation + 1
+    _change_log[_sidecar_generation - _CHANGE_LOG_MAX] = nil
+    if fp then
+        _change_log[_sidecar_generation] = fp
+    else
+        _flushed_at = _sidecar_generation
+    end
     if fp then
         _sidecar_cache[fp], _bim_fields[fp] = nil, nil
     else
@@ -608,7 +642,8 @@ local function _bimFields(fp)
     end
     fields = {
         title = info.title, authors = info.authors, pages = info.pages,
-        description = description, ignore_meta = info.ignore_meta and true or false,
+        description = description, keywords = info.keywords,
+        ignore_meta = info.ignore_meta and true or false,
         resolved_at = os.time(),
     }
     _bim_fields[fp] = fields
@@ -672,6 +707,8 @@ function SH.getBookData(filepath, prefetched)
         title       = title,
         authors     = authors or "",
         description = not ignore_meta and bim and bim.description or "",
+        keywords    = not ignore_meta and bim and bim.keywords or nil,
+        ignore_meta = ignore_meta or false,
         pages       = pages,
         avg_time    = _avgPageTime(filepath, data),
         status      = type(summary) == "table" and summary.status or nil, -- "complete" | "abandoned" | nil

@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: simpleui\n"
-"POT-Creation-Date: 2026-12-09 20:25+0000\n"
+"POT-Creation-Date: 2026-12-10 16:56+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -39,7 +39,7 @@ msgid " min"
 msgstr ""
 
 #: engines/sui_book_grid.lua:453
-#: features/library/sui_foldercovers.lua:1519
+#: features/library/sui_foldercovers.lua:1531
 msgid " p."
 msgstr ""
 
@@ -74,8 +74,8 @@ msgstr ""
 #: features/library/sui_sort_sheet.lua:387
 #: modules/reading_stats/sui_module_reading_stats.lua:1641
 #: modules/sui_module_quick_actions.lua:518
-#: screens/sui_menu.lua:3393
-#: screens/sui_menu.lua:3397
+#: screens/sui_menu.lua:3434
+#: screens/sui_menu.lua:3438
 msgid "%1 × %2"
 msgstr ""
 
@@ -308,6 +308,10 @@ msgstr ""
 msgid "(collection not found)"
 msgstr ""
 
+#: modules/cover_stack/sui_cover_stack_sources.lua:225
+msgid "(missing)"
+msgstr ""
+
 #: screens/sui_menu.lua:200
 msgid "0% transparent, 100% solid. Applies across the full width of the title bar."
 msgstr ""
@@ -320,19 +324,19 @@ msgstr ""
 msgid "0% transparent, 100% solid. Only the background changes; the text stays solid."
 msgstr ""
 
-#: infra/sui_config.lua:1464
+#: infra/sui_config.lua:1481
 msgid "0% transparent, 100% solid. Values in between add a scrim over the wallpaper."
 msgstr ""
 
-#: infra/sui_config.lua:1780
+#: infra/sui_config.lua:1797
 msgid "1/2"
 msgstr ""
 
-#: infra/sui_config.lua:1779
+#: infra/sui_config.lua:1796
 msgid "1/3"
 msgstr ""
 
-#: infra/sui_config.lua:1781
+#: infra/sui_config.lua:1798
 msgid "2/3"
 msgstr ""
 
@@ -393,7 +397,7 @@ msgstr ""
 msgid "A cold case."
 msgstr ""
 
-#: features/library/sui_group_actions.lua:147
+#: features/library/sui_group_actions.lua:155
 msgid "A connected collection adds and removes books as they change in the folder. A fixed collection keeps only the books found now."
 msgstr ""
 
@@ -562,12 +566,12 @@ msgid "A quick spell of reading."
 msgstr ""
 
 #: screens/sui_menu.lua:1009
-#: screens/sui_menu.lua:1148
-#: screens/sui_menu.lua:1734
+#: screens/sui_menu.lua:1169
+#: screens/sui_menu.lua:1755
 msgid "A restart is required to apply the new bar size across all layouts.\n\nRestart now?"
 msgstr ""
 
-#: screens/sui_menu.lua:3706
+#: screens/sui_menu.lua:3747
 msgid "A restart is required to apply the new text size everywhere.\n\nRestart now?"
 msgstr ""
 
@@ -631,7 +635,7 @@ msgstr ""
 msgid "AM"
 msgstr ""
 
-#: screens/sui_menu.lua:4541
+#: screens/sui_menu.lua:4595
 #: screens/sui_settings_window.lua:219
 #: screens/sui_settings_window.lua:941
 msgid "About"
@@ -643,7 +647,7 @@ msgstr ""
 msgid "Accent"
 msgstr ""
 
-#: screens/sui_menu.lua:3541
+#: screens/sui_menu.lua:3582
 msgid "Accent Color"
 msgstr ""
 
@@ -690,18 +694,18 @@ msgstr ""
 msgid "Add Book"
 msgstr ""
 
-#: screens/sui_menu.lua:1422
-#: screens/sui_menu.lua:1460
+#: screens/sui_menu.lua:1443
+#: screens/sui_menu.lua:1481
 msgid "Add Button"
 msgstr ""
 
 #: engines/sui_window.lua:1222
-#: engines/sui_window.lua:4582
+#: engines/sui_window.lua:4589
 #: features/sui_arrange.lua:434
 #: screens/sui_menu.lua:941
 #: screens/sui_menu.lua:978
-#: screens/sui_menu.lua:1973
-#: screens/sui_menu.lua:2003
+#: screens/sui_menu.lua:2010
+#: screens/sui_menu.lua:2040
 #: screens/sui_settings_window.lua:947
 msgid "Add Item"
 msgstr ""
@@ -733,7 +737,7 @@ msgstr ""
 
 #: modules/sui_module_action_list.lua:329
 #: modules/sui_module_quick_actions.lua:415
-#: screens/sui_menu.lua:1893
+#: screens/sui_menu.lua:1930
 #: screens/sui_quicksettings_bar.lua:1533
 msgid "Add at least 2 actions to arrange."
 msgstr ""
@@ -767,11 +771,11 @@ msgstr ""
 msgid "Add your own decorations in %1"
 msgstr ""
 
-#: screens/sui_menu.lua:2562
+#: screens/sui_menu.lua:2599
 msgid "Adjust Row Automatically"
 msgstr ""
 
-#: screens/sui_menu.lua:2330
+#: screens/sui_menu.lua:2367
 msgid "After closing a book"
 msgstr ""
 
@@ -835,7 +839,7 @@ msgstr ""
 msgid "Afternoon. You've just had lunch."
 msgstr ""
 
-#: infra/sui_config.lua:2142
+#: infra/sui_config.lua:2159
 #: modules/critter/sui_module_critter.lua:758
 #: modules/sui_module_action_list.lua:384
 #: modules/sui_module_quick_actions.lua:601
@@ -847,12 +851,16 @@ msgstr ""
 msgid "All Books"
 msgstr ""
 
-#: screens/sui_menu.lua:3611
-#: screens/sui_menu.lua:4304
+#: modules/cover_stack/sui_cover_stack_sources.lua:545
+msgid "All books"
+msgstr ""
+
+#: screens/sui_menu.lua:3652
+#: screens/sui_menu.lua:4345
 msgid "All caps"
 msgstr ""
 
-#: engines/sui_window.lua:4672
+#: engines/sui_window.lua:4679
 #: screens/sui_settings_window.lua:704
 msgid "All items have already been added."
 msgstr ""
@@ -861,7 +869,7 @@ msgstr ""
 msgid "All modules have already been added."
 msgstr ""
 
-#: features/sui_quickactions.lua:3361
+#: features/sui_quickactions.lua:3333
 msgid "All recent books are finished."
 msgstr ""
 
@@ -897,8 +905,12 @@ msgstr ""
 msgid "Also used by the Collections module on the Home Screen."
 msgstr ""
 
-#: screens/sui_menu.lua:2367
+#: screens/sui_menu.lua:2404
 msgid "Always"
+msgstr ""
+
+#: screens/sui_menu.lua:3184
+msgid "Always shows the file size, whatever the sort order. Turned off, the sort order picks the detail shown."
 msgstr ""
 
 #: modules/critter/sui_dialog.lua:325
@@ -989,7 +1001,7 @@ msgstr ""
 
 #: features/sui_module_chrome.lua:294
 #: features/sui_module_chrome.lua:315
-#: infra/sui_config.lua:1219
+#: infra/sui_config.lua:1236
 #: modules/sui_module_heatmap.lua:394
 #: modules/sui_module_reading_goals.lua:1303
 #: modules/sui_module_reading_goals.lua:1369
@@ -1000,7 +1012,7 @@ msgstr ""
 msgid "Appearance & Style"
 msgstr ""
 
-#: features/dialogs/sui_dialogs.lua:306
+#: features/dialogs/sui_dialogs.lua:311
 #: features/sui_accent_picker.lua:104
 msgid "Apply"
 msgstr ""
@@ -1013,7 +1025,7 @@ msgstr ""
 msgid "Apply and restart"
 msgstr ""
 
-#: infra/sui_core.lua:1548
+#: infra/sui_core.lua:1610
 msgid "Applying preset…"
 msgstr ""
 
@@ -1025,7 +1037,7 @@ msgstr ""
 msgid "April"
 msgstr ""
 
-#: features/dialogs/sui_dialogs.lua:227
+#: features/dialogs/sui_dialogs.lua:232
 msgid "Are you sure you want to reboot the device?"
 msgstr ""
 
@@ -1034,14 +1046,14 @@ msgid "Argos"
 msgstr ""
 
 #: features/sui_arrange.lua:433
-#: infra/sui_config.lua:2315
+#: infra/sui_config.lua:2332
 msgid "Arrange"
 msgstr ""
 
 #: modules/critter/sui_menu.lua:132
 #: modules/sui_module_action_list.lua:327
 #: modules/sui_module_quick_actions.lua:413
-#: screens/sui_menu.lua:1897
+#: screens/sui_menu.lua:1934
 msgid "Arrange %s"
 msgstr ""
 
@@ -1049,10 +1061,10 @@ msgstr ""
 msgid "Arrange Book Details"
 msgstr ""
 
-#: screens/sui_menu.lua:1378
-#: screens/sui_menu.lua:1385
-#: screens/sui_menu.lua:1562
-#: screens/sui_menu.lua:1577
+#: screens/sui_menu.lua:1399
+#: screens/sui_menu.lua:1406
+#: screens/sui_menu.lua:1583
+#: screens/sui_menu.lua:1598
 msgid "Arrange Buttons"
 msgstr ""
 
@@ -1060,13 +1072,13 @@ msgstr ""
 msgid "Arrange Collection"
 msgstr ""
 
-#: engines/sui_window.lua:4581
-#: modules/sui_module_coverdeck.lua:1722
-#: modules/sui_module_currently.lua:1343
+#: engines/sui_window.lua:4588
+#: modules/sui_module_coverdeck.lua:1726
+#: modules/sui_module_currently.lua:1371
 #: screens/sui_menu.lua:681
 #: screens/sui_menu.lua:748
 #: screens/sui_menu.lua:755
-#: screens/sui_menu.lua:1887
+#: screens/sui_menu.lua:1924
 #: screens/sui_settings_window.lua:962
 msgid "Arrange Items"
 msgstr ""
@@ -1079,8 +1091,8 @@ msgstr ""
 msgid "Arrange Reading Stats"
 msgstr ""
 
-#: modules/sui_module_coverdeck.lua:1713
-#: modules/sui_module_currently.lua:1335
+#: modules/sui_module_coverdeck.lua:1717
+#: modules/sui_module_currently.lua:1363
 #: screens/sui_quicksettings_bar.lua:1592
 msgid "Arrange Statistics"
 msgstr ""
@@ -1122,7 +1134,7 @@ msgstr ""
 msgid "At a Glance"
 msgstr ""
 
-#: screens/sui_menu.lua:1604
+#: screens/sui_menu.lua:1625
 msgid "At least one item must stay visible."
 msgstr ""
 
@@ -1140,9 +1152,9 @@ msgstr ""
 
 #: features/sui_manual_books.lua:109
 #: modules/sui_module_coverdeck.lua:152
-#: modules/sui_module_coverdeck.lua:1739
-#: modules/sui_module_currently.lua:269
-#: modules/sui_module_currently.lua:1368
+#: modules/sui_module_coverdeck.lua:1743
+#: modules/sui_module_currently.lua:271
+#: modules/sui_module_currently.lua:1396
 #: modules/sui_module_quote.lua:1479
 #: modules/sui_module_quote.lua:1500
 #: screens/sui_quicksettings_bar.lua:225
@@ -1154,7 +1166,11 @@ msgstr ""
 msgid "Author (A–Z)"
 msgstr ""
 
-#: screens/sui_menu.lua:4363
+#: modules/cover_stack/sui_cover_stack_sources.lua:292
+msgid "Author A–Z"
+msgstr ""
+
+#: screens/sui_menu.lua:4417
 msgid "Author: %s"
 msgstr ""
 
@@ -1174,15 +1190,15 @@ msgstr ""
 msgid "Auto (Single ↔ 4-Cover Grid)"
 msgstr ""
 
-#: features/library/sui_group_actions.lua:62
+#: features/library/sui_group_actions.lua:70
 msgid "Auto (first book)"
 msgstr ""
 
-#: screens/sui_menu.lua:2232
+#: screens/sui_menu.lua:2269
 msgid "Auto-rotate"
 msgstr ""
 
-#: screens/sui_menu.lua:4368
+#: screens/sui_menu.lua:4422
 msgid "Automatic Update Check"
 msgstr ""
 
@@ -1207,8 +1223,8 @@ msgstr ""
 msgid "Aww, you're here!"
 msgstr ""
 
-#: screens/sui_titlebar.lua:123
-#: screens/sui_titlebar.lua:129
+#: screens/sui_titlebar.lua:124
+#: screens/sui_titlebar.lua:130
 msgid "Back"
 msgstr ""
 
@@ -1216,12 +1232,12 @@ msgstr ""
 msgid "Back Button"
 msgstr ""
 
-#: infra/sui_config.lua:1545
+#: infra/sui_config.lua:1562
 msgid "Background"
 msgstr ""
 
 #: features/library/sui_label_options.lua:150
-#: infra/sui_config.lua:1528
+#: infra/sui_config.lua:1545
 #: screens/sui_menu.lua:219
 msgid "Background Opacity"
 msgstr ""
@@ -1230,7 +1246,7 @@ msgstr ""
 msgid "Backup"
 msgstr ""
 
-#: screens/sui_menu.lua:4390
+#: screens/sui_menu.lua:4444
 msgid "Backup & Restore"
 msgstr ""
 
@@ -1266,12 +1282,12 @@ msgstr ""
 msgid "Badge"
 msgstr ""
 
-#: infra/sui_config.lua:1421
-#: infra/sui_config.lua:1423
+#: infra/sui_config.lua:1438
+#: infra/sui_config.lua:1440
 msgid "Badge Size"
 msgstr ""
 
-#: screens/sui_menu.lua:3203
+#: screens/sui_menu.lua:3244
 msgid "Badges"
 msgstr ""
 
@@ -1288,9 +1304,9 @@ msgid "Bar + Text"
 msgstr ""
 
 #: screens/sui_menu.lua:553
-#: screens/sui_menu.lua:1046
-#: screens/sui_menu.lua:1127
-#: screens/sui_menu.lua:1219
+#: screens/sui_menu.lua:1067
+#: screens/sui_menu.lua:1148
+#: screens/sui_menu.lua:1240
 msgid "Bar Size"
 msgstr ""
 
@@ -1300,7 +1316,7 @@ msgid "Bare"
 msgstr ""
 
 #: features/sui_backup.lua:122
-#: screens/sui_menu.lua:4500
+#: screens/sui_menu.lua:4554
 #: screens/sui_settings_window.lua:172
 #: screens/sui_settings_window.lua:937
 msgid "Bars"
@@ -1310,6 +1326,14 @@ msgstr ""
 #: modules/sui_module_clock.lua:224
 #: modules/sui_module_clock.lua:1147
 msgid "Battery"
+msgstr ""
+
+#: screens/sui_menu.lua:1032
+msgid "Battery Icon"
+msgstr ""
+
+#: screens/sui_menu.lua:1043
+msgid "Battery Percentage"
 msgstr ""
 
 #: modules/critter/sui_reaction_lines.lua:184
@@ -1324,8 +1348,8 @@ msgstr ""
 msgid "Be honest: do you read the last page first?"
 msgstr ""
 
-#: infra/sui_config.lua:1225
-#: screens/sui_menu.lua:2704
+#: infra/sui_config.lua:1242
+#: screens/sui_menu.lua:2741
 #: screens/sui_settings_window.lua:306
 #: screens/sui_settings_window.lua:948
 msgid "Behaviour"
@@ -1372,11 +1396,11 @@ msgstr ""
 msgid "Book"
 msgstr ""
 
-#: screens/sui_menu.lua:2410
+#: screens/sui_menu.lua:2447
 msgid "Book Cover Transition"
 msgstr ""
 
-#: screens/sui_menu.lua:3187
+#: screens/sui_menu.lua:3228
 msgid "Book Covers"
 msgstr ""
 
@@ -1384,12 +1408,12 @@ msgstr ""
 msgid "Book Day. A holiday for my favourite thing: sitting."
 msgstr ""
 
-#: screens/sui_menu.lua:3140
+#: screens/sui_menu.lua:3177
 #: screens/sui_quicksettings_bar.lua:1604
 msgid "Book Details"
 msgstr ""
 
-#: screens/sui_menu.lua:2335
+#: screens/sui_menu.lua:2372
 msgid "Book Folder"
 msgstr ""
 
@@ -1397,7 +1421,7 @@ msgstr ""
 msgid "Book Info"
 msgstr ""
 
-#: infra/sui_config.lua:1949
+#: infra/sui_config.lua:1966
 msgid "Book Menu"
 msgstr ""
 
@@ -1430,7 +1454,7 @@ msgstr ""
 msgid "Book stack"
 msgstr ""
 
-#: main.lua:419
+#: main.lua:448
 msgid "Book statistics"
 msgstr ""
 
@@ -1458,8 +1482,8 @@ msgstr ""
 #: engines/sui_book_sources.lua:408
 #: modules/reading_stats/sui_module_reading_stats.lua:658
 #: modules/sui_module_library.lua:272
-#: modules/sui_moduleregistry.lua:408
-#: screens/sui_menu.lua:2632
+#: modules/sui_moduleregistry.lua:412
+#: screens/sui_menu.lua:2669
 msgid "Books"
 msgstr ""
 
@@ -1508,7 +1532,7 @@ msgstr ""
 msgid "Books to read in %s:"
 msgstr ""
 
-#: screens/sui_menu.lua:3167
+#: screens/sui_menu.lua:3208
 msgid "Books with Description"
 msgstr ""
 
@@ -1519,13 +1543,13 @@ msgstr ""
 msgid "Bottom"
 msgstr ""
 
-#: screens/sui_menu.lua:1183
-#: screens/sui_menu.lua:1184
-#: screens/sui_menu.lua:1222
+#: screens/sui_menu.lua:1204
+#: screens/sui_menu.lua:1205
+#: screens/sui_menu.lua:1243
 msgid "Bottom Margin"
 msgstr ""
 
-#: screens/sui_menu.lua:2411
+#: screens/sui_menu.lua:2448
 msgid "Briefly show the book cover full-screen when opening or closing a book, masking the page-layout flash. Normally requires the book to already be indexed by the cover browser (its cover must have been seen at least once in a grid/list view) — see \"High-Quality Cover\" below to also cover un-indexed books."
 msgstr ""
 
@@ -1540,7 +1564,7 @@ msgstr ""
 msgid "Bring the book."
 msgstr ""
 
-#: screens/sui_titlebar.lua:125
+#: screens/sui_titlebar.lua:126
 msgid "Browse"
 msgstr ""
 
@@ -1569,7 +1593,7 @@ msgstr ""
 msgid "Browse by"
 msgstr ""
 
-#: screens/sui_menu.lua:3247
+#: screens/sui_menu.lua:3288
 msgid "Browse by Author, Series and Tags"
 msgstr ""
 
@@ -1577,17 +1601,17 @@ msgstr ""
 msgid "Browse by Authors/Series/Tags not available."
 msgstr ""
 
-#: screens/sui_titlebar.lua:1160
+#: screens/sui_titlebar.lua:1164
 msgid "Browse library"
 msgstr ""
 
 #: features/sui_quickactions.lua:2184
-#: screens/sui_menu.lua:2188
-#: screens/sui_menu.lua:3856
+#: screens/sui_menu.lua:2225
+#: screens/sui_menu.lua:3897
 msgid "Browse…"
 msgstr ""
 
-#: screens/sui_menu.lua:3283
+#: screens/sui_menu.lua:3324
 msgid "Browsing"
 msgstr ""
 
@@ -1604,7 +1628,7 @@ msgstr ""
 msgid "Button Type"
 msgstr ""
 
-#: screens/sui_titlebar.lua:1166
+#: screens/sui_titlebar.lua:1170
 msgid "By author"
 msgstr ""
 
@@ -1612,7 +1636,7 @@ msgstr ""
 msgid "By day of the week"
 msgstr ""
 
-#: screens/sui_menu.lua:2450
+#: screens/sui_menu.lua:2487
 msgid "By default the cover is stretched to fill the whole screen, which can distort it if its proportions don't match your screen's. When on, the cover keeps its original proportions instead, centered over a black background."
 msgstr ""
 
@@ -1626,11 +1650,11 @@ msgstr ""
 msgid "By month"
 msgstr ""
 
-#: screens/sui_titlebar.lua:1167
+#: screens/sui_titlebar.lua:1171
 msgid "By series"
 msgstr ""
 
-#: screens/sui_titlebar.lua:1168
+#: screens/sui_titlebar.lua:1172
 msgid "By tags"
 msgstr ""
 
@@ -1650,9 +1674,18 @@ msgstr ""
 msgid "CALENDAR"
 msgstr ""
 
+#: modules/cover_stack/sui_cover_stack_sources.lua:452
+#: modules/cover_stack/sui_cover_stack_sources.lua:483
+msgid "COLLECTION"
+msgstr ""
+
 #: modules/sui_module_heatmap.lua:380
 #: screens/insights/sui_streak_window.lua:203
 msgid "Calendar"
+msgstr ""
+
+#: features/library/sui_search_action.lua:49
+msgid "Calibre metadata search"
 msgstr ""
 
 #: modules/critter/sui_dialog.lua:112
@@ -1667,9 +1700,9 @@ msgstr ""
 msgid "Can't say. Spoilers."
 msgstr ""
 
-#: features/dialogs/sui_dialogs.lua:176
-#: features/dialogs/sui_dialogs.lua:299
-#: features/dialogs/sui_dialogs.lua:413
+#: features/dialogs/sui_dialogs.lua:181
+#: features/dialogs/sui_dialogs.lua:304
+#: features/dialogs/sui_dialogs.lua:419
 #: features/library/cover_editor/sui_cover_search.lua:246
 #: features/library/sui_library_search.lua:58
 #: features/sui_accent_picker.lua:103
@@ -1684,17 +1717,17 @@ msgstr ""
 #: features/sui_quickactions.lua:2109
 #: features/sui_quickactions.lua:2630
 #: features/sui_quickactions.lua:2981
-#: features/sui_quickactions.lua:3299
+#: features/sui_quickactions.lua:3271
 #: features/sui_style.lua:1275
 #: infra/sui_updater.lua:509
 #: modules/sui_module_quote.lua:1299
 #: screens/stats/sui_book_stats_window.lua:75
 #: screens/stats/sui_finished_books_window.lua:126
-#: screens/sui_menu.lua:4107
-#: screens/sui_menu.lua:4127
+#: screens/sui_menu.lua:4148
 #: screens/sui_menu.lua:4168
-#: screens/sui_menu.lua:4190
-#: screens/sui_menu.lua:4406
+#: screens/sui_menu.lua:4209
+#: screens/sui_menu.lua:4231
+#: screens/sui_menu.lua:4460
 msgid "Cancel"
 msgstr ""
 
@@ -1702,7 +1735,7 @@ msgstr ""
 msgid "Candle shelf"
 msgstr ""
 
-#: screens/sui_menu.lua:2821
+#: screens/sui_menu.lua:2858
 msgid "Captions"
 msgstr ""
 
@@ -1723,7 +1756,7 @@ msgid "Cats don't do routines."
 msgstr ""
 
 #: features/library/sui_label_options.lua:145
-#: infra/sui_config.lua:2133
+#: infra/sui_config.lua:2150
 #: screens/sui_menu.lua:697
 #: screens/sui_menu.lua:904
 msgid "Center"
@@ -1789,6 +1822,10 @@ msgstr ""
 msgid "Chaos. I respect it."
 msgstr ""
 
+#: screens/sui_menu.lua:1035
+msgid "Charge bar"
+msgstr ""
+
 #: modules/critter/sui_voice_lines.lua:86
 msgid "Charger. Now. Please."
 msgstr ""
@@ -1817,7 +1854,7 @@ msgstr ""
 msgid "Charging. Wake me at 100%."
 msgstr ""
 
-#: screens/sui_menu.lua:4379
+#: screens/sui_menu.lua:4433
 msgid "Check for Updates"
 msgstr ""
 
@@ -1833,7 +1870,7 @@ msgstr ""
 msgid "Chonk"
 msgstr ""
 
-#: features/library/sui_foldercovers.lua:726
+#: features/library/sui_foldercovers.lua:738
 msgid "Choose a book"
 msgstr ""
 
@@ -1854,11 +1891,11 @@ msgid "Choose backup file…"
 msgstr ""
 
 #: features/library/cover_editor/sui_cover_window.lua:205
-#: features/library/sui_foldercovers.lua:697
+#: features/library/sui_foldercovers.lua:709
 msgid "Choose cover image"
 msgstr ""
 
-#: features/library/sui_foldercovers.lua:732
+#: features/library/sui_foldercovers.lua:744
 msgid "Choose cover image…"
 msgstr ""
 
@@ -1875,7 +1912,7 @@ msgstr ""
 msgid "Choose icon"
 msgstr ""
 
-#: screens/sui_menu.lua:3866
+#: screens/sui_menu.lua:3907
 msgid "Choose icon pack"
 msgstr ""
 
@@ -1887,7 +1924,7 @@ msgstr ""
 msgid "Choose the menus that open directly on the Quick Settings tab instead of the last used tab."
 msgstr ""
 
-#: screens/sui_menu.lua:2196
+#: screens/sui_menu.lua:2233
 msgid "Choose wallpaper"
 msgstr ""
 
@@ -1896,17 +1933,17 @@ msgid "Choose your initial layout"
 msgstr ""
 
 #: features/sui_cover_elements.lua:138
-#: modules/sui_module_coverdeck.lua:1621
-#: screens/sui_menu.lua:1766
-#: screens/sui_menu.lua:3610
-#: screens/sui_menu.lua:4304
+#: modules/sui_module_coverdeck.lua:1625
+#: screens/sui_menu.lua:1787
+#: screens/sui_menu.lua:3651
+#: screens/sui_menu.lua:4345
 #: screens/sui_quicksettings_bar.lua:1626
 #: screens/sui_quicksettings_bar.lua:1638
 msgid "Classic"
 msgstr ""
 
 #: features/sui_accent_picker.lua:101
-#: screens/sui_menu.lua:3543
+#: screens/sui_menu.lua:3584
 msgid "Clear"
 msgstr ""
 
@@ -1923,11 +1960,11 @@ msgstr ""
 msgid "Clock Style"
 msgstr ""
 
-#: modules/sui_module_currently.lua:1433
+#: modules/sui_module_currently.lua:1461
 msgid "Clock icon"
 msgstr ""
 
-#: screens/sui_titlebar.lua:128
+#: screens/sui_titlebar.lua:129
 msgid "Close"
 msgstr ""
 
@@ -1939,11 +1976,11 @@ msgstr ""
 msgid "Close! It was %s."
 msgstr ""
 
-#: screens/sui_menu.lua:2362
+#: screens/sui_menu.lua:2399
 msgid "Closing Book Notice"
 msgstr ""
 
-#: main.lua:1080
+#: main.lua:1109
 msgid "Closing book…"
 msgstr ""
 
@@ -1958,19 +1995,21 @@ msgstr ""
 #: engines/sui_book_sources.lua:389
 #: features/sui_quickactions.lua:2526
 #: features/sui_quickactions.lua:2645
+#: modules/cover_stack/sui_cover_stack_menu.lua:50
+#: modules/sui_module_coverdeck.lua:1678
 #: modules/sui_module_feat_coll.lua:79
 msgid "Collection"
 msgstr ""
 
-#: modules/sui_module_collections.lua:491
+#: modules/sui_module_collections.lua:467
 msgid "Collection Menu"
 msgstr ""
 
-#: features/library/sui_group_actions.lua:133
+#: features/library/sui_group_actions.lua:141
 msgid "Collection already exists: %1"
 msgstr ""
 
-#: modules/sui_module_collections.lua:319
+#: modules/sui_module_collections.lua:295
 msgid "Collection is empty."
 msgstr ""
 
@@ -1978,19 +2017,22 @@ msgstr ""
 msgid "Collection not available: %s"
 msgstr ""
 
+#: modules/cover_stack/sui_cover_stack_sources.lua:293
+msgid "Collection order"
+msgstr ""
+
 #: features/sui_quickactions.lua:478
 #: features/sui_quickactions.lua:698
 #: features/sui_quickactions.lua:2243
 #: infra/sui_config.lua:127
-#: modules/sui_module_collections.lua:354
-#: modules/sui_module_collections.lua:366
-#: modules/sui_module_collections.lua:380
-#: modules/sui_module_collections.lua:414
-#: modules/sui_module_collections.lua:483
-#: modules/sui_module_collections.lua:485
-#: modules/sui_module_coverdeck.lua:1674
-#: screens/sui_menu.lua:3450
-#: screens/sui_titlebar.lua:1343
+#: modules/sui_module_collections.lua:330
+#: modules/sui_module_collections.lua:342
+#: modules/sui_module_collections.lua:356
+#: modules/sui_module_collections.lua:390
+#: modules/sui_module_collections.lua:459
+#: modules/sui_module_collections.lua:461
+#: screens/sui_menu.lua:3491
+#: screens/sui_titlebar.lua:1347
 msgid "Collections"
 msgstr ""
 
@@ -2008,13 +2050,13 @@ msgstr ""
 
 #: features/library/sui_label_options.lua:148
 #: features/sui_cover_elements.lua:287
-#: infra/sui_config.lua:1077
-#: infra/sui_config.lua:1510
-#: screens/sui_menu.lua:3641
+#: infra/sui_config.lua:1094
+#: infra/sui_config.lua:1527
+#: screens/sui_menu.lua:3682
 msgid "Color"
 msgstr ""
 
-#: screens/sui_menu.lua:4345
+#: screens/sui_menu.lua:4399
 msgid "Colors"
 msgstr ""
 
@@ -2033,7 +2075,7 @@ msgstr ""
 msgid "Come up for air."
 msgstr ""
 
-#: modules/sui_module_currently.lua:1425
+#: modules/sui_module_currently.lua:1453
 #: modules/sui_module_reading_goals.lua:1309
 msgid "Compact"
 msgstr ""
@@ -2042,7 +2084,7 @@ msgstr ""
 msgid "Confirm"
 msgstr ""
 
-#: features/library/sui_group_actions.lua:150
+#: features/library/sui_group_actions.lua:158
 msgid "Connected"
 msgstr ""
 
@@ -2051,8 +2093,8 @@ msgid "Connected folders: %1"
 msgstr ""
 
 #: features/sui_cover_elements.lua:76
-#: infra/sui_config.lua:1200
-#: screens/sui_menu.lua:2834
+#: infra/sui_config.lua:1217
+#: screens/sui_menu.lua:2871
 msgid "Content"
 msgstr ""
 
@@ -2109,7 +2151,7 @@ msgstr ""
 msgid "Could not change the cover."
 msgstr ""
 
-#: features/library/sui_foldercovers.lua:701
+#: features/library/sui_foldercovers.lua:713
 msgid "Could not copy the image to this folder."
 msgstr ""
 
@@ -2156,16 +2198,21 @@ msgstr ""
 
 #: engines/sui_book_grid.lua:1860
 #: engines/sui_book_grid.lua:1862
-#: modules/sui_module_coverdeck.lua:1609
-#: modules/sui_module_coverdeck.lua:1610
-#: modules/sui_module_currently.lua:1258
-#: modules/sui_module_currently.lua:1259
+#: modules/sui_module_coverdeck.lua:1613
+#: modules/sui_module_coverdeck.lua:1614
+#: modules/sui_module_currently.lua:1286
+#: modules/sui_module_currently.lua:1287
 msgid "Cover Size"
 msgstr ""
 
-#: modules/sui_module_currently.lua:1273
-#: modules/sui_module_currently.lua:1274
+#: modules/sui_module_currently.lua:1301
+#: modules/sui_module_currently.lua:1302
 msgid "Cover Spacing"
+msgstr ""
+
+#: modules/cover_stack/sui_module_cover_stack.lua:295
+#: modules/sui_moduleregistry.lua:193
+msgid "Cover Stack"
 msgstr ""
 
 #: engines/sui_group_cell.lua:259
@@ -2177,7 +2224,7 @@ msgid "Cover Type"
 msgstr ""
 
 #: engines/sui_group_cell.lua:590
-#: modules/sui_module_collections.lua:315
+#: modules/sui_module_collections.lua:291
 msgid "Cover for \"%s\""
 msgstr ""
 
@@ -2189,11 +2236,11 @@ msgstr ""
 msgid "Covers"
 msgstr ""
 
-#: screens/sui_menu.lua:2941
+#: screens/sui_menu.lua:2978
 msgid "Covers in List View"
 msgstr ""
 
-#: features/library/sui_group_actions.lua:128
+#: features/library/sui_group_actions.lua:136
 #: screens/sui_settings_window.lua:1019
 msgid "Create"
 msgstr ""
@@ -2212,9 +2259,9 @@ msgid "Create a \"Books\" folder"
 msgstr ""
 
 #: features/library/sui_facet_groups.lua:134
-#: features/library/sui_foldercovers.lua:847
-#: features/library/sui_foldercovers.lua:862
-#: features/library/sui_group_actions.lua:145
+#: features/library/sui_foldercovers.lua:859
+#: features/library/sui_foldercovers.lua:874
+#: features/library/sui_group_actions.lua:153
 #: features/library/sui_library_browse.lua:1027
 #: features/library/sui_series_grouping.lua:415
 msgid "Create collection"
@@ -2256,12 +2303,12 @@ msgstr ""
 #: features/sui_presets.lua:205
 #: features/sui_presets.lua:219
 #: features/sui_presets.lua:283
-#: modules/sui_module_currently.lua:325
-#: modules/sui_module_currently.lua:327
+#: modules/sui_module_currently.lua:331
+#: modules/sui_module_currently.lua:333
 msgid "Currently Reading"
 msgstr ""
 
-#: infra/sui_config.lua:3146
+#: infra/sui_config.lua:3163
 msgid "Custom"
 msgstr ""
 
@@ -2270,7 +2317,7 @@ msgstr ""
 msgid "Custom Actions"
 msgstr ""
 
-#: screens/sui_menu.lua:3234
+#: screens/sui_menu.lua:3275
 msgid "Custom Covers"
 msgstr ""
 
@@ -2376,7 +2423,7 @@ msgstr ""
 msgid "Dark"
 msgstr ""
 
-#: screens/sui_menu.lua:2243
+#: screens/sui_menu.lua:2280
 msgid "Darken"
 msgstr ""
 
@@ -2402,11 +2449,11 @@ msgstr ""
 msgid "Date added (oldest)"
 msgstr ""
 
-#: screens/stats/sui_stats_common.lua:303
+#: screens/stats/sui_stats_common.lua:315
 msgid "Date finished"
 msgstr ""
 
-#: screens/stats/sui_stats_common.lua:296
+#: screens/stats/sui_stats_common.lua:308
 msgid "Date started"
 msgstr ""
 
@@ -2471,22 +2518,22 @@ msgstr ""
 msgid "Decorations"
 msgstr ""
 
-#: features/dialogs/sui_dialogs.lua:285
+#: features/dialogs/sui_dialogs.lua:290
 #: features/sui_cover_elements.lua:137
 #: features/sui_quickactions.lua:2168
 #: features/sui_quickactions.lua:2437
 #: features/sui_style.lua:2480
 #: features/sui_style.lua:2527
-#: infra/sui_config.lua:1005
-#: infra/sui_config.lua:1072
-#: modules/sui_module_currently.lua:1297
+#: infra/sui_config.lua:1022
+#: infra/sui_config.lua:1089
+#: modules/sui_module_currently.lua:1325
 #: modules/sui_module_reading_goals.lua:1308
 #: modules/sui_module_tab_grid.lua:645
 #: screens/sui_menu.lua:452
 #: screens/sui_menu.lua:581
-#: screens/sui_menu.lua:3587
-#: screens/sui_menu.lua:3638
-#: screens/sui_titlebar.lua:1165
+#: screens/sui_menu.lua:3628
+#: screens/sui_menu.lua:3679
+#: screens/sui_titlebar.lua:1169
 msgid "Default"
 msgstr ""
 
@@ -2506,7 +2553,7 @@ msgstr ""
 msgid "Default Quotes"
 msgstr ""
 
-#: infra/sui_config.lua:1465
+#: infra/sui_config.lua:1482
 msgid "Default: %1"
 msgstr ""
 
@@ -2526,8 +2573,8 @@ msgstr ""
 msgid "Default: System"
 msgstr ""
 
-#: engines/sui_window.lua:2528
-#: engines/sui_window.lua:3889
+#: engines/sui_window.lua:2535
+#: engines/sui_window.lua:3896
 #: features/dialogs/sui_bento_sheet.lua:134
 #: features/library/sui_hold_rows.lua:136
 #: features/sui_manual_books.lua:85
@@ -2538,16 +2585,16 @@ msgstr ""
 #: features/sui_quickactions.lua:1531
 #: features/sui_quickactions.lua:2975
 #: features/sui_quickactions.lua:2980
-#: screens/sui_menu.lua:4123
-#: screens/sui_menu.lua:4126
+#: screens/sui_menu.lua:4164
 #: screens/sui_menu.lua:4167
+#: screens/sui_menu.lua:4208
 #: screens/sui_settings_window.lua:384
 #: screens/sui_settings_window.lua:432
 #: screens/sui_settings_window.lua:513
 msgid "Delete"
 msgstr ""
 
-#: screens/sui_menu.lua:4405
+#: screens/sui_menu.lua:4459
 msgid "Delete Settings"
 msgstr ""
 
@@ -2557,8 +2604,8 @@ msgstr ""
 
 #: features/sui_presets.lua:1021
 #: features/sui_presets.lua:1059
-#: screens/sui_menu.lua:4125
 #: screens/sui_menu.lua:4166
+#: screens/sui_menu.lua:4207
 msgid "Delete preset \"%s\"?"
 msgstr ""
 
@@ -2571,12 +2618,12 @@ msgstr ""
 msgid "Delete this book?"
 msgstr ""
 
-#: modules/sui_module_currently.lua:271
-#: modules/sui_module_currently.lua:1370
+#: modules/sui_module_currently.lua:274
+#: modules/sui_module_currently.lua:1398
 msgid "Description"
 msgstr ""
 
-#: modules/sui_module_currently.lua:1487
+#: modules/sui_module_currently.lua:1515
 msgid "Description Alignment"
 msgstr ""
 
@@ -2592,7 +2639,7 @@ msgstr ""
 msgid "Detail Inside Ring"
 msgstr ""
 
-#: modules/sui_module_currently.lua:1424
+#: modules/sui_module_currently.lua:1452
 msgid "Detailed"
 msgstr ""
 
@@ -2617,11 +2664,11 @@ msgstr ""
 msgid "Dimensions"
 msgstr ""
 
-#: screens/sui_menu.lua:2514
+#: screens/sui_menu.lua:2551
 msgid "Disable \"Lock Scale\" first to set a custom label scale."
 msgstr ""
 
-#: infra/sui_config.lua:1400
+#: infra/sui_config.lua:1417
 msgid "Disable \"Lock Scale\" first to set a per-module scale."
 msgstr ""
 
@@ -2645,7 +2692,7 @@ msgstr ""
 msgid "Dispatcher not available."
 msgstr ""
 
-#: screens/sui_menu.lua:2284
+#: screens/sui_menu.lua:2321
 msgid "Display"
 msgstr ""
 
@@ -2669,7 +2716,7 @@ msgstr ""
 msgid "Do you want to open %1?"
 msgstr ""
 
-#: screens/sui_menu.lua:4288
+#: screens/sui_menu.lua:4329
 msgid "Don't Invert Colored Icons in Night Mode"
 msgstr ""
 
@@ -2721,7 +2768,7 @@ msgstr ""
 msgid "Dot Pager"
 msgstr ""
 
-#: screens/sui_menu.lua:3124
+#: screens/sui_menu.lua:3161
 msgid "Dots"
 msgstr ""
 
@@ -2765,7 +2812,7 @@ msgstr ""
 msgid "Dust on the shelf was a clue."
 msgstr ""
 
-#: modules/sui_module_currently.lua:1300
+#: modules/sui_module_currently.lua:1328
 msgid "Dynamic"
 msgstr ""
 
@@ -2787,7 +2834,7 @@ msgstr ""
 msgid "Edit Custom Text"
 msgstr ""
 
-#: screens/sui_menu.lua:2139
+#: screens/sui_menu.lua:2176
 #: screens/sui_settings_window.lua:261
 msgid "Edit Home Screen Layout"
 msgstr ""
@@ -2828,9 +2875,9 @@ msgstr ""
 msgid "Empty"
 msgstr ""
 
-#: features/library/sui_foldercovers.lua:1701
-#: features/library/sui_foldercovers.lua:2108
-#: features/library/sui_foldercovers.lua:2127
+#: features/library/sui_foldercovers.lua:1713
+#: features/library/sui_foldercovers.lua:2120
+#: features/library/sui_foldercovers.lua:2139
 msgid "Empty folder"
 msgstr ""
 
@@ -2842,7 +2889,7 @@ msgstr ""
 msgid "Enable 'Browse by Author / Series / Tags' in the library menu first."
 msgstr ""
 
-#: screens/sui_menu.lua:1103
+#: screens/sui_menu.lua:1124
 msgid "Enable Navigation Bar"
 msgstr ""
 
@@ -2854,11 +2901,11 @@ msgstr ""
 msgid "Enable Status Bar"
 msgstr ""
 
-#: screens/sui_menu.lua:1747
+#: screens/sui_menu.lua:1768
 msgid "Enable Title Bar"
 msgstr ""
 
-#: screens/sui_menu.lua:2269
+#: screens/sui_menu.lua:2306
 msgid "Enable Wallpaper"
 msgstr ""
 
@@ -2882,7 +2929,7 @@ msgstr ""
 msgid "Enter the Unicode codepoint (hex) of a Nerd Fonts symbol.\nYou can look up codes with wakamaifondue.com using the file:\n  /koreader/fonts/nerdfonts/symbols.ttf\nLeave blank and press OK to remove a Nerd Font icon."
 msgstr ""
 
-#: screens/sui_menu.lua:3927
+#: screens/sui_menu.lua:3968
 msgid "Error applying pack:"
 msgstr ""
 
@@ -2895,7 +2942,7 @@ msgid "Error checking for updates: "
 msgstr ""
 
 #: features/sui_presets.lua:1159
-#: screens/sui_menu.lua:4272
+#: screens/sui_menu.lua:4313
 msgid "Error exporting preset: "
 msgstr ""
 
@@ -2904,7 +2951,7 @@ msgid "Error extracting zip: "
 msgstr ""
 
 #: features/sui_presets.lua:1133
-#: screens/sui_menu.lua:4245
+#: screens/sui_menu.lua:4286
 msgid "Error importing preset: "
 msgstr ""
 
@@ -2912,7 +2959,7 @@ msgstr ""
 msgid "Error in Reading Goals: check crash.log"
 msgstr ""
 
-#: screens/sui_menu.lua:3845
+#: screens/sui_menu.lua:3886
 msgid "Error installing pack:"
 msgstr ""
 
@@ -3065,7 +3112,7 @@ msgid "Export now…"
 msgstr ""
 
 #: features/sui_presets.lua:1147
-#: screens/sui_menu.lua:4259
+#: screens/sui_menu.lua:4300
 msgid "Export preset"
 msgstr ""
 
@@ -3086,11 +3133,11 @@ msgstr ""
 msgid "Extraction error: "
 msgstr ""
 
-#: modules/sui_moduleregistry.lua:411
+#: modules/sui_moduleregistry.lua:415
 msgid "Extras"
 msgstr ""
 
-#: screens/sui_menu.lua:4399
+#: screens/sui_menu.lua:4453
 msgid "Factory Reset"
 msgstr ""
 
@@ -3098,7 +3145,7 @@ msgstr ""
 msgid "Fade"
 msgstr ""
 
-#: screens/sui_menu.lua:2755
+#: screens/sui_menu.lua:2792
 msgid "Fade Intensity"
 msgstr ""
 
@@ -3106,15 +3153,15 @@ msgstr ""
 msgid "Fades finished books in the file browser. Other lists show them as usual."
 msgstr ""
 
-#: screens/sui_menu.lua:2756
+#: screens/sui_menu.lua:2793
 msgid "Fades finished books towards white.\n50% is the default."
 msgstr ""
 
-#: screens/sui_menu.lua:2244
+#: screens/sui_menu.lua:2281
 msgid "Fades the wallpaper towards black."
 msgstr ""
 
-#: screens/sui_menu.lua:2238
+#: screens/sui_menu.lua:2275
 msgid "Fades the wallpaper towards white to improve text readability."
 msgstr ""
 
@@ -3130,7 +3177,7 @@ msgstr ""
 msgid "Fancy a chapter or two?"
 msgstr ""
 
-#: screens/sui_menu.lua:2464
+#: screens/sui_menu.lua:2501
 msgid "Fast Book Closing"
 msgstr ""
 
@@ -3194,12 +3241,16 @@ msgstr ""
 msgid "File Manager"
 msgstr ""
 
-#: screens/sui_menu.lua:3142
+#: screens/sui_menu.lua:3179
 msgid "File Properties in List"
 msgstr ""
 
 #: features/sui_quickactions.lua:2244
 msgid "File Search"
+msgstr ""
+
+#: screens/sui_menu.lua:3181
+msgid "File Size in List"
 msgstr ""
 
 #: features/sui_backup.lua:598
@@ -3208,6 +3259,10 @@ msgstr ""
 
 #: features/sui_style.lua:2675
 msgid "File not found: "
+msgstr ""
+
+#: features/library/sui_search_action.lua:47
+msgid "File search"
 msgstr ""
 
 #: features/library/cover_editor/sui_cover_window.lua:131
@@ -3285,7 +3340,7 @@ msgstr ""
 msgid "Five"
 msgstr ""
 
-#: features/library/sui_group_actions.lua:156
+#: features/library/sui_group_actions.lua:164
 msgid "Fixed"
 msgstr ""
 
@@ -3294,15 +3349,15 @@ msgstr ""
 msgid "Fixed Height"
 msgstr ""
 
-#: screens/sui_menu.lua:2618
+#: screens/sui_menu.lua:2655
 msgid "Flash on every page turn"
 msgstr ""
 
-#: screens/sui_menu.lua:2605
+#: screens/sui_menu.lua:2642
 msgid "Flash when displaying covers"
 msgstr ""
 
-#: screens/sui_menu.lua:4315
+#: screens/sui_menu.lua:4356
 msgid "Flat"
 msgstr ""
 
@@ -3310,7 +3365,7 @@ msgstr ""
 msgid "Flat Library"
 msgstr ""
 
-#: screens/sui_menu.lua:3055
+#: screens/sui_menu.lua:3092
 msgid "Flat View"
 msgstr ""
 
@@ -3319,11 +3374,11 @@ msgid "Flat view"
 msgstr ""
 
 #: features/library/sui_label_options.lua:140
-#: screens/sui_menu.lua:1123
+#: screens/sui_menu.lua:1144
 msgid "Floating"
 msgstr ""
 
-#: modules/sui_module_coverdeck.lua:1622
+#: modules/sui_module_coverdeck.lua:1626
 msgid "Flow"
 msgstr ""
 
@@ -3347,10 +3402,10 @@ msgstr ""
 msgid "Folder Shortcuts"
 msgstr ""
 
-#: features/library/sui_foldercovers.lua:667
-#: features/library/sui_foldercovers.lua:750
-#: features/library/sui_foldercovers.lua:788
-#: features/library/sui_group_actions.lua:79
+#: features/library/sui_foldercovers.lua:679
+#: features/library/sui_foldercovers.lua:762
+#: features/library/sui_foldercovers.lua:800
+#: features/library/sui_group_actions.lua:87
 #: features/library/sui_library_browse.lua:555
 #: features/library/sui_series_grouping.lua:106
 msgid "Folder cover"
@@ -3360,11 +3415,11 @@ msgstr ""
 msgid "Folder covers, browse modes, series grouping"
 msgstr ""
 
-#: screens/sui_menu.lua:2916
+#: screens/sui_menu.lua:2953
 msgid "Folders"
 msgstr ""
 
-#: screens/sui_menu.lua:3045
+#: screens/sui_menu.lua:3082
 msgid "Folders and Files Mixed"
 msgstr ""
 
@@ -3373,20 +3428,20 @@ msgid "Folders mixed"
 msgstr ""
 
 #: engines/sui_book_grid.lua:1968
-#: modules/sui_module_coverdeck.lua:1778
-#: modules/sui_module_currently.lua:1401
+#: modules/sui_module_coverdeck.lua:1782
+#: modules/sui_module_currently.lua:1429
 msgid "Follow Style"
 msgstr ""
 
-#: screens/sui_menu.lua:3564
+#: screens/sui_menu.lua:3605
 msgid "Follow accent"
 msgstr ""
 
-#: screens/sui_menu.lua:3567
+#: screens/sui_menu.lua:3608
 msgid "Follows accent"
 msgstr ""
 
-#: infra/sui_config.lua:1031
+#: infra/sui_config.lua:1048
 #: screens/sui_quicksettings_bar.lua:1674
 msgid "Font"
 msgstr ""
@@ -3419,11 +3474,11 @@ msgstr ""
 msgid "Fourteen"
 msgstr ""
 
-#: infra/sui_config.lua:1518
+#: infra/sui_config.lua:1535
 msgid "Frame"
 msgstr ""
 
-#: screens/sui_menu.lua:4326
+#: screens/sui_menu.lua:4367
 msgid "Framed"
 msgstr ""
 
@@ -3465,11 +3520,11 @@ msgstr ""
 msgid "Frontlight not available on this device."
 msgstr ""
 
-#: infra/sui_config.lua:1782
+#: infra/sui_config.lua:1799
 msgid "Full"
 msgstr ""
 
-#: engines/sui_screen_engine.lua:2000
+#: engines/sui_screen_engine.lua:2001
 #: features/library/sui_label_options.lua:141
 #: screens/sui_settings_window.lua:571
 msgid "Full Width"
@@ -3479,7 +3534,7 @@ msgstr ""
 msgid "Full row"
 msgstr ""
 
-#: screens/sui_menu.lua:1122
+#: screens/sui_menu.lua:1143
 msgid "Full-width"
 msgstr ""
 
@@ -3495,12 +3550,12 @@ msgstr ""
 msgid "Gently."
 msgstr ""
 
-#: screens/sui_menu.lua:2382
+#: screens/sui_menu.lua:2419
 msgid "Gesture Only"
 msgstr ""
 
-#: screens/sui_menu.lua:3695
-#: screens/sui_menu.lua:3696
+#: screens/sui_menu.lua:3736
+#: screens/sui_menu.lua:3737
 msgid "Global Text Size"
 msgstr ""
 
@@ -3508,11 +3563,11 @@ msgstr ""
 msgid "Global custom actions & icons"
 msgstr ""
 
-#: screens/sui_menu.lua:3697
+#: screens/sui_menu.lua:3738
 msgid "Global scale applied to all of KOReader's interface text — menus, dialogs, titles, and Simple UI. It does not change the book's reading font size, which has its own setting.\n100% is the default size. Useful when a chosen UI font (see UI Font above) renders smaller or larger than usual."
 msgstr ""
 
-#: screens/sui_menu.lua:2496
+#: screens/sui_menu.lua:2533
 msgid "Global scale for all modules.\nIndividual overrides in Module Settings take precedence.\n100% is the default size."
 msgstr ""
 
@@ -3655,7 +3710,7 @@ msgid "Good. Some rules matter."
 msgstr ""
 
 #: features/library/sui_label_options.lua:130
-#: infra/sui_config.lua:1501
+#: infra/sui_config.lua:1518
 #: modules/reading_stats/sui_module_reading_stats.lua:1698
 #: modules/reading_stats/sui_module_reading_stats.lua:1708
 #: modules/sui_module_tab_grid.lua:647
@@ -3697,7 +3752,7 @@ msgid "Group Covers"
 msgstr ""
 
 #: features/library/sui_sort_sheet.lua:415
-#: screens/sui_menu.lua:2804
+#: screens/sui_menu.lua:2841
 msgid "Group by Series"
 msgstr ""
 
@@ -3709,7 +3764,7 @@ msgstr ""
 msgid "Group: select actions"
 msgstr ""
 
-#: modules/sui_module_currently.lua:1301
+#: modules/sui_module_currently.lua:1329
 msgid "Grows or shrinks the cover so its height always matches the text column, keeping the cover's proportions.\nThe spacing between cover and text stays as set above.\nThe Cover size setting still applies on top of this, and the cover never shrinks below its 100% size."
 msgstr ""
 
@@ -3801,7 +3856,7 @@ msgstr ""
 msgid "Hehe! Stop! Don't stop!"
 msgstr ""
 
-#: screens/sui_menu.lua:1129
+#: screens/sui_menu.lua:1150
 msgid "Height of the bottom navigation bar.\n100% is the default size."
 msgstr ""
 
@@ -3863,20 +3918,20 @@ msgstr ""
 
 #: modules/sui_module_quick_actions.lua:400
 #: modules/sui_module_quick_actions.lua:510
-#: screens/sui_menu.lua:1920
+#: screens/sui_menu.lua:1957
 #: screens/sui_quicksettings_bar.lua:1678
 msgid "Hide Label"
 msgstr ""
 
-#: screens/sui_menu.lua:4340
+#: screens/sui_menu.lua:4394
 msgid "Hide Menu Items"
 msgstr ""
 
-#: screens/sui_menu.lua:3214
+#: screens/sui_menu.lua:3255
 msgid "Hide Selection Underline"
 msgstr ""
 
-#: screens/sui_menu.lua:3289
+#: screens/sui_menu.lua:3330
 msgid "Hide Shell Scripts"
 msgstr ""
 
@@ -3905,7 +3960,7 @@ msgstr ""
 msgid "Hides the pagination bar on the homescreen.\nNot available when Navpager is active."
 msgstr ""
 
-#: screens/sui_menu.lua:2437
+#: screens/sui_menu.lua:2474
 msgid "High-Quality Cover"
 msgstr ""
 
@@ -3921,7 +3976,7 @@ msgstr ""
 msgid "Highlights"
 msgstr ""
 
-#: screens/sui_menu.lua:3158
+#: screens/sui_menu.lua:3199
 msgid "Hints"
 msgstr ""
 
@@ -3953,8 +4008,8 @@ msgstr ""
 #: features/sui_backup.lua:117
 #: infra/patches/sui_filemanager_patches.lua:803
 #: infra/patches/sui_filemanager_patches.lua:813
-#: screens/sui_menu.lua:2333
-#: screens/sui_menu.lua:4505
+#: screens/sui_menu.lua:2370
+#: screens/sui_menu.lua:4559
 #: screens/sui_settings_window.lua:164
 #: screens/sui_settings_window.lua:935
 msgid "Home Screen"
@@ -3981,7 +4036,7 @@ msgstr ""
 msgid "Home folder + subfolders"
 msgstr ""
 
-#: screens/sui_menu.lua:2645
+#: screens/sui_menu.lua:2682
 msgid "Home key opens Home Screen"
 msgstr ""
 
@@ -3993,7 +4048,7 @@ msgstr ""
 msgid "Hope the books were jealous."
 msgstr ""
 
-#: modules/sui_module_currently.lua:1275
+#: modules/sui_module_currently.lua:1303
 msgid "Horizontal space between the cover and the text.\n100% is the default spacing."
 msgstr ""
 
@@ -4476,18 +4531,18 @@ msgstr ""
 msgid "Icon"
 msgstr ""
 
-#: screens/sui_menu.lua:3765
+#: screens/sui_menu.lua:3806
 msgid "Icon Packs"
 msgstr ""
 
-#: screens/sui_menu.lua:3940
+#: screens/sui_menu.lua:3981
 msgid "Icon Presets"
 msgstr ""
 
-#: screens/sui_menu.lua:1046
-#: screens/sui_menu.lua:1152
-#: screens/sui_menu.lua:1153
-#: screens/sui_menu.lua:1220
+#: screens/sui_menu.lua:1067
+#: screens/sui_menu.lua:1173
+#: screens/sui_menu.lua:1174
+#: screens/sui_menu.lua:1241
 msgid "Icon Size"
 msgstr ""
 
@@ -4500,7 +4555,7 @@ msgid "Icon: Default"
 msgstr ""
 
 #: screens/sui_menu.lua:243
-#: screens/sui_menu.lua:3711
+#: screens/sui_menu.lua:3752
 msgid "Icons"
 msgstr ""
 
@@ -4508,7 +4563,7 @@ msgstr ""
 msgid "Icons only"
 msgstr ""
 
-#: screens/sui_menu.lua:4289
+#: screens/sui_menu.lua:4330
 msgid "Icons that contain color keep their original colors in night mode instead of being inverted.\nMonochrome icons are not affected and keep following the interface colors.\nRequires a color screen."
 msgstr ""
 
@@ -4529,7 +4584,7 @@ msgid "Import Backup…"
 msgstr ""
 
 #: features/sui_presets.lua:1110
-#: screens/sui_menu.lua:4221
+#: screens/sui_menu.lua:4262
 msgid "Import preset"
 msgstr ""
 
@@ -4585,15 +4640,15 @@ msgstr ""
 msgid "Inside Cover"
 msgstr ""
 
-#: screens/sui_menu.lua:3850
+#: screens/sui_menu.lua:3891
 msgid "Install pack from ZIP"
 msgstr ""
 
-#: screens/sui_menu.lua:2753
+#: screens/sui_menu.lua:2790
 msgid "Intensity"
 msgstr ""
 
-#: screens/sui_menu.lua:2634
+#: screens/sui_menu.lua:2671
 msgid "Interaction"
 msgstr ""
 
@@ -4601,7 +4656,7 @@ msgstr ""
 msgid "Invalid arrangement."
 msgstr ""
 
-#: screens/sui_menu.lua:1334
+#: screens/sui_menu.lua:1355
 msgid "Invalid arrangement.\nKeep items between the Left and Right separators."
 msgstr ""
 
@@ -4623,7 +4678,7 @@ msgstr ""
 msgid "Invalid preset file"
 msgstr ""
 
-#: screens/sui_menu.lua:2234
+#: screens/sui_menu.lua:2271
 msgid "Invert in Night Mode"
 msgstr ""
 
@@ -4739,26 +4794,26 @@ msgstr ""
 msgid "Italic"
 msgstr ""
 
-#: infra/sui_config.lua:1195
-#: infra/sui_config.lua:2230
+#: infra/sui_config.lua:1212
+#: infra/sui_config.lua:2247
 #: modules/reading_stats/sui_module_reading_stats.lua:1615
-#: modules/sui_module_coverdeck.lua:1721
-#: modules/sui_module_coverdeck.lua:1733
-#: modules/sui_module_currently.lua:1342
-#: modules/sui_module_currently.lua:1354
+#: modules/sui_module_coverdeck.lua:1725
+#: modules/sui_module_coverdeck.lua:1737
+#: modules/sui_module_currently.lua:1370
+#: modules/sui_module_currently.lua:1382
 #: screens/sui_menu.lua:838
 #: screens/sui_menu.lua:843
 #: screens/sui_menu.lua:914
-#: screens/sui_menu.lua:1055
-#: screens/sui_menu.lua:1930
-#: screens/sui_menu.lua:1935
-#: screens/sui_menu.lua:1961
+#: screens/sui_menu.lua:1076
+#: screens/sui_menu.lua:1967
+#: screens/sui_menu.lua:1972
+#: screens/sui_menu.lua:1998
 msgid "Items"
 msgstr ""
 
-#: screens/sui_menu.lua:3418
-#: screens/sui_menu.lua:3427
-#: screens/sui_menu.lua:3452
+#: screens/sui_menu.lua:3459
+#: screens/sui_menu.lua:3468
+#: screens/sui_menu.lua:3493
 msgid "Items per Page"
 msgstr ""
 
@@ -4766,8 +4821,8 @@ msgstr ""
 #: features/library/sui_sort_sheet.lua:379
 #: features/library/sui_sort_sheet.lua:539
 #: features/library/sui_sort_sheet.lua:551
-#: screens/sui_menu.lua:3428
-#: screens/sui_menu.lua:3453
+#: screens/sui_menu.lua:3469
+#: screens/sui_menu.lua:3494
 msgid "Items per page"
 msgstr ""
 
@@ -4815,7 +4870,7 @@ msgstr ""
 msgid "Just the corners?"
 msgstr ""
 
-#: infra/sui_config.lua:2135
+#: infra/sui_config.lua:2152
 #: modules/sui_module_quick_actions.lua:604
 msgid "Justified"
 msgstr ""
@@ -4840,7 +4895,7 @@ msgstr ""
 msgid "Keep your streak alive!"
 msgstr ""
 
-#: screens/sui_menu.lua:2465
+#: screens/sui_menu.lua:2502
 msgid "Keeps the Home Screen in memory while you read, so closing a book returns to it instantly instead of rebuilding it. Uses more RAM while a book is open."
 msgstr ""
 
@@ -4853,36 +4908,36 @@ msgid "Kindly. Don't get used to it."
 msgstr ""
 
 #: engines/sui_group_cell.lua:321
-#: infra/sui_config.lua:1134
+#: infra/sui_config.lua:1151
 #: modules/reading_stats/sui_module_reading_stats.lua:1604
 #: modules/sui_module_action_list.lua:382
 #: modules/sui_module_action_list.lua:397
-#: modules/sui_module_collections.lua:486
+#: modules/sui_module_collections.lua:462
 #: modules/sui_module_quick_actions.lua:560
 #: modules/sui_module_reading_goals.lua:1174
 #: screens/sui_quicksettings_bar.lua:1662
 msgid "Label"
 msgstr ""
 
-#: screens/sui_menu.lua:1175
+#: screens/sui_menu.lua:1196
 msgid "Label Font"
 msgstr ""
 
-#: screens/sui_menu.lua:2516
+#: screens/sui_menu.lua:2553
 msgid "Label Scale"
 msgstr ""
 
-#: screens/sui_menu.lua:1163
-#: screens/sui_menu.lua:1164
-#: screens/sui_menu.lua:1221
+#: screens/sui_menu.lua:1184
+#: screens/sui_menu.lua:1185
+#: screens/sui_menu.lua:1242
 msgid "Label Size"
 msgstr ""
 
-#: infra/sui_config.lua:2167
+#: infra/sui_config.lua:2184
 msgid "Label inside background"
 msgstr ""
 
-#: screens/sui_menu.lua:2511
+#: screens/sui_menu.lua:2548
 msgid "Labels"
 msgstr ""
 
@@ -4890,7 +4945,7 @@ msgstr ""
 msgid "Lamp"
 msgstr ""
 
-#: screens/sui_menu.lua:3395
+#: screens/sui_menu.lua:3436
 msgid "Landscape Mosaic Mode"
 msgstr ""
 
@@ -4923,11 +4978,15 @@ msgstr ""
 msgid "Last backup: never"
 msgstr ""
 
+#: modules/cover_stack/sui_cover_stack_sources.lua:289
+msgid "Last opened"
+msgstr ""
+
 #: features/library/sui_sort_sheet.lua:140
 msgid "Last read"
 msgstr ""
 
-#: features/dialogs/sui_dialogs.lua:218
+#: features/dialogs/sui_dialogs.lua:223
 #: infra/sui_updater.lua:636
 msgid "Later"
 msgstr ""
@@ -4937,11 +4996,11 @@ msgid "Later tonight."
 msgstr ""
 
 #: features/library/sui_label_options.lua:139
-#: modules/sui_module_currently.lua:1294
+#: modules/sui_module_currently.lua:1322
 #: modules/sui_module_quick_actions.lua:574
 #: modules/sui_module_reading_goals.lua:1306
-#: screens/sui_menu.lua:1120
-#: screens/sui_menu.lua:2633
+#: screens/sui_menu.lua:1141
+#: screens/sui_menu.lua:2670
 msgid "Layout"
 msgstr ""
 
@@ -4970,17 +5029,17 @@ msgstr ""
 msgid "Leave the shallows to others."
 msgstr ""
 
-#: screens/sui_menu.lua:3290
+#: screens/sui_menu.lua:3331
 msgid "Leaves .sh files, such as the KOReader launcher on Kindle, out of the library folders."
 msgstr ""
 
-#: infra/sui_config.lua:2132
+#: infra/sui_config.lua:2149
 #: modules/critter/sui_menu.lua:141
 #: modules/sui_module_quick_actions.lua:605
 #: screens/sui_menu.lua:691
 #: screens/sui_menu.lua:900
-#: screens/sui_menu.lua:1301
-#: screens/sui_menu.lua:1506
+#: screens/sui_menu.lua:1322
+#: screens/sui_menu.lua:1527
 msgid "Left"
 msgstr ""
 
@@ -5030,8 +5089,8 @@ msgstr ""
 msgid "Let's start again today."
 msgstr ""
 
-#: screens/sui_menu.lua:3655
-#: screens/sui_menu.lua:3657
+#: screens/sui_menu.lua:3696
+#: screens/sui_menu.lua:3698
 msgid "Letter Spacing"
 msgstr ""
 
@@ -5039,22 +5098,22 @@ msgstr ""
 #: features/sui_backup.lua:127
 #: features/sui_quickactions.lua:643
 #: infra/sui_config.lua:125
-#: infra/sui_config.lua:445
+#: infra/sui_config.lua:462
 #: modules/reading_stats/sui_module_reading_stats.lua:496
 #: modules/reading_stats/sui_module_reading_stats.lua:497
 #: modules/reading_stats/sui_module_reading_stats.lua:498
-#: screens/sui_menu.lua:2334
-#: screens/sui_menu.lua:2887
-#: screens/sui_menu.lua:4509
+#: screens/sui_menu.lua:2371
+#: screens/sui_menu.lua:2924
+#: screens/sui_menu.lua:4563
 #: screens/sui_settings_window.lua:180
 #: screens/sui_settings_window.lua:938
-#: screens/sui_titlebar.lua:1222
-#: screens/sui_titlebar.lua:1345
+#: screens/sui_titlebar.lua:1226
+#: screens/sui_titlebar.lua:1349
 msgid "Library"
 msgstr ""
 
-#: screens/sui_menu.lua:1780
-#: screens/sui_menu.lua:1783
+#: screens/sui_menu.lua:1801
+#: screens/sui_menu.lua:1804
 msgid "Library Buttons"
 msgstr ""
 
@@ -5062,11 +5121,15 @@ msgstr ""
 msgid "Library View"
 msgstr ""
 
-#: screens/sui_menu.lua:2817
+#: screens/sui_menu.lua:2854
 msgid "Library captions changed.\n\nRestart now?"
 msgstr ""
 
-#: screens/sui_menu.lua:2254
+#: features/library/sui_search_action.lua:48
+msgid "Library search"
+msgstr ""
+
+#: screens/sui_menu.lua:2291
 msgid "Library/History/Collections"
 msgstr ""
 
@@ -5075,7 +5138,7 @@ msgstr ""
 msgid "Light"
 msgstr ""
 
-#: screens/sui_menu.lua:2237
+#: screens/sui_menu.lua:2274
 msgid "Lighten"
 msgstr ""
 
@@ -5083,11 +5146,11 @@ msgstr ""
 msgid "List"
 msgstr ""
 
-#: screens/sui_menu.lua:3121
+#: screens/sui_menu.lua:3158
 msgid "List Progress Bar Style"
 msgstr ""
 
-#: screens/sui_menu.lua:2890
+#: screens/sui_menu.lua:2927
 msgid "List View"
 msgstr ""
 
@@ -5095,7 +5158,7 @@ msgstr ""
 msgid "Listen. The children of the night."
 msgstr ""
 
-#: screens/sui_menu.lua:3303
+#: screens/sui_menu.lua:3344
 msgid "Lists books without an author, series or tag as a separate group in the Authors, Series and Tags views."
 msgstr ""
 
@@ -5111,12 +5174,17 @@ msgstr ""
 msgid "Loading statistics…"
 msgstr ""
 
-#: screens/sui_menu.lua:2481
+#: screens/sui_menu.lua:2518
 msgid "Lock Scale"
 msgstr ""
 
-#: infra/sui_config.lua:1951
+#: infra/sui_config.lua:1968
 msgid "Long Press"
+msgstr ""
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:218
+#: modules/cover_stack/sui_cover_stack_sources.lua:225
+msgid "Long press to configure"
 msgstr ""
 
 #: screens/sui_onboarding.lua:320
@@ -5159,7 +5227,7 @@ msgstr ""
 msgid "Look of the frontlight and warmth sliders."
 msgstr ""
 
-#: screens/sui_menu.lua:4311
+#: screens/sui_menu.lua:4352
 msgid "Look of the progress bars on the Home Screen. Library list progress bars set to \"Style\" follow it."
 msgstr ""
 
@@ -5240,16 +5308,16 @@ msgstr ""
 msgid "Make sure you can still open Simple UI settings, e.g. with a quick action."
 msgstr ""
 
-#: screens/sui_menu.lua:2646
+#: screens/sui_menu.lua:2683
 msgid "Makes the device's physical Home key open the SimpleUI Home Screen — while reading and while browsing files — instead of KOReader's native Home behaviour. The file browser title-bar home icon still goes to the home folder."
 msgstr ""
 
 #: features/sui_presets.lua:995
 #: features/sui_presets.lua:1040
 #: features/sui_presets.lua:1045
-#: screens/sui_menu.lua:4095
-#: screens/sui_menu.lua:4146
-#: screens/sui_menu.lua:4151
+#: screens/sui_menu.lua:4136
+#: screens/sui_menu.lua:4187
+#: screens/sui_menu.lua:4192
 msgid "Manage presets"
 msgstr ""
 
@@ -5262,7 +5330,7 @@ msgstr ""
 msgid "Manual Yearly Count — %d"
 msgstr ""
 
-#: modules/sui_module_collections.lua:215
+#: modules/sui_module_collections.lua:214
 msgid "Manual order"
 msgstr ""
 
@@ -5278,7 +5346,7 @@ msgstr ""
 msgid "March"
 msgstr ""
 
-#: screens/sui_menu.lua:3163
+#: screens/sui_menu.lua:3204
 msgid "Marks the books that have been opened with a folded corner."
 msgstr ""
 
@@ -5303,8 +5371,8 @@ msgstr ""
 msgid "Medium"
 msgstr ""
 
-#: screens/sui_titlebar.lua:122
-#: screens/sui_titlebar.lua:127
+#: screens/sui_titlebar.lua:123
+#: screens/sui_titlebar.lua:128
 msgid "Menu"
 msgstr ""
 
@@ -5384,17 +5452,17 @@ msgstr ""
 msgid "Modified"
 msgstr ""
 
-#: screens/sui_menu.lua:3625
-#: screens/sui_menu.lua:4302
+#: screens/sui_menu.lua:3666
+#: screens/sui_menu.lua:4343
 msgid "Module Labels"
 msgstr ""
 
-#: screens/sui_menu.lua:2492
+#: screens/sui_menu.lua:2529
 msgid "Module Scale"
 msgstr ""
 
-#: infra/sui_config.lua:1948
-#: screens/sui_menu.lua:2146
+#: infra/sui_config.lua:1965
+#: screens/sui_menu.lua:2183
 msgid "Module Settings"
 msgstr ""
 
@@ -5402,21 +5470,21 @@ msgstr ""
 msgid "Module Width"
 msgstr ""
 
-#: screens/sui_menu.lua:3769
+#: screens/sui_menu.lua:3810
 msgid "Module unavailable"
 msgstr ""
 
-#: screens/sui_menu.lua:2491
-#: screens/sui_menu.lua:2672
-#: screens/sui_menu.lua:2893
+#: screens/sui_menu.lua:2528
+#: screens/sui_menu.lua:2709
+#: screens/sui_menu.lua:2930
 msgid "Modules"
 msgstr ""
 
-#: screens/sui_menu.lua:2134
+#: screens/sui_menu.lua:2171
 msgid "Modules  (%d)"
 msgstr ""
 
-#: engines/sui_screen_engine.lua:2835
+#: engines/sui_screen_engine.lua:2836
 msgid "Modules exceed the visible area.\nMove some to another page or adjust the scale."
 msgstr ""
 
@@ -5485,7 +5553,11 @@ msgstr ""
 msgid "More"
 msgstr ""
 
-#: main.lua:367
+#: modules/cover_stack/sui_cover_stack_sources.lua:281
+msgid "More Books"
+msgstr ""
+
+#: main.lua:396
 msgid "More by %s (%d)"
 msgstr ""
 
@@ -5541,7 +5613,7 @@ msgstr ""
 msgid "Morning. You slept six hours."
 msgstr ""
 
-#: screens/sui_menu.lua:2889
+#: screens/sui_menu.lua:2926
 msgid "Mosaic View"
 msgstr ""
 
@@ -5561,7 +5633,7 @@ msgstr ""
 msgid "Mostly with my face."
 msgstr ""
 
-#: engines/sui_window.lua:3872
+#: engines/sui_window.lua:3879
 msgid "Move down"
 msgstr ""
 
@@ -5569,12 +5641,12 @@ msgstr ""
 msgid "Move row"
 msgstr ""
 
-#: engines/sui_window.lua:3866
+#: engines/sui_window.lua:3873
 #: screens/sui_settings_window.lua:554
 msgid "Move to page"
 msgstr ""
 
-#: engines/sui_window.lua:3869
+#: engines/sui_window.lua:3876
 msgid "Move up"
 msgstr ""
 
@@ -5584,6 +5656,10 @@ msgstr ""
 
 #: modules/critter/sui_voice_phrases.lua:233
 msgid "Moving on."
+msgstr ""
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:442
+msgid "My Books"
 msgstr ""
 
 #: modules/sui_module_quote.lua:1451
@@ -5616,11 +5692,11 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: modules/sui_module_collections.lua:216
+#: modules/sui_module_collections.lua:215
 msgid "Name (A–Z)"
 msgstr ""
 
-#: modules/sui_module_collections.lua:217
+#: modules/sui_module_collections.lua:216
 msgid "Name (Z–A)"
 msgstr ""
 
@@ -5634,19 +5710,19 @@ msgid "Natural"
 msgstr ""
 
 #: screens/sui_bottombar.lua:776
-#: screens/sui_menu.lua:2713
+#: screens/sui_menu.lua:2750
 msgid "Navigation Bar"
 msgstr ""
 
-#: screens/sui_menu.lua:2263
+#: screens/sui_menu.lua:2300
 msgid "Navigation Bar Opacity"
 msgstr ""
 
-#: screens/sui_menu.lua:1128
+#: screens/sui_menu.lua:1149
 msgid "Navigation Bar Size"
 msgstr ""
 
-#: screens/sui_menu.lua:1110
+#: screens/sui_menu.lua:1131
 msgid "Navigation Bar will be %s after restart.\n\nRestart now?"
 msgstr ""
 
@@ -5695,7 +5771,7 @@ msgstr ""
 msgid "Network manager unavailable."
 msgstr ""
 
-#: screens/sui_menu.lua:2393
+#: screens/sui_menu.lua:2430
 msgid "Never"
 msgstr ""
 
@@ -5710,8 +5786,8 @@ msgstr ""
 #: engines/sui_book_grid.lua:509
 #: engines/sui_book_sources.lua:344
 #: features/library/sui_cover_widgets.lua:505
-#: features/library/sui_foldercovers.lua:1561
-#: features/library/sui_foldercovers.lua:1933
+#: features/library/sui_foldercovers.lua:1573
+#: features/library/sui_foldercovers.lua:1945
 msgid "New"
 msgstr ""
 
@@ -5737,7 +5813,7 @@ msgstr ""
 msgid "New Quick Action"
 msgstr ""
 
-#: features/library/sui_group_actions.lua:126
+#: features/library/sui_group_actions.lua:134
 msgid "New collection name"
 msgstr ""
 
@@ -5851,7 +5927,7 @@ msgstr ""
 msgid "No .lua files found in sui_quotes/"
 msgstr ""
 
-#: screens/sui_menu.lua:3888
+#: screens/sui_menu.lua:3929
 msgid "No .zip files found.\nPlace .zip files in:\n%1"
 msgstr ""
 
@@ -5893,7 +5969,7 @@ msgstr ""
 msgid "No books finished in %s"
 msgstr ""
 
-#: features/library/sui_foldercovers.lua:671
+#: features/library/sui_foldercovers.lua:683
 msgid "No books found in this folder."
 msgstr ""
 
@@ -5902,7 +5978,7 @@ msgid "No books found in this series."
 msgstr ""
 
 #: engines/sui_group_cell.lua:594
-#: features/library/sui_group_actions.lua:44
+#: features/library/sui_group_actions.lua:52
 #: features/library/sui_library_browse.lua:559
 #: features/sui_quickactions.lua:765
 msgid "No books found."
@@ -5925,7 +6001,7 @@ msgid "No books opened yet"
 msgstr ""
 
 #: modules/sui_module_coverdeck.lua:990
-#: modules/sui_module_currently.lua:456
+#: modules/sui_module_currently.lua:464
 msgid "No books to show yet — open a book to see it here."
 msgstr ""
 
@@ -5942,21 +6018,22 @@ msgstr ""
 msgid "No collection selected  —  long press to configure"
 msgstr ""
 
-#: modules/sui_module_coverdeck.lua:1679
+#: modules/sui_module_coverdeck.lua:1683
 msgid "No collections found"
 msgstr ""
 
-#: modules/sui_module_collections.lua:416
-#: modules/sui_module_collections.lua:457
+#: modules/cover_stack/sui_cover_stack_menu.lua:55
+#: modules/sui_module_collections.lua:392
+#: modules/sui_module_collections.lua:433
 #: modules/sui_module_feat_coll.lua:88
 msgid "No collections found."
 msgstr ""
 
-#: modules/sui_module_collections.lua:524
+#: modules/sui_module_collections.lua:500
 msgid "No collections selected"
 msgstr ""
 
-#: modules/sui_module_collections.lua:523
+#: modules/sui_module_collections.lua:499
 msgid "No collections selected  —  long press to configure"
 msgstr ""
 
@@ -5993,7 +6070,7 @@ msgstr ""
 msgid "No filepath."
 msgstr ""
 
-#: features/sui_quickactions.lua:3113
+#: features/sui_quickactions.lua:3085
 msgid "No folder, collection or plugin configured.\nGo to Simple UI → Settings → Quick Actions to set one."
 msgstr ""
 
@@ -6017,30 +6094,30 @@ msgstr ""
 msgid "No icons found in:"
 msgstr ""
 
-#: engines/sui_window.lua:3572
-#: engines/sui_window.lua:4365
+#: engines/sui_window.lua:3579
+#: engines/sui_window.lua:4372
 msgid "No items available."
 msgstr ""
 
-#: engines/sui_window.lua:4100
-#: infra/sui_config.lua:2231
+#: engines/sui_window.lua:4107
+#: infra/sui_config.lua:2248
 #: modules/reading_stats/sui_module_reading_stats.lua:1618
 #: modules/sui_module_action_list.lua:328
-#: modules/sui_module_collections.lua:383
+#: modules/sui_module_collections.lua:359
 #: modules/sui_module_quick_actions.lua:414
 #: modules/sui_module_reading_goals.lua:1276
 #: screens/sui_menu.lua:362
 #: screens/sui_menu.lua:856
 #: screens/sui_menu.lua:916
-#: screens/sui_menu.lua:1415
-#: screens/sui_menu.lua:1522
-#: screens/sui_menu.lua:1625
-#: screens/sui_menu.lua:1938
-#: screens/sui_menu.lua:1963
+#: screens/sui_menu.lua:1436
+#: screens/sui_menu.lua:1543
+#: screens/sui_menu.lua:1646
+#: screens/sui_menu.lua:1975
+#: screens/sui_menu.lua:2000
 msgid "No items selected."
 msgstr ""
 
-#: engines/sui_window.lua:4274
+#: engines/sui_window.lua:4281
 #: screens/sui_settings_window.lua:452
 #: screens/sui_settings_window.lua:580
 msgid "No modules"
@@ -6050,7 +6127,7 @@ msgstr ""
 msgid "No other pages available."
 msgstr ""
 
-#: screens/sui_menu.lua:3909
+#: screens/sui_menu.lua:3950
 msgid "No packs found."
 msgstr ""
 
@@ -6059,12 +6136,12 @@ msgid "No plugins found."
 msgstr ""
 
 #: features/sui_presets.lua:1117
-#: screens/sui_menu.lua:4229
+#: screens/sui_menu.lua:4270
 msgid "No preset files found.\nPlace .lua files in:\n%1"
 msgstr ""
 
 #: features/sui_presets.lua:1094
-#: screens/sui_menu.lua:4205
+#: screens/sui_menu.lua:4246
 msgid "No presets found."
 msgstr ""
 
@@ -6088,7 +6165,7 @@ msgstr ""
 msgid "No reading yet today. Shall we fix that?"
 msgstr ""
 
-#: features/sui_quickactions.lua:3343
+#: features/sui_quickactions.lua:3315
 msgid "No recent books."
 msgstr ""
 
@@ -6110,8 +6187,8 @@ msgstr ""
 msgid "No statistics found for this book."
 msgstr ""
 
-#: modules/sui_module_coverdeck.lua:1714
-#: modules/sui_module_currently.lua:1336
+#: modules/sui_module_coverdeck.lua:1718
+#: modules/sui_module_currently.lua:1364
 #: screens/sui_quicksettings_bar.lua:1593
 msgid "No statistics selected."
 msgstr ""
@@ -6141,7 +6218,7 @@ msgstr ""
 msgid "No tabs."
 msgstr ""
 
-#: screens/sui_menu.lua:2219
+#: screens/sui_menu.lua:2256
 msgid "No wallpapers found."
 msgstr ""
 
@@ -6149,7 +6226,7 @@ msgstr ""
 #: engines/sui_book_grid.lua:2089
 #: features/sui_arrange.lua:780
 #: features/sui_quickactions.lua:2454
-#: infra/sui_config.lua:1072
+#: infra/sui_config.lua:1089
 msgid "None"
 msgstr ""
 
@@ -6173,6 +6250,11 @@ msgstr ""
 msgid "Not all nights need be long."
 msgstr ""
 
+#: modules/cover_stack/sui_module_cover_stack.lua:154
+#: modules/cover_stack/sui_module_cover_stack.lua:197
+msgid "Not configured"
+msgstr ""
+
 #: modules/critter/sui_dialog.lua:60
 msgid "Not now"
 msgstr ""
@@ -6191,8 +6273,8 @@ msgstr ""
 
 #: modules/critter/sui_menu.lua:100
 #: modules/sui_module_reading_goals.lua:1183
-#: screens/sui_menu.lua:3545
-#: screens/sui_menu.lua:3567
+#: screens/sui_menu.lua:3586
+#: screens/sui_menu.lua:3608
 msgid "Not set"
 msgstr ""
 
@@ -6249,6 +6331,10 @@ msgstr ""
 msgid "Nowhere exciting yet."
 msgstr ""
 
+#: screens/sui_menu.lua:1036
+msgid "Number inside"
+msgstr ""
+
 #: engines/sui_book_grid.lua:1878
 #: engines/sui_book_grid.lua:1879
 msgid "Number of Books"
@@ -6262,8 +6348,8 @@ msgstr ""
 msgid "O'Clock"
 msgstr ""
 
-#: features/dialogs/sui_dialogs.lua:178
-#: features/dialogs/sui_dialogs.lua:425
+#: features/dialogs/sui_dialogs.lua:183
+#: features/dialogs/sui_dialogs.lua:431
 #: features/sui_quickactions.lua:2110
 #: infra/sui_compat_check.lua:133
 msgid "OK"
@@ -6300,15 +6386,15 @@ msgstr ""
 #: engines/sui_book_grid.lua:2056
 #: engines/sui_book_grid.lua:2082
 #: features/sui_cover_elements.lua:305
-#: modules/sui_module_coverdeck.lua:1815
-#: modules/sui_module_currently.lua:1445
-#: screens/sui_menu.lua:1265
-#: screens/sui_menu.lua:1473
-#: screens/sui_menu.lua:2782
-#: screens/sui_menu.lua:2926
-#: screens/sui_menu.lua:4483
-#: screens/sui_topbar.lua:348
-#: screens/sui_topbar.lua:355
+#: modules/sui_module_coverdeck.lua:1819
+#: modules/sui_module_currently.lua:1473
+#: screens/sui_menu.lua:1286
+#: screens/sui_menu.lua:1494
+#: screens/sui_menu.lua:2819
+#: screens/sui_menu.lua:2963
+#: screens/sui_menu.lua:4537
+#: screens/sui_topbar.lua:354
+#: screens/sui_topbar.lua:361
 msgid "Off"
 msgstr ""
 
@@ -6368,12 +6454,12 @@ msgstr ""
 #: engines/sui_book_grid.lua:2082
 #: features/sui_cover_elements.lua:307
 #: features/sui_cover_elements.lua:312
-#: modules/sui_module_coverdeck.lua:1815
-#: modules/sui_module_currently.lua:1445
-#: screens/sui_menu.lua:1265
-#: screens/sui_menu.lua:1473
-#: screens/sui_menu.lua:2926
-#: screens/sui_menu.lua:4483
+#: modules/sui_module_coverdeck.lua:1819
+#: modules/sui_module_currently.lua:1473
+#: screens/sui_menu.lua:1286
+#: screens/sui_menu.lua:1494
+#: screens/sui_menu.lua:2963
+#: screens/sui_menu.lua:4537
 msgid "On"
 msgstr ""
 
@@ -6390,7 +6476,7 @@ msgstr ""
 msgid "On it!"
 msgstr ""
 
-#: modules/sui_module_coverdeck.lua:1765
+#: modules/sui_module_coverdeck.lua:1769
 msgid "On side covers too"
 msgstr ""
 
@@ -6418,7 +6504,7 @@ msgstr ""
 msgid "One"
 msgstr ""
 
-#: screens/sui_menu.lua:2944
+#: screens/sui_menu.lua:2981
 msgid "One Cover"
 msgstr ""
 
@@ -6466,7 +6552,7 @@ msgstr ""
 #: features/library/sui_library_search.lua:57
 #: features/library/sui_library_search.lua:130
 #: features/sui_quickactions.lua:240
-#: features/sui_quickactions.lua:3298
+#: features/sui_quickactions.lua:3270
 #: modules/sui_module_quote.lua:1298
 #: screens/stats/sui_book_stats_window.lua:74
 msgid "Open"
@@ -6510,7 +6596,7 @@ msgstr ""
 
 #: engines/sui_screen_engine.lua:663
 #: features/library/sui_library_search.lua:56
-#: features/sui_quickactions.lua:3297
+#: features/sui_quickactions.lua:3269
 #: modules/sui_module_quote.lua:1297
 #: screens/stats/sui_book_stats_window.lua:72
 msgid "Open this file?"
@@ -6520,15 +6606,15 @@ msgstr ""
 msgid "Open with…"
 msgstr ""
 
-#: screens/sui_menu.lua:3165
+#: screens/sui_menu.lua:3206
 msgid "Opened Books in Collections"
 msgstr ""
 
-#: screens/sui_menu.lua:3164
+#: screens/sui_menu.lua:3205
 msgid "Opened Books in History"
 msgstr ""
 
-#: screens/sui_menu.lua:3160
+#: screens/sui_menu.lua:3201
 msgid "Opened Books in Library"
 msgstr ""
 
@@ -6545,7 +6631,7 @@ msgid "Or the same ones. I'm not picky."
 msgstr ""
 
 #: features/library/sui_sort_sheet.lua:182
-#: modules/sui_moduleregistry.lua:412
+#: modules/sui_moduleregistry.lua:416
 msgid "Other"
 msgstr ""
 
@@ -6553,15 +6639,15 @@ msgstr ""
 msgid "Our story is the finest of all libraries!"
 msgstr ""
 
-#: screens/sui_menu.lua:2572
+#: screens/sui_menu.lua:2609
 msgid "Overflow Warning"
 msgstr ""
 
 #: features/sui_presets.lua:403
 #: features/sui_presets.lua:1006
 #: features/sui_presets.lua:1080
-#: screens/sui_menu.lua:4106
-#: screens/sui_menu.lua:4189
+#: screens/sui_menu.lua:4147
+#: screens/sui_menu.lua:4230
 msgid "Overwrite"
 msgstr ""
 
@@ -6574,8 +6660,8 @@ msgstr ""
 msgid "Overwrite preset \"%s\" with the current homescreen settings?"
 msgstr ""
 
-#: screens/sui_menu.lua:4105
-#: screens/sui_menu.lua:4188
+#: screens/sui_menu.lua:4146
+#: screens/sui_menu.lua:4229
 msgid "Overwrite preset \"%s\" with the current icon settings?"
 msgstr ""
 
@@ -6583,11 +6669,11 @@ msgstr ""
 msgid "PM"
 msgstr ""
 
-#: screens/sui_menu.lua:3924
+#: screens/sui_menu.lua:3965
 msgid "Pack \"%s\" applied.\n%d icons replaced."
 msgstr ""
 
-#: screens/sui_menu.lua:3842
+#: screens/sui_menu.lua:3883
 msgid "Pack \"%s\" installed.\nYou can now apply it from the list."
 msgstr ""
 
@@ -6599,7 +6685,7 @@ msgstr ""
 msgid "Page"
 msgstr ""
 
-#: engines/sui_screen_engine.lua:1861
+#: engines/sui_screen_engine.lua:1862
 #: engines/sui_window.lua:1901
 #: features/library/sui_book_rows.lua:75
 #: infra/patches/sui_menus_patches.lua:929
@@ -6623,7 +6709,7 @@ msgstr ""
 msgid "Page 1 (Home)"
 msgstr ""
 
-#: engines/sui_screen_engine.lua:2037
+#: engines/sui_screen_engine.lua:2038
 msgid "Page Editor"
 msgstr ""
 
@@ -6645,11 +6731,11 @@ msgstr ""
 msgid "Pages Badge Color"
 msgstr ""
 
-#: screens/sui_menu.lua:3135
+#: screens/sui_menu.lua:3172
 msgid "Pages Left to Read"
 msgstr ""
 
-#: screens/sui_menu.lua:3133
+#: screens/sui_menu.lua:3170
 msgid "Pages Read Instead of %"
 msgstr ""
 
@@ -6695,11 +6781,11 @@ msgid "Pagination"
 msgstr ""
 
 #: features/sui_style.lua:1258
-#: screens/sui_menu.lua:2715
+#: screens/sui_menu.lua:2752
 msgid "Pagination Bar"
 msgstr ""
 
-#: screens/sui_menu.lua:2262
+#: screens/sui_menu.lua:2299
 msgid "Pagination Bar Opacity"
 msgstr ""
 
@@ -6811,11 +6897,11 @@ msgstr ""
 msgid "Place .lua files in koreader/settings/simpleui/sui_quotes"
 msgstr ""
 
-#: screens/sui_menu.lua:3910
+#: screens/sui_menu.lua:3951
 msgid "Place a folder or .zip in:"
 msgstr ""
 
-#: screens/sui_menu.lua:2221
+#: screens/sui_menu.lua:2258
 msgid "Place images in:"
 msgstr ""
 
@@ -6823,7 +6909,7 @@ msgstr ""
 msgid "Place your files in koreader/settings/simpleui/sui_wallpapers or sui_icons."
 msgstr ""
 
-#: screens/sui_menu.lua:2951
+#: screens/sui_menu.lua:2988
 msgid "Placeholder Cover for Empty Folders"
 msgstr ""
 
@@ -6847,7 +6933,7 @@ msgstr ""
 msgid "Please delete the Project: Title plugin from your plugins folder and restart KOReader."
 msgstr ""
 
-#: screens/stats/sui_stats_common.lua:232
+#: screens/stats/sui_stats_common.lua:242
 msgid "Please enter a date in YYYY-MM-DD format."
 msgstr ""
 
@@ -6900,18 +6986,18 @@ msgstr ""
 msgid "Plugin not available: %s"
 msgstr ""
 
-#: screens/sui_menu.lua:3399
+#: screens/sui_menu.lua:3440
 msgid "Portrait List Mode"
 msgstr ""
 
-#: screens/sui_menu.lua:3391
+#: screens/sui_menu.lua:3432
 msgid "Portrait Mosaic Mode"
 msgstr ""
 
 #: features/library/sui_sort_sheet.lua:540
 #: features/library/sui_sort_sheet.lua:552
-#: screens/sui_menu.lua:3429
-#: screens/sui_menu.lua:3454
+#: screens/sui_menu.lua:3470
+#: screens/sui_menu.lua:3495
 msgid "Portrait list mode"
 msgstr ""
 
@@ -6941,7 +7027,7 @@ msgstr ""
 msgid "Power! Glorious power!"
 msgstr ""
 
-#: screens/sui_menu.lua:2449
+#: screens/sui_menu.lua:2486
 msgid "Preserve Cover Proportions"
 msgstr ""
 
@@ -6950,35 +7036,35 @@ msgid "Preserve Deleted Books in Statistics"
 msgstr ""
 
 #: features/sui_presets.lua:1130
-#: screens/sui_menu.lua:4240
+#: screens/sui_menu.lua:4281
 msgid "Preset \"%s\" imported."
 msgstr ""
 
 #: features/sui_presets.lua:910
 #: features/sui_presets.lua:956
-#: screens/sui_menu.lua:4055
+#: screens/sui_menu.lua:4096
 msgid "Preset \"%s\" not found."
 msgstr ""
 
 #: features/sui_presets.lua:985
-#: screens/sui_menu.lua:4083
+#: screens/sui_menu.lua:4124
 msgid "Preset \"%s\" saved."
 msgstr ""
 
 #: features/sui_presets.lua:1011
 #: features/sui_presets.lua:1085
-#: screens/sui_menu.lua:4112
-#: screens/sui_menu.lua:4195
+#: screens/sui_menu.lua:4153
+#: screens/sui_menu.lua:4236
 msgid "Preset \"%s\" updated."
 msgstr ""
 
 #: features/sui_presets.lua:1157
-#: screens/sui_menu.lua:4270
+#: screens/sui_menu.lua:4311
 msgid "Preset exported to:\n%s"
 msgstr ""
 
 #: features/sui_presets.lua:978
-#: screens/sui_menu.lua:4077
+#: screens/sui_menu.lua:4118
 msgid "Preset name"
 msgstr ""
 
@@ -6987,7 +7073,7 @@ msgstr ""
 msgid "Preset not found"
 msgstr ""
 
-#: screens/sui_menu.lua:2684
+#: screens/sui_menu.lua:2721
 #: screens/sui_settings_window.lua:294
 msgid "Presets"
 msgstr ""
@@ -7000,7 +7086,7 @@ msgstr ""
 msgid "Press and hold any element on the screen (like modules or bars) to quickly customize its settings."
 msgstr ""
 
-#: infra/sui_core.lua:1485
+#: infra/sui_core.lua:1547
 msgid "Press any key to cancel"
 msgstr ""
 
@@ -7014,32 +7100,32 @@ msgstr ""
 
 #: features/library/sui_sort_sheet.lua:141
 #: features/sui_cover_elements.lua:62
-#: screens/sui_menu.lua:3115
+#: screens/sui_menu.lua:3152
 msgid "Progress"
 msgstr ""
 
-#: modules/sui_module_coverdeck.lua:1756
-#: modules/sui_module_coverdeck.lua:1813
-#: modules/sui_module_currently.lua:1390
-#: modules/sui_module_currently.lua:1443
+#: modules/sui_module_coverdeck.lua:1760
+#: modules/sui_module_coverdeck.lua:1817
+#: modules/sui_module_currently.lua:1418
+#: modules/sui_module_currently.lua:1471
 msgid "Progress Badge"
 msgstr ""
 
 #: engines/sui_book_grid.lua:2010
-#: modules/sui_module_coverdeck.lua:1776
-#: modules/sui_module_currently.lua:1399
+#: modules/sui_module_coverdeck.lua:1780
+#: modules/sui_module_currently.lua:1427
 msgid "Progress Badge Color"
 msgstr ""
 
-#: screens/sui_menu.lua:4310
+#: screens/sui_menu.lua:4351
 msgid "Progress Bar Type"
 msgstr ""
 
-#: screens/sui_menu.lua:3118
+#: screens/sui_menu.lua:3155
 msgid "Progress Bar in List"
 msgstr ""
 
-#: screens/sui_menu.lua:3117
+#: screens/sui_menu.lua:3154
 msgid "Progress Bar in Mosaic"
 msgstr ""
 
@@ -7052,33 +7138,37 @@ msgid "Progress Style"
 msgstr ""
 
 #: engines/sui_book_grid.lua:2158
-#: modules/sui_module_currently.lua:1371
+#: modules/sui_module_currently.lua:1399
 msgid "Progress Text"
 msgstr ""
 
-#: infra/sui_config.lua:1224
+#: infra/sui_config.lua:1241
 msgid "Progress and Badges"
 msgstr ""
 
-#: screens/sui_menu.lua:3112
+#: screens/sui_menu.lua:3149
 msgid "Progress and Details"
 msgstr ""
 
-#: modules/sui_module_currently.lua:1409
+#: modules/sui_module_currently.lua:1437
 msgid "Progress and Stats"
 msgstr ""
 
 #: modules/sui_module_coverdeck.lua:153
-#: modules/sui_module_currently.lua:272
+#: modules/sui_module_currently.lua:275
 #: screens/sui_quicksettings_bar.lua:227
 msgid "Progress bar"
 msgstr ""
 
-#: modules/sui_module_currently.lua:1412
+#: modules/sui_module_currently.lua:1440
 msgid "Progress bar style"
 msgstr ""
 
-#: screens/sui_menu.lua:3131
+#: screens/sui_menu.lua:4380
+msgid "Progress bars get fully rounded ends, flat or framed."
+msgstr ""
+
+#: screens/sui_menu.lua:3168
 msgid "Progress in List"
 msgstr ""
 
@@ -7086,7 +7176,7 @@ msgstr ""
 msgid "Project: Title is not compatible with Simple UI."
 msgstr ""
 
-#: infra/sui_config.lua:1207
+#: infra/sui_config.lua:1224
 msgid "Proportions"
 msgstr ""
 
@@ -7112,35 +7202,35 @@ msgstr ""
 
 #: features/sui_backup.lua:132
 #: features/sui_quickactions.lua:1474
-#: features/sui_quickactions.lua:3262
+#: features/sui_quickactions.lua:3234
 #: modules/sui_module_action_list.lua:325
 #: modules/sui_module_quick_actions.lua:411
 #: modules/sui_module_quick_actions.lua:509
-#: screens/sui_menu.lua:2123
-#: screens/sui_menu.lua:4529
+#: screens/sui_menu.lua:2160
+#: screens/sui_menu.lua:4583
 #: screens/sui_quicksettings_bar.lua:1529
 #: screens/sui_settings_window.lua:204
 msgid "Quick Actions"
 msgstr ""
 
-#: screens/sui_menu.lua:4533
+#: screens/sui_menu.lua:4587
 msgid "Quick Actions  (%d/%d — %d left)"
 msgstr ""
 
-#: screens/sui_menu.lua:4531
+#: screens/sui_menu.lua:4585
 msgid "Quick Actions  (%d/%d — at limit)"
 msgstr ""
 
 #: features/sui_quickactions.lua:1456
 #: features/sui_quickactions.lua:1790
-#: screens/sui_menu.lua:3748
+#: screens/sui_menu.lua:3789
 msgid "Quick Actions Icons"
 msgstr ""
 
 #: modules/sui_module_quick_actions.lua:342
 #: modules/sui_module_quick_actions.lua:397
 #: modules/sui_module_quick_actions.lua:631
-#: screens/sui_menu.lua:1863
+#: screens/sui_menu.lua:1900
 msgid "Quick Actions Row"
 msgstr ""
 
@@ -7148,7 +7238,7 @@ msgstr ""
 msgid "Quick Settings"
 msgstr ""
 
-#: screens/sui_menu.lua:2717
+#: screens/sui_menu.lua:2754
 #: screens/sui_quicksettings_bar.lua:1456
 msgid "Quick Settings Bar"
 msgstr ""
@@ -7197,10 +7287,19 @@ msgstr ""
 msgid "RAM Usage"
 msgstr ""
 
+#: modules/cover_stack/sui_cover_stack_sources.lua:498
+msgid "READ JUST NOW"
+msgstr ""
+
 #: features/sui_quickactions.lua:756
 #: infra/sui_config.lua:131
+#: modules/cover_stack/sui_cover_stack_sources.lua:294
 #: modules/sui_module_library.lua:215
 msgid "Random"
+msgstr ""
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:547
+msgid "Random collection"
 msgstr ""
 
 #: modules/critter/sui_voice_phrases.lua:308
@@ -7393,7 +7492,7 @@ msgstr ""
 msgid "Real streak only"
 msgstr ""
 
-#: features/dialogs/sui_dialogs.lua:228
+#: features/dialogs/sui_dialogs.lua:233
 #: features/sui_quickactions.lua:551
 msgid "Reboot"
 msgstr ""
@@ -7402,8 +7501,10 @@ msgstr ""
 #: features/library/sui_sort_sheet.lua:140
 #: features/library/sui_sort_sheet.lua:157
 #: features/sui_quickactions.lua:722
-#: features/sui_quickactions.lua:3405
+#: features/sui_quickactions.lua:3377
 #: infra/sui_config.lua:129
+#: modules/cover_stack/sui_cover_stack_sources.lua:528
+#: modules/cover_stack/sui_cover_stack_sources.lua:551
 msgid "Recent"
 msgstr ""
 
@@ -7412,6 +7513,10 @@ msgstr ""
 #: modules/sui_module_coverdeck.lua:135
 #: modules/sui_module_recent.lua:21
 msgid "Recent Books"
+msgstr ""
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:290
+msgid "Recently added"
 msgstr ""
 
 #: modules/reading_stats/sui_module_reading_stats.lua:455
@@ -7430,12 +7535,12 @@ msgid "Remember %s?"
 msgstr ""
 
 #: features/dialogs/sui_bento_sheet.lua:236
-#: features/library/sui_foldercovers.lua:714
+#: features/library/sui_foldercovers.lua:726
 #: screens/stats/sui_finished_books_window.lua:125
 msgid "Remove"
 msgstr ""
 
-#: features/library/sui_foldercovers.lua:734
+#: features/library/sui_foldercovers.lua:746
 msgid "Remove cover image"
 msgstr ""
 
@@ -7459,22 +7564,22 @@ msgstr ""
 msgid "Remove this book from the finished books? Its status will be set to reading."
 msgstr ""
 
-#: features/library/sui_foldercovers.lua:713
+#: features/library/sui_foldercovers.lua:725
 msgid "Remove this folder's cover image?"
 msgstr ""
 
-#: engines/sui_window.lua:2525
-#: engines/sui_window.lua:3878
+#: engines/sui_window.lua:2532
+#: engines/sui_window.lua:3885
 #: features/library/sui_hold_rows.lua:270
 #: features/sui_presets.lua:420
 #: features/sui_presets.lua:1016
-#: screens/sui_menu.lua:3956
-#: screens/sui_menu.lua:4118
+#: screens/sui_menu.lua:3997
+#: screens/sui_menu.lua:4159
 msgid "Rename"
 msgstr ""
 
 #: features/sui_presets.lua:418
-#: screens/sui_menu.lua:3954
+#: screens/sui_menu.lua:3995
 msgid "Rename \"%s\""
 msgstr ""
 
@@ -7482,7 +7587,7 @@ msgstr ""
 msgid "Rename screen"
 msgstr ""
 
-#: screens/sui_menu.lua:2426
+#: screens/sui_menu.lua:2463
 msgid "Replaces the \"Closing book…\" notice above with the cover for that close, when a cover is available."
 msgstr ""
 
@@ -7504,8 +7609,8 @@ msgstr ""
 
 #: features/sui_quickactions.lua:1798
 #: features/sui_style.lua:1274
-#: screens/stats/sui_stats_common.lua:249
-#: screens/sui_menu.lua:2537
+#: screens/stats/sui_stats_common.lua:260
+#: screens/sui_menu.lua:2574
 msgid "Reset"
 msgstr ""
 
@@ -7526,7 +7631,7 @@ msgstr ""
 msgid "Reset all Quick Actions icons to default?"
 msgstr ""
 
-#: screens/sui_menu.lua:2536
+#: screens/sui_menu.lua:2573
 msgid "Reset all scales to default (100%)? This cannot be undone."
 msgstr ""
 
@@ -7534,7 +7639,7 @@ msgstr ""
 msgid "Reset all system icons to default?"
 msgstr ""
 
-#: screens/sui_menu.lua:2531
+#: screens/sui_menu.lua:2568
 msgid "Reset to Default Scale"
 msgstr ""
 
@@ -7542,7 +7647,7 @@ msgstr ""
 msgid "Resolutions?"
 msgstr ""
 
-#: features/dialogs/sui_dialogs.lua:217
+#: features/dialogs/sui_dialogs.lua:222
 #: features/sui_quickactions.lua:545
 msgid "Restart"
 msgstr ""
@@ -7590,7 +7695,7 @@ msgstr ""
 msgid "Restore this backup? Existing settings for these categories will be replaced. Saved presets are merged — yours are kept."
 msgstr ""
 
-#: screens/sui_menu.lua:2348
+#: screens/sui_menu.lua:2385
 msgid "Return to Home Screen on Wakeup"
 msgstr ""
 
@@ -7598,7 +7703,7 @@ msgstr ""
 msgid "Reverse"
 msgstr ""
 
-#: screens/sui_menu.lua:3035
+#: screens/sui_menu.lua:3072
 msgid "Reverse Sorting"
 msgstr ""
 
@@ -7607,13 +7712,13 @@ msgstr ""
 msgid "Ribbon"
 msgstr ""
 
-#: infra/sui_config.lua:2134
+#: infra/sui_config.lua:2151
 #: modules/critter/sui_menu.lua:142
 #: modules/sui_module_quick_actions.lua:606
 #: screens/sui_menu.lua:703
 #: screens/sui_menu.lua:908
-#: screens/sui_menu.lua:1316
-#: screens/sui_menu.lua:1512
+#: screens/sui_menu.lua:1337
+#: screens/sui_menu.lua:1533
 msgid "Right"
 msgstr ""
 
@@ -7672,6 +7777,10 @@ msgstr ""
 
 #: modules/sui_module_tab_grid.lua:633
 msgid "Round Pill"
+msgstr ""
+
+#: screens/sui_menu.lua:4379
+msgid "Rounded"
 msgstr ""
 
 #: modules/sui_module_quick_actions.lua:587
@@ -7736,14 +7845,14 @@ msgstr ""
 #: features/sui_presets.lua:979
 #: features/sui_quickactions.lua:2659
 #: infra/sui_goals.lua:119
-#: screens/stats/sui_stats_common.lua:237
-#: screens/sui_menu.lua:4078
+#: screens/stats/sui_stats_common.lua:247
+#: screens/sui_menu.lua:4119
 #: screens/sui_settings_window.lua:371
 msgid "Save"
 msgstr ""
 
 #: features/sui_presets.lua:972
-#: screens/sui_menu.lua:4071
+#: screens/sui_menu.lua:4112
 msgid "Save as new preset"
 msgstr ""
 
@@ -7751,7 +7860,7 @@ msgstr ""
 msgid "Save backup as"
 msgstr ""
 
-#: screens/sui_menu.lua:4076
+#: screens/sui_menu.lua:4117
 msgid "Save icon preset"
 msgstr ""
 
@@ -7769,6 +7878,8 @@ msgstr ""
 
 #: engines/sui_book_grid.lua:1851
 #: engines/sui_book_grid.lua:1853
+#: modules/cover_stack/sui_cover_stack_menu.lua:139
+#: modules/cover_stack/sui_cover_stack_menu.lua:141
 #: modules/critter/sui_module_critter.lua:768
 #: modules/critter/sui_module_critter.lua:770
 #: modules/reading_stats/sui_module_reading_stats.lua:1586
@@ -7777,10 +7888,10 @@ msgstr ""
 #: modules/sui_module_action_list.lua:348
 #: modules/sui_module_clock.lua:1119
 #: modules/sui_module_clock.lua:1121
-#: modules/sui_module_coverdeck.lua:1600
-#: modules/sui_module_coverdeck.lua:1602
-#: modules/sui_module_currently.lua:1244
-#: modules/sui_module_currently.lua:1246
+#: modules/sui_module_coverdeck.lua:1604
+#: modules/sui_module_coverdeck.lua:1606
+#: modules/sui_module_currently.lua:1272
+#: modules/sui_module_currently.lua:1274
 #: modules/sui_module_heatmap.lua:363
 #: modules/sui_module_heatmap.lua:365
 #: modules/sui_module_quick_actions.lua:546
@@ -7790,7 +7901,7 @@ msgstr ""
 #: modules/sui_module_quote.lua:1513
 #: modules/sui_module_reading_goals.lua:1154
 #: modules/sui_module_reading_goals.lua:1156
-#: screens/sui_menu.lua:2477
+#: screens/sui_menu.lua:2514
 msgid "Scale"
 msgstr ""
 
@@ -7798,11 +7909,11 @@ msgstr ""
 msgid "Scale for the badges (progress, pages, etc.).\n100% is the default size."
 msgstr ""
 
-#: modules/sui_module_currently.lua:1260
+#: modules/sui_module_currently.lua:1288
 msgid "Scale for the cover thumbnail only.\n100% is the default size.\nWhen Dynamic Cover Size is on, this scales the cover relative to its current dynamic size instead, and the cover never shrinks below its 100% size."
 msgstr ""
 
-#: modules/sui_module_coverdeck.lua:1611
+#: modules/sui_module_coverdeck.lua:1615
 msgid "Scale for the cover thumbnails only.\n100% is the default size."
 msgstr ""
 
@@ -7822,8 +7933,8 @@ msgstr ""
 msgid "Scale for the label text.\n100% is the default size."
 msgstr ""
 
-#: modules/sui_module_coverdeck.lua:1747
-#: modules/sui_module_currently.lua:1381
+#: modules/sui_module_coverdeck.lua:1751
+#: modules/sui_module_currently.lua:1409
 msgid "Scale for the progress badge."
 msgstr ""
 
@@ -7831,7 +7942,8 @@ msgstr ""
 msgid "Scale for this module's corner badges (progress, pages, series, new book)."
 msgstr ""
 
-#: modules/sui_module_coverdeck.lua:1603
+#: modules/cover_stack/sui_cover_stack_menu.lua:142
+#: modules/sui_module_coverdeck.lua:1607
 msgid "Scale for this module."
 msgstr ""
 
@@ -7840,7 +7952,7 @@ msgstr ""
 #: modules/reading_stats/sui_module_reading_stats.lua:1589
 #: modules/sui_module_action_list.lua:349
 #: modules/sui_module_clock.lua:1122
-#: modules/sui_module_currently.lua:1247
+#: modules/sui_module_currently.lua:1275
 #: modules/sui_module_quick_actions.lua:549
 #: modules/sui_module_quote.lua:1394
 #: modules/sui_module_reading_goals.lua:1157
@@ -7851,15 +7963,15 @@ msgstr ""
 msgid "Scale for this module.\n100% is the default size. Capped at 100% here: the grid always has as many columns as \"Weeks shown\" (or, in Time of day view, 24), so there's no room to grow the cells past their autofit size without the grid overflowing the card."
 msgstr ""
 
-#: screens/sui_menu.lua:2495
+#: screens/sui_menu.lua:2532
 msgid "Scales all modules and labels together.\n100% is the default size."
 msgstr ""
 
-#: screens/sui_menu.lua:2517
+#: screens/sui_menu.lua:2554
 msgid "Scales the module label text above each module, on top of the size set in Style > Module Labels.\n100% is the default size."
 msgstr ""
 
-#: screens/sui_menu.lua:2961
+#: screens/sui_menu.lua:2998
 msgid "Scan Subfolders for Covers"
 msgstr ""
 
@@ -7884,25 +7996,27 @@ msgstr ""
 msgid "Screen name"
 msgstr ""
 
-#: screens/sui_menu.lua:2331
+#: screens/sui_menu.lua:2368
 msgid "Screen shown after closing a book. Gestures and quick actions that name a destination always open that destination."
 msgstr ""
 
-#: screens/sui_menu.lua:2255
+#: screens/sui_menu.lua:2292
 msgid "Scrim over the wallpaper in Library, History and Collections. 0% shows the wallpaper, 100% hides it."
 msgstr ""
 
 #: features/library/cover_editor/sui_cover_search.lua:290
 #: features/library/cover_editor/sui_cover_search.lua:324
 #: features/library/sui_library_search.lua:182
+#: features/library/sui_search_action.lua:99
 #: features/sui_quickactions.lua:807
 #: infra/sui_config.lua:134
-#: screens/sui_titlebar.lua:124
-#: screens/sui_titlebar.lua:1343
+#: screens/sui_titlebar.lua:125
+#: screens/sui_titlebar.lua:1347
 msgid "Search"
 msgstr ""
 
 #: features/sui_style.lua:93
+#: screens/sui_menu.lua:1819
 msgid "Search Button"
 msgstr ""
 
@@ -7910,7 +8024,7 @@ msgstr ""
 msgid "Search Library not available."
 msgstr ""
 
-#: features/library/sui_foldercovers.lua:738
+#: features/library/sui_foldercovers.lua:750
 msgid "Search all subfolders"
 msgstr ""
 
@@ -7945,12 +8059,12 @@ msgstr ""
 msgid "Secondary"
 msgstr ""
 
-#: screens/sui_menu.lua:3562
+#: screens/sui_menu.lua:3603
 msgid "Secondary Color"
 msgstr ""
 
-#: engines/sui_window.lua:2514
-#: engines/sui_window.lua:3863
+#: engines/sui_window.lua:2521
+#: engines/sui_window.lua:3870
 #: features/library/sui_hold_rows.lua:245
 msgid "Select"
 msgstr ""
@@ -7958,15 +8072,15 @@ msgstr ""
 #: features/sui_presets.lua:917
 #: features/sui_presets.lua:925
 #: features/sui_presets.lua:930
-#: screens/sui_menu.lua:4062
+#: screens/sui_menu.lua:4103
 msgid "Select Preset"
 msgstr ""
 
-#: screens/sui_menu.lua:2279
+#: screens/sui_menu.lua:2316
 msgid "Select Wallpaper"
 msgstr ""
 
-#: modules/sui_module_collections.lua:358
+#: modules/sui_module_collections.lua:334
 msgid "Select at least 2 collections to arrange."
 msgstr ""
 
@@ -7982,8 +8096,8 @@ msgstr ""
 #: features/library/sui_sort_sheet.lua:148
 #: features/sui_quickactions.lua:923
 #: infra/sui_config.lua:143
-#: modules/sui_module_currently.lua:270
-#: modules/sui_module_currently.lua:1369
+#: modules/sui_module_currently.lua:272
+#: modules/sui_module_currently.lua:1397
 msgid "Series"
 msgstr ""
 
@@ -8004,7 +8118,7 @@ msgstr ""
 msgid "Series display mode"
 msgstr ""
 
-#: screens/sui_menu.lua:3145
+#: screens/sui_menu.lua:3186
 msgid "Series in List"
 msgstr ""
 
@@ -8020,7 +8134,7 @@ msgstr ""
 msgid "Set as HOME folder"
 msgstr ""
 
-#: modules/sui_module_collections.lua:332
+#: modules/sui_module_collections.lua:308
 msgid "Set collection cover"
 msgstr ""
 
@@ -8028,7 +8142,7 @@ msgstr ""
 msgid "Set cover"
 msgstr ""
 
-#: features/library/sui_foldercovers.lua:803
+#: features/library/sui_foldercovers.lua:815
 #: features/library/sui_library_browse.lua:1019
 #: features/library/sui_series_grouping.lua:400
 msgid "Set folder cover"
@@ -8054,10 +8168,10 @@ msgstr ""
 msgid "Settings not found."
 msgstr ""
 
-#: screens/sui_menu.lua:1032
-#: screens/sui_menu.lua:1059
-#: screens/sui_menu.lua:1201
-#: screens/sui_menu.lua:2586
+#: screens/sui_menu.lua:1053
+#: screens/sui_menu.lua:1080
+#: screens/sui_menu.lua:1222
+#: screens/sui_menu.lua:2623
 #: screens/sui_quicksettings_bar.lua:1713
 msgid "Settings on Long Tap"
 msgstr ""
@@ -8074,11 +8188,11 @@ msgstr ""
 msgid "Seventeen"
 msgstr ""
 
-#: screens/sui_menu.lua:2943
+#: screens/sui_menu.lua:2980
 msgid "Several Covers"
 msgstr ""
 
-#: screens/sui_menu.lua:2865
+#: screens/sui_menu.lua:2902
 msgid "Shadow"
 msgstr ""
 
@@ -8122,13 +8236,13 @@ msgstr ""
 msgid "Short. Good. My kind of sentence."
 msgstr ""
 
-#: modules/sui_moduleregistry.lua:410
+#: modules/sui_moduleregistry.lua:414
 msgid "Shortcuts"
 msgstr ""
 
 #: features/library/sui_finished_books.lua:61
 #: features/sui_cover_elements.lua:265
-#: screens/sui_menu.lua:2825
+#: screens/sui_menu.lua:2862
 msgid "Show"
 msgstr ""
 
@@ -8162,11 +8276,11 @@ msgstr ""
 msgid "Show Tiny Critter"
 msgstr ""
 
-#: screens/sui_menu.lua:3302
+#: screens/sui_menu.lua:3343
 msgid "Show Uncategorized Books"
 msgstr ""
 
-#: screens/sui_menu.lua:2363
+#: screens/sui_menu.lua:2400
 msgid "Show a brief \"Closing book…\" notice when closing a book, preventing accidental double-taps while e-ink refreshes."
 msgstr ""
 
@@ -8183,7 +8297,8 @@ msgid "Show all hidden menu items again?"
 msgstr ""
 
 #: engines/sui_book_sources.lua:276
-#: modules/sui_module_coverdeck.lua:1789
+#: modules/cover_stack/sui_cover_stack_menu.lua:100
+#: modules/sui_module_coverdeck.lua:1793
 #: modules/sui_module_recent.lua:48
 msgid "Show finished books"
 msgstr ""
@@ -8204,15 +8319,15 @@ msgstr ""
 msgid "Show legend"
 msgstr ""
 
-#: screens/sui_menu.lua:2425
+#: screens/sui_menu.lua:2462
 msgid "Show on Close"
 msgstr ""
 
-#: screens/sui_menu.lua:2414
+#: screens/sui_menu.lua:2451
 msgid "Show on Open"
 msgstr ""
 
-#: infra/sui_config.lua:2154
+#: infra/sui_config.lua:2171
 msgid "Show section label"
 msgstr ""
 
@@ -8224,7 +8339,7 @@ msgstr ""
 msgid "Show this menu"
 msgstr ""
 
-#: screens/sui_menu.lua:2925
+#: screens/sui_menu.lua:2962
 msgid "Shown in captions"
 msgstr ""
 
@@ -8236,7 +8351,7 @@ msgstr ""
 msgid "Shows a row of dots at the bottom of the homescreen.\nThe active page dot is filled; the others are dimmed.\nAlways active when Navpager is selected."
 msgstr ""
 
-#: screens/sui_menu.lua:3154
+#: screens/sui_menu.lua:3195
 msgid "Shows the Calibre tags of each book."
 msgstr ""
 
@@ -8244,11 +8359,11 @@ msgstr ""
 msgid "Shows the current and total pages (e.g. 3/12) in the title bar when browsing the library, history or collections."
 msgstr ""
 
-#: screens/sui_menu.lua:3143
+#: screens/sui_menu.lua:3180
 msgid "Shows the file type and size of each book."
 msgstr ""
 
-#: screens/sui_menu.lua:3151
+#: screens/sui_menu.lua:3192
 msgid "Shows the series name and number of each book."
 msgstr ""
 
@@ -8260,13 +8375,13 @@ msgstr ""
 msgid "Shuffle now"
 msgstr ""
 
-#: modules/sui_module_currently.lua:1414
+#: modules/sui_module_currently.lua:1442
 msgid "Simple"
 msgstr ""
 
 #: _meta.lua:4
-#: main.lua:1514
-#: screens/sui_menu.lua:4483
+#: main.lua:1543
+#: screens/sui_menu.lua:4537
 msgid "Simple UI"
 msgstr ""
 
@@ -8290,35 +8405,39 @@ msgstr ""
 msgid "Simple UI is up to date (%s)."
 msgstr ""
 
-#: main.lua:171
+#: main.lua:36
+msgid "Simple UI requires KOReader 2026.03 or newer. Please update KOReader to use it."
+msgstr ""
+
+#: main.lua:200
 msgid "Simple UI was updated (%s → %s).\n\nA restart is recommended to apply all changes cleanly."
 msgstr ""
 
-#: screens/sui_menu.lua:4493
+#: screens/sui_menu.lua:4547
 msgid "Simple UI will be %s after restart.\n\nRestart now?"
 msgstr ""
 
-#: main.lua:212
+#: main.lua:241
 msgid "Simple UI: Go to Homescreen"
 msgstr ""
 
-#: main.lua:218
+#: main.lua:247
 msgid "Simple UI: Go to Library"
 msgstr ""
 
-#: main.lua:242
+#: main.lua:271
 msgid "Simple UI: Navigation Bar"
 msgstr ""
 
-#: main.lua:236
+#: main.lua:265
 msgid "Simple UI: Recent"
 msgstr ""
 
-#: main.lua:230
+#: main.lua:259
 msgid "Simple UI: Settings"
 msgstr ""
 
-#: main.lua:224
+#: main.lua:253
 msgid "Simple UI: Toggle Homescreen / Library"
 msgstr ""
 
@@ -8341,25 +8460,25 @@ msgstr ""
 
 #: features/library/sui_sort_sheet.lua:146
 #: features/sui_cover_elements.lua:321
-#: infra/sui_config.lua:1042
+#: infra/sui_config.lua:1059
 #: modules/sui_module_action_list.lua:343
 #: modules/sui_module_action_list.lua:376
 #: screens/sui_menu.lua:988
-#: screens/sui_menu.lua:1726
+#: screens/sui_menu.lua:1747
 #: screens/sui_quicksettings_bar.lua:1665
 #: screens/sui_quicksettings_bar.lua:1666
 msgid "Size"
 msgstr ""
 
-#: screens/sui_menu.lua:3626
+#: screens/sui_menu.lua:3667
 msgid "Size of the module labels.\n100% is the default size."
 msgstr ""
 
-#: screens/sui_menu.lua:1154
+#: screens/sui_menu.lua:1175
 msgid "Size of the tab icons.\n100% is the default size."
 msgstr ""
 
-#: screens/sui_menu.lua:1165
+#: screens/sui_menu.lua:1186
 msgid "Size of the tab label text.\n100% is the default size."
 msgstr ""
 
@@ -8367,17 +8486,18 @@ msgstr ""
 msgid "Size of the tab labels.\n100% matches the homescreen section labels."
 msgstr ""
 
-#: screens/sui_menu.lua:1728
+#: screens/sui_menu.lua:1749
 msgid "Size of the title bar buttons and tabs.\n100% is the default size."
 msgstr ""
 
 #: engines/sui_book_grid.lua:2160
+#: modules/cover_stack/sui_cover_stack_menu.lua:153
 #: modules/critter/sui_module_critter.lua:793
 #: modules/reading_stats/sui_module_reading_stats.lua:1605
 #: modules/sui_module_action_list.lua:398
 #: modules/sui_module_clock.lua:1148
-#: modules/sui_module_coverdeck.lua:1740
-#: modules/sui_module_currently.lua:1373
+#: modules/sui_module_coverdeck.lua:1744
+#: modules/sui_module_currently.lua:1401
 #: modules/sui_module_quick_actions.lua:561
 #: modules/sui_module_quote.lua:1480
 #: modules/sui_module_quote.lua:1501
@@ -8495,9 +8615,9 @@ msgstr ""
 #: features/dialogs/sui_native_arrange.lua:64
 #: features/library/sui_sort_sheet.lua:380
 #: features/library/sui_sort_sheet.lua:589
-#: modules/sui_module_collections.lua:443
+#: modules/sui_module_collections.lua:419
 #: modules/sui_module_library.lua:230
-#: screens/sui_menu.lua:3025
+#: screens/sui_menu.lua:3062
 msgid "Sort"
 msgstr ""
 
@@ -8517,17 +8637,22 @@ msgstr ""
 msgid "Sort Z to A (natural)"
 msgstr ""
 
+#: modules/cover_stack/sui_cover_stack_menu.lua:85
+msgid "Sort covers by"
+msgstr ""
+
 #: features/library/cover_editor/sui_cover_window.lua:125
-#: modules/sui_module_coverdeck.lua:1666
+#: modules/cover_stack/sui_cover_stack_menu.lua:44
+#: modules/sui_module_coverdeck.lua:1670
 #: modules/sui_module_quote.lua:1448
 msgid "Source"
 msgstr ""
 
-#: screens/sui_menu.lua:1185
+#: screens/sui_menu.lua:1206
 msgid "Space below the bottom navigation bar.\n100% is the default spacing."
 msgstr ""
 
-#: screens/sui_menu.lua:3658
+#: screens/sui_menu.lua:3699
 msgid "Space between the characters of a module label, as a percentage of its text size."
 msgstr ""
 
@@ -8546,15 +8671,27 @@ msgstr ""
 msgid "Spacing"
 msgstr ""
 
+#: modules/cover_stack/sui_cover_stack_sources.lua:549
+msgid "Specific collection"
+msgstr ""
+
 #: modules/sui_module_tab_grid.lua:634
 msgid "Square Pill"
 msgstr ""
 
-#: screens/sui_menu.lua:2551
+#: modules/cover_stack/sui_cover_stack_menu.lua:128
+msgid "Stack %1"
+msgstr ""
+
+#: screens/sui_menu.lua:2588
 msgid "Stack Modules"
 msgstr ""
 
-#: screens/sui_menu.lua:2631
+#: modules/cover_stack/sui_cover_stack_menu.lua:118
+msgid "Stacks per row"
+msgstr ""
+
+#: screens/sui_menu.lua:2668
 msgid "Start & Wake"
 msgstr ""
 
@@ -8568,7 +8705,7 @@ msgstr ""
 
 #: infra/patches/sui_filemanager_patches.lua:813
 #: infra/patches/sui_filemanager_patches.lua:815
-#: screens/sui_menu.lua:2320
+#: screens/sui_menu.lua:2357
 msgid "Start with"
 msgstr ""
 
@@ -8585,13 +8722,13 @@ msgid "Started %s"
 msgstr ""
 
 #: modules/sui_module_coverdeck.lua:154
-#: modules/sui_module_coverdeck.lua:1712
-#: modules/sui_module_coverdeck.lua:1732
-#: modules/sui_module_coverdeck.lua:1739
-#: modules/sui_module_currently.lua:273
-#: modules/sui_module_currently.lua:1334
-#: modules/sui_module_currently.lua:1353
-#: modules/sui_moduleregistry.lua:409
+#: modules/sui_module_coverdeck.lua:1716
+#: modules/sui_module_coverdeck.lua:1736
+#: modules/sui_module_coverdeck.lua:1743
+#: modules/sui_module_currently.lua:276
+#: modules/sui_module_currently.lua:1362
+#: modules/sui_module_currently.lua:1381
+#: modules/sui_moduleregistry.lua:413
 #: screens/sui_quicksettings_bar.lua:226
 #: screens/sui_quicksettings_bar.lua:1591
 msgid "Statistics"
@@ -8607,28 +8744,28 @@ msgstr ""
 
 #: features/sui_quickactions.lua:870
 #: infra/sui_config.lua:138
-#: screens/sui_menu.lua:2700
+#: screens/sui_menu.lua:2737
 #: screens/sui_settings_window.lua:235
 #: screens/sui_settings_window.lua:300
 msgid "Stats"
 msgstr ""
 
-#: modules/sui_module_currently.lua:1422
+#: modules/sui_module_currently.lua:1450
 msgid "Stats layout"
 msgstr ""
 
 #: features/sui_stats_menu.lua:57
-#: modules/sui_module_coverdeck.lua:1839
-#: modules/sui_module_currently.lua:1478
+#: modules/sui_module_coverdeck.lua:1843
+#: modules/sui_module_currently.lua:1506
 #: modules/sui_module_reading_goals.lua:1357
 msgid "Stats updated successfully."
 msgstr ""
 
-#: screens/sui_menu.lua:2712
+#: screens/sui_menu.lua:2749
 msgid "Status Bar"
 msgstr ""
 
-#: screens/sui_menu.lua:2260
+#: screens/sui_menu.lua:2297
 msgid "Status Bar Opacity"
 msgstr ""
 
@@ -8706,28 +8843,32 @@ msgstr ""
 msgid "Streak! You never skip!"
 msgstr ""
 
-#: screens/sui_menu.lua:2230
+#: screens/sui_menu.lua:2267
 msgid "Stretch to fill screen"
 msgstr ""
 
 #: features/sui_cover_elements.lua:132
-#: infra/sui_config.lua:1033
+#: infra/sui_config.lua:1050
 #: modules/reading_stats/sui_module_reading_stats.lua:1674
-#: modules/sui_module_coverdeck.lua:1619
+#: modules/sui_module_coverdeck.lua:1623
 #: modules/sui_module_tab_grid.lua:584
 #: modules/sui_module_tab_grid.lua:631
-#: screens/sui_menu.lua:1763
-#: screens/sui_menu.lua:3123
-#: screens/sui_menu.lua:3608
-#: screens/sui_menu.lua:4516
+#: screens/sui_menu.lua:1784
+#: screens/sui_menu.lua:3160
+#: screens/sui_menu.lua:3649
+#: screens/sui_menu.lua:4570
 #: screens/sui_settings_window.lua:188
 #: screens/sui_settings_window.lua:939
 msgid "Style"
 msgstr ""
 
-#: screens/sui_menu.lua:1786
-#: screens/sui_menu.lua:1789
+#: screens/sui_menu.lua:1807
+#: screens/sui_menu.lua:1810
 msgid "Sub-page Buttons"
+msgstr ""
+
+#: modules/cover_stack/sui_cover_stack_menu.lua:152
+msgid "Subtitle"
 msgstr ""
 
 #: modules/critter/sui_menu.lua:26
@@ -8746,7 +8887,7 @@ msgstr ""
 msgid "Sunday"
 msgstr ""
 
-#: screens/sui_menu.lua:2289
+#: screens/sui_menu.lua:2326
 msgid "Surface Opacity"
 msgstr ""
 
@@ -8762,6 +8903,10 @@ msgstr ""
 msgid "Swipe Indicator"
 msgstr ""
 
+#: screens/sui_menu.lua:1034
+msgid "Symbol"
+msgstr ""
+
 #: features/sui_quickactions.lua:1758
 #: features/sui_quickactions.lua:1761
 #: features/sui_quickactions.lua:2560
@@ -8770,8 +8915,8 @@ msgid "System Actions"
 msgstr ""
 
 #: features/sui_style.lua:1266
-#: screens/sui_menu.lua:3717
-#: screens/sui_menu.lua:3725
+#: screens/sui_menu.lua:3758
+#: screens/sui_menu.lua:3766
 msgid "System Icons"
 msgstr ""
 
@@ -8792,7 +8937,7 @@ msgstr ""
 msgid "Tab Bar"
 msgstr ""
 
-#: screens/sui_menu.lua:1116
+#: screens/sui_menu.lua:1137
 msgid "Tab Style"
 msgstr ""
 
@@ -8846,7 +8991,7 @@ msgstr ""
 #: modules/sui_module_tab_grid.lua:863
 #: modules/sui_module_tab_grid.lua:866
 #: screens/sui_menu.lua:350
-#: screens/sui_menu.lua:1767
+#: screens/sui_menu.lua:1788
 msgid "Tabs"
 msgstr ""
 
@@ -8858,13 +9003,14 @@ msgstr ""
 msgid "Tabs  (%d/%d — at limit)"
 msgstr ""
 
-#: screens/sui_menu.lua:1591
+#: screens/sui_menu.lua:1612
 msgid "Tabs and Search"
 msgstr ""
 
 #: features/library/sui_library_browse.lua:81
 #: features/sui_quickactions.lua:924
 #: infra/sui_config.lua:145
+#: modules/sui_module_currently.lua:273
 msgid "Tags"
 msgstr ""
 
@@ -8872,7 +9018,7 @@ msgstr ""
 msgid "Tags display mode"
 msgstr ""
 
-#: screens/sui_menu.lua:3152
+#: screens/sui_menu.lua:3193
 msgid "Tags in List"
 msgstr ""
 
@@ -8893,7 +9039,7 @@ msgstr ""
 msgid "Tap \"Create Screen\" below to add one."
 msgstr ""
 
-#: infra/sui_core.lua:1485
+#: infra/sui_core.lua:1547
 msgid "Tap to cancel"
 msgstr ""
 
@@ -8938,7 +9084,7 @@ msgid "Tentacles crossed. And clapping."
 msgstr ""
 
 #: engines/sui_book_grid.lua:1986
-#: infra/sui_config.lua:1118
+#: infra/sui_config.lua:1135
 #: modules/sui_module_quote.lua:1515
 #: modules/sui_module_tab_grid.lua:667
 #: modules/sui_module_tab_grid.lua:932
@@ -9066,7 +9212,7 @@ msgstr ""
 msgid "The cauldron is bubbling."
 msgstr ""
 
-#: screens/sui_menu.lua:2438
+#: screens/sui_menu.lua:2475
 msgid "The cover shown right as a book opens normally comes from the library's cached thumbnail, which can look soft on higher-resolution screens. When on, SimpleUI instead reads the cover straight from the book file for that moment (also covers books never opened before, which otherwise show no cover at all) — at the cost of a brief extra pause while opening, since the file has to be read twice. Cover on close is unaffected either way: it already reads the full-quality cover from the open book."
 msgstr ""
 
@@ -9102,7 +9248,7 @@ msgstr ""
 msgid "The hero returns after a long quest!"
 msgstr ""
 
-#: main.lua:586
+#: main.lua:615
 #: screens/sui_bottombar.lua:1556
 msgid "The navigation bar is already available on this screen."
 msgstr ""
@@ -9143,7 +9289,7 @@ msgstr ""
 msgid "The tides brought you back."
 msgstr ""
 
-#: screens/sui_menu.lua:1719
+#: screens/sui_menu.lua:1740
 msgid "The title bar style will change after restart.\n\nRestart now?"
 msgstr ""
 
@@ -9239,8 +9385,8 @@ msgstr ""
 msgid "This book is marked as Finished, so it can't be added to To Be Read.\nChange its status to Reading or On Hold first."
 msgstr ""
 
-#: features/sui_quickactions.lua:3166
-#: features/sui_quickactions.lua:3245
+#: features/sui_quickactions.lua:3138
+#: features/sui_quickactions.lua:3217
 msgid "This group is empty.\nAdd actions to it from Settings → Quick Actions."
 msgstr ""
 
@@ -9276,7 +9422,7 @@ msgstr ""
 msgid "This week vs last week"
 msgstr ""
 
-#: screens/sui_menu.lua:4404
+#: screens/sui_menu.lua:4458
 msgid "This will delete all Simple UI settings and restart KOReader.\nAre you sure?"
 msgstr ""
 
@@ -9340,7 +9486,7 @@ msgstr ""
 
 #: modules/critter/sui_module_critter.lua:478
 #: modules/critter/sui_panel_row.lua:62
-#: screens/sui_menu.lua:4520
+#: screens/sui_menu.lua:4574
 #: screens/sui_quicksettings_bar.lua:1654
 #: screens/sui_settings_window.lua:196
 #: screens/sui_settings_window.lua:940
@@ -9357,13 +9503,14 @@ msgstr ""
 
 #: features/library/sui_sort_sheet.lua:148
 #: features/sui_manual_books.lua:108
+#: modules/cover_stack/sui_cover_stack_menu.lua:152
 #: modules/sui_module_coverdeck.lua:151
-#: modules/sui_module_coverdeck.lua:1739
-#: modules/sui_module_currently.lua:268
-#: modules/sui_module_currently.lua:1367
-#: screens/sui_menu.lua:2837
+#: modules/sui_module_coverdeck.lua:1743
+#: modules/sui_module_currently.lua:270
+#: modules/sui_module_currently.lua:1395
+#: screens/sui_menu.lua:2874
 #: screens/sui_quicksettings_bar.lua:224
-#: screens/sui_titlebar.lua:126
+#: screens/sui_titlebar.lua:127
 msgid "Title"
 msgstr ""
 
@@ -9377,24 +9524,28 @@ msgstr ""
 msgid "Title (Z–A)"
 msgstr ""
 
+#: modules/cover_stack/sui_cover_stack_sources.lua:291
+msgid "Title A–Z"
+msgstr ""
+
 #: features/sui_style.lua:1256
-#: screens/sui_menu.lua:2714
+#: screens/sui_menu.lua:2751
 msgid "Title Bar"
 msgstr ""
 
-#: screens/sui_menu.lua:2261
+#: screens/sui_menu.lua:2298
 msgid "Title Bar Opacity"
 msgstr ""
 
-#: screens/sui_menu.lua:1727
+#: screens/sui_menu.lua:1748
 msgid "Title Bar Size"
 msgstr ""
 
-#: screens/sui_menu.lua:1756
+#: screens/sui_menu.lua:1777
 msgid "Title Bar will be %s after restart.\n\nRestart now?"
 msgstr ""
 
-#: screens/sui_menu.lua:2838
+#: screens/sui_menu.lua:2875
 msgid "Title and Author"
 msgstr ""
 
@@ -9403,6 +9554,8 @@ msgid "Title, author or ISBN"
 msgstr ""
 
 #: engines/sui_book_sources.lua:356
+#: modules/cover_stack/sui_cover_stack_sources.lua:491
+#: modules/cover_stack/sui_cover_stack_sources.lua:552
 #: modules/sui_module_coverdeck.lua:136
 #: modules/sui_module_tbr.lua:371
 msgid "To Be Read"
@@ -9442,7 +9595,7 @@ msgstr ""
 msgid "Together, with books."
 msgstr ""
 
-#: engines/sui_window.lua:3881
+#: engines/sui_window.lua:3888
 msgid "Toggle"
 msgstr ""
 
@@ -9453,11 +9606,11 @@ msgstr ""
 msgid "Top"
 msgstr ""
 
-#: screens/sui_topbar.lua:577
+#: screens/sui_topbar.lua:642
 msgid "Top Bar"
 msgstr ""
 
-#: infra/sui_config.lua:1863
+#: infra/sui_config.lua:1880
 msgid "Top Margin"
 msgstr ""
 
@@ -9550,7 +9703,7 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: screens/sui_menu.lua:3674
+#: screens/sui_menu.lua:3715
 msgid "UI Font"
 msgstr ""
 
@@ -9562,11 +9715,11 @@ msgstr ""
 msgid "Undo last change"
 msgstr ""
 
-#: screens/sui_menu.lua:3193
+#: screens/sui_menu.lua:3234
 msgid "Uniform Aspect Ratio (2:3)"
 msgstr ""
 
-#: engines/sui_cover_placeholder.lua:145
+#: engines/sui_cover_placeholder.lua:146
 msgid "Unknown"
 msgstr ""
 
@@ -9593,15 +9746,15 @@ msgstr ""
 msgid "Unsupported icon format.\nPlease use a PNG or SVG file."
 msgstr ""
 
-#: engines/sui_window.lua:2522
-#: engines/sui_window.lua:3875
+#: engines/sui_window.lua:2529
+#: engines/sui_window.lua:3882
 msgid "Update"
 msgstr ""
 
 #: features/sui_stats_menu.lua:151
 #: modules/reading_stats/sui_module_reading_stats.lua:1744
-#: modules/sui_module_coverdeck.lua:1822
-#: modules/sui_module_currently.lua:1460
+#: modules/sui_module_coverdeck.lua:1826
+#: modules/sui_module_currently.lua:1488
 #: modules/sui_module_reading_goals.lua:1339
 #: modules/sui_module_reading_goals.lua:1375
 msgid "Update Stats Now"
@@ -9620,19 +9773,19 @@ msgid "Update check cancelled."
 msgstr ""
 
 #: features/sui_presets.lua:1003
-#: screens/sui_menu.lua:4103
+#: screens/sui_menu.lua:4144
 msgid "Update with current settings"
 msgstr ""
 
-#: screens/sui_menu.lua:4383
+#: screens/sui_menu.lua:4437
 msgid "Updater module not found."
 msgstr ""
 
-#: screens/sui_menu.lua:2619
+#: screens/sui_menu.lua:2656
 msgid "Use a flashing refresh on every page turn of the home screen, with or without book covers, to reduce ghosting."
 msgstr ""
 
-#: screens/sui_menu.lua:2606
+#: screens/sui_menu.lua:2643
 msgid "Use a flashing refresh when turning to or from a page with book covers, to reduce ghosting. Shared with the file browser setting of the same name."
 msgstr ""
 
@@ -9664,11 +9817,11 @@ msgstr ""
 msgid "Version, author and updates"
 msgstr ""
 
-#: screens/sui_menu.lua:4358
+#: screens/sui_menu.lua:4412
 msgid "Version: %s"
 msgstr ""
 
-#: infra/sui_config.lua:1865
+#: infra/sui_config.lua:1882
 msgid "Vertical space above this module.\n100% is the default spacing."
 msgstr ""
 
@@ -9678,7 +9831,7 @@ msgstr ""
 
 #: features/library/sui_sort_sheet.lua:377
 #: features/library/sui_sort_sheet.lua:524
-#: screens/sui_menu.lua:2986
+#: screens/sui_menu.lua:3023
 msgid "View"
 msgstr ""
 
@@ -9686,7 +9839,7 @@ msgstr ""
 msgid "View and sort"
 msgstr ""
 
-#: screens/sui_menu.lua:3333
+#: screens/sui_menu.lua:3374
 msgid "Views"
 msgstr ""
 
@@ -9711,7 +9864,7 @@ msgid "Wake me at high tide."
 msgstr ""
 
 #: features/sui_backup.lua:142
-#: screens/sui_menu.lua:2678
+#: screens/sui_menu.lua:2715
 #: screens/sui_settings_window.lua:278
 #: screens/sui_settings_window.lua:284
 msgid "Wallpaper"
@@ -9746,7 +9899,7 @@ msgstr ""
 msgid "Warmth Slider"
 msgstr ""
 
-#: screens/sui_menu.lua:2573
+#: screens/sui_menu.lua:2610
 msgid "Warn when modules on a page exceed the available screen height."
 msgstr ""
 
@@ -9889,6 +10042,10 @@ msgstr ""
 msgid "What should I read next?"
 msgstr ""
 
+#: screens/sui_menu.lua:1820
+msgid "What the search button in the library title bar opens. A long press on the button also lets you choose. Calibre metadata search needs the Calibre plugin and only finds books sent from Calibre."
+msgstr ""
+
 #: modules/critter/sui_dialog.lua:191
 msgid "What was it?"
 msgstr ""
@@ -9901,15 +10058,15 @@ msgstr ""
 msgid "When a finished book is deleted from the device (file or folder), keep it counted in the Books Read statistics on the Home Screen.\n\nBooks changed back to Reading or Abandoned are automatically removed from this list."
 msgstr ""
 
-#: screens/sui_menu.lua:2563
+#: screens/sui_menu.lua:2600
 msgid "When a module changes width, the next module of its row adjusts so the row stays full."
 msgstr ""
 
-#: screens/sui_menu.lua:2552
+#: screens/sui_menu.lua:2589
 msgid "When a module does not fit in its row, show it under the module of the row with the same width instead of starting a new row."
 msgstr ""
 
-#: screens/sui_menu.lua:2587
+#: screens/sui_menu.lua:2624
 msgid "When enabled, long-pressing a module on the home screen opens its settings menu.\nDisable this to prevent settings from appearing on long tap."
 msgstr ""
 
@@ -9917,15 +10074,15 @@ msgstr ""
 msgid "When enabled, long-pressing the Quick Settings Bar opens its settings menu.\nDisable this to prevent the settings menu from appearing on long tap."
 msgstr ""
 
-#: screens/sui_menu.lua:1202
+#: screens/sui_menu.lua:1223
 msgid "When enabled, long-pressing the navigation bar opens its settings menu.\nDisable this to prevent the settings menu from appearing on long tap."
 msgstr ""
 
-#: screens/sui_menu.lua:1033
+#: screens/sui_menu.lua:1054
 msgid "When enabled, long-pressing the top bar opens its settings menu.\nDisable this to prevent the settings menu from appearing on long tap."
 msgstr ""
 
-#: screens/sui_menu.lua:2349
+#: screens/sui_menu.lua:2386
 msgid "When waking the device from sleep/suspend, always return to the Home Screen — even if a book was open when it went to sleep."
 msgstr ""
 
@@ -9949,7 +10106,7 @@ msgstr ""
 msgid "Where will it take you?"
 msgstr ""
 
-#: infra/sui_config.lua:1500
+#: infra/sui_config.lua:1517
 #: modules/sui_module_tab_grid.lua:646
 msgid "White"
 msgstr ""
@@ -9989,7 +10146,7 @@ msgid "Width"
 msgstr ""
 
 #: features/dialogs/sui_bento_sheet.lua:249
-#: infra/sui_config.lua:1879
+#: infra/sui_config.lua:1896
 msgid "Width and Position"
 msgstr ""
 
@@ -10009,7 +10166,7 @@ msgstr ""
 msgid "Witch's orders."
 msgstr ""
 
-#: screens/sui_menu.lua:2364
+#: screens/sui_menu.lua:2401
 msgid "With Fast Book Closing on, the notice only shows when the Home Screen has to be rebuilt."
 msgstr ""
 
@@ -10017,7 +10174,7 @@ msgstr ""
 msgid "With a book, obviously."
 msgstr ""
 
-#: modules/sui_module_currently.lua:1415
+#: modules/sui_module_currently.lua:1443
 msgid "With percentage"
 msgstr ""
 
@@ -10433,9 +10590,9 @@ msgid "default"
 msgstr ""
 
 #: screens/sui_menu.lua:833
-#: screens/sui_menu.lua:1110
-#: screens/sui_menu.lua:1757
-#: screens/sui_menu.lua:4493
+#: screens/sui_menu.lua:1131
+#: screens/sui_menu.lua:1778
+#: screens/sui_menu.lua:4547
 #: screens/sui_quicksettings_bar.lua:1518
 msgid "disabled"
 msgstr ""
@@ -10445,9 +10602,9 @@ msgid "empty"
 msgstr ""
 
 #: screens/sui_menu.lua:833
-#: screens/sui_menu.lua:1110
-#: screens/sui_menu.lua:1757
-#: screens/sui_menu.lua:4493
+#: screens/sui_menu.lua:1131
+#: screens/sui_menu.lua:1778
+#: screens/sui_menu.lua:4547
 #: screens/sui_quicksettings_bar.lua:1518
 msgid "enabled"
 msgstr ""
@@ -10686,7 +10843,7 @@ msgstr ""
 msgid "{day}/{month_num}/{year}"
 msgstr ""
 
-#: engines/sui_window.lua:3134
+#: engines/sui_window.lua:3141
 msgid "{month} {year}"
 msgstr ""
 
@@ -10719,7 +10876,7 @@ msgid "⬆ Update available: %s"
 msgstr ""
 
 #: features/sui_arrange.lua:530
-#: screens/sui_menu.lua:1910
+#: screens/sui_menu.lua:1947
 msgid "  (%d left)"
 msgid_plural "  (%d left)"
 msgstr[0] ""
@@ -10758,6 +10915,12 @@ msgstr[1] ""
 #: features/library/sui_list_rows.lua:48
 msgid "%1 folder"
 msgid_plural "%1 folders"
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:53
+msgid "%d BOOK"
+msgid_plural "%d BOOKS"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -11097,7 +11260,7 @@ msgid_plural "%d/%d books"
 msgstr[0] ""
 msgstr[1] ""
 
-#: modules/sui_module_collections.lua:549
+#: modules/sui_module_collections.lua:525
 msgid "(%d collection)"
 msgid_plural "(%d collections)"
 msgstr[0] ""
@@ -11115,7 +11278,7 @@ msgid_plural "%1 pages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: features/library/sui_group_actions.lua:138
+#: features/library/sui_group_actions.lua:146
 msgid "Collection \"%1\" created with %2 book."
 msgid_plural "Collection \"%1\" created with %2 books."
 msgstr[0] ""
@@ -11181,6 +11344,42 @@ msgid_plural "Pages read"
 msgstr[0] ""
 msgstr[1] ""
 
+#: modules/cover_stack/sui_cover_stack_sources.lua:508
+msgid "READ %d DAY AGO"
+msgid_plural "READ %d DAYS AGO"
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:505
+msgid "READ %d HOUR AGO"
+msgid_plural "READ %d HOURS AGO"
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:501
+msgid "READ %d MINUTE AGO"
+msgid_plural "READ %d MINUTES AGO"
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:516
+msgid "READ %d MONTH AGO"
+msgid_plural "READ %d MONTHS AGO"
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:512
+msgid "READ %d WEEK AGO"
+msgid_plural "READ %d WEEKS AGO"
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/cover_stack/sui_cover_stack_sources.lua:519
+msgid "READ %d YEAR AGO"
+msgid_plural "READ %d YEARS AGO"
+msgstr[0] ""
+msgstr[1] ""
+
 #: modules/critter/sui_challenge.lua:194
 msgid "Read %d minute today?"
 msgid_plural "Read %d minutes today?"
@@ -11207,8 +11406,8 @@ msgstr[1] ""
 
 #: modules/sui_module_action_list.lua:331
 #: modules/sui_module_quick_actions.lua:417
-#: screens/sui_menu.lua:1875
-#: screens/sui_menu.lua:1989
+#: screens/sui_menu.lua:1912
+#: screens/sui_menu.lua:2026
 msgid "The maximum of %d action per module has been reached. Remove one first."
 msgid_plural "The maximum of %d actions per module has been reached. Remove one first."
 msgstr[0] ""

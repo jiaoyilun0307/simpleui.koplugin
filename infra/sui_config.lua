@@ -398,6 +398,23 @@ function M.setWifiHideWhenOff(v)
     SUISettings:set("simpleui_topbar_wifi_hide_when_off", v)
 end
 
+-- Status bar battery: "glyph" (symbol font), "fill" (drawn, charge as a
+-- fill) or "number" (drawn, charge number inside).
+M.TOPBAR_BATTERY_STYLES = { "glyph", "fill", "number" }
+function M.getTopbarBatteryStyle()
+    return M.readChoice("simpleui_topbar_battery_style", M.TOPBAR_BATTERY_STYLES, "fill")
+end
+function M.setTopbarBatteryStyle(v)
+    SUISettings:set("simpleui_topbar_battery_style", v)
+end
+-- Charge percentage next to the battery (not used by the "number" style).
+function M.getTopbarBatteryPercent()
+    return SUISettings:nilOrTrue("simpleui_topbar_battery_percent")
+end
+function M.setTopbarBatteryPercent(v)
+    SUISettings:set("simpleui_topbar_battery_percent", v)
+end
+
 -- "Start with Home Screen" lives in KOReader's own "start_with" setting, so the
 -- native Start With menu and the plugin menu share a single source of truth.
 local START_WITH_KEY        = "start_with"
@@ -3260,7 +3277,6 @@ function M.applyFirstRunDefaults()
     def(PFX .. "currently_show_book_days",     true)
     def(PFX .. "currently_show_book_time",     true)
     def(PFX .. "currently_show_book_remaining", true)
-    def(PFX .. "currently_show_series",         false)
     def(PFX .. "currently_show_description",   true)
     def(PFX .. "currently_bar_style",           "with_pct")
     def(PFX .. "currently_stats_style",         "compact")
@@ -3307,6 +3323,7 @@ function M.applyFirstRunDefaults()
     -- Titlebar: search visible, browse visible left of menu
     def("simpleui_tb_item_fm_search", true)
     def("simpleui_tb_item_fm_browse", true)
+    def("simpleui_tb_search_action",  "file")
     if SUISettings:get("simpleui_tb_fm_cfg") == nil then
         SUISettings:set("simpleui_tb_fm_cfg", {
             side        = { fm_menu = "right", fm_back = "left", fm_search = "left", fm_browse = "right" },

@@ -69,6 +69,7 @@ local SK = {
     hint_opened       = "simpleui_fc_hint_opened",
     list_progress_bar   = "simpleui_lib_list_progress_bar",
     list_tags           = "simpleui_lib_list_tags",
+    list_file_size      = "simpleui_lib_list_file_size",
     list_progress_style = "simpleui_lib_list_progress_style",
 }
 
@@ -222,6 +223,17 @@ function M.getListProgressBar() return SUISettings:nilOrTrue(SK.list_progress_ba
 function M.setListProgressBar(on) SUISettings:saveSetting(SK.list_progress_bar, on and true or false) end
 function M.getListTags() return SUISettings:nilOrTrue(SK.list_tags) end
 function M.setListTags(on) SUISettings:saveSetting(SK.list_tags, on and true or false) end
+-- File info of the list rows shows the file size whatever the sort order
+-- (on by default); off, the sort order picks the detail shown.
+function M.getListFileSize() return SUISettings:nilOrTrue(SK.list_file_size) end
+function M.setListFileSize(on) SUISettings:saveSetting(SK.list_file_size, on and true or false) end
+-- File size of a list row, with the file browser's collection mark.
+function M.listFileSizeText(entry, path)
+    local attr = entry and entry.attr
+    local text = util.getFriendlySize((attr and attr.size) or lfs.attributes(path, "size") or 0)
+    if require("readcollection"):isFileInCollections(path) then text = "\u{2606} " .. text end
+    return text
+end
 function M.getListProgressStyle()
     return Config.readChoice(SK.list_progress_style, M.LIST_PROGRESS_STYLES, "style")
 end
@@ -1149,6 +1161,11 @@ local function _installStripPatch(MosaicMenuItem, BookInfoManager, _STRIP_H,
                                 end
                             end)
 
+                            -- No title: the file name without its extension, as the native grid.
+                            if not title or title == "" then
+                                title = self.text and util.splitFileNameSuffix(self.text) or nil
+                                if title == "" then title = nil end
+                            end
                             -- Only the first author is shown.
                             authors = Text.firstLine(authors)
                             if title or authors then
@@ -2251,6 +2268,7 @@ function M.install()
             -- Virtual folders put a context text in `mandatory`; the file's own
             -- text is kept apart.
             local file_text = (self.entry and self.entry.file_mandatory) or self.mandatory
+            if M.getListFileSize() then file_text = M.listFileSizeText(self.entry, self.filepath) end
             local name_title = (self.do_filename_only or bookinfo.ignore_meta) and _name or nil
             local show_tags = not name_title and M.getListTags()
             local row = BookRows.build(self, dimen, {
