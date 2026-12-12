@@ -16423,3 +16423,21 @@ msgstr "Title A–Z"
 
 msgid "What the search button in the library title bar opens. A long press on the button also lets you choose. Calibre metadata search needs the Calibre plugin and only finds books sent from Calibre."
 msgstr "What the search button in the library title bar opens. A long press on the button also lets you choose. Calibre metadata search needs the Calibre plugin and only finds books sent from Calibre."
+
+msgid "Highlight styles"
+msgstr "[待翻译] Highlight styles"
+
+msgid "Invert"
+msgstr "[待翻译] Invert"
+
+msgid "No highlights match the selected styles."
+msgstr "No highlights match the selected styles."
+
+msgid "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the library, history or collections.\nAlways active when Navpager is selected."
+msgstr "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the library, history or collections.\nAlways active when Navpager is selected."
+
+msgid "Strikethrough"
+msgstr "[待翻译] Strikethrough"
+
+msgid "Underline"
+msgstr "[待翻译] Underline"
