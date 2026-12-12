@@ -1375,6 +1375,7 @@ end
 
 function ScreenWidget:_setPage(page)
     self._current_page = page
+    self._rotation_page = nil
     self.page          = page
     self:_refresh(true, nil, nil, true)
 end
@@ -1457,7 +1458,9 @@ function ScreenWidget:_initLayout()
     -- the device/screen background colour shows through when no wallpaper is
     -- active.  When a wallpaper is set we simply paint it behind the widget
     -- tree via a paintTo override — no conditional background juggling needed.
-    local _lf_bg = SUIWallpaper.styleGetBgWidget()
+    -- A wallpaper hidden on this screen is still painted while a bar reveals
+    -- it; the solid Home Screen scrim then covers the content area.
+    local _lf_bg = SUIWallpaper.isWallpaperPaintedOnHome() or SUIWallpaper.barsRevealWallpaper()
 
     local content_widget = FrameContainer:new{
         bordersize   = 0, padding = 0,
@@ -1477,8 +1480,10 @@ function ScreenWidget:_initLayout()
         local _orig_paintTo = content_widget.paintTo
         function content_widget:paintTo(bb, x, y)
             -- Always paint from y=0 so the wallpaper is anchored at the top
-            -- and covers the full screen area.
+            -- and covers the full screen area; the scrim covers the content
+            -- area only, so the bars keep the wallpaper.
             SUIWallpaper.paintBackground(bb, x)
+            SUIWallpaper.paintHomeScrim(bb, x, y, sw, content_h)
             _orig_paintTo(self, bb, x, y)
         end
     end
@@ -1492,6 +1497,7 @@ function ScreenWidget:_initLayout()
         target_raw = math.max(1, math.min(target_raw, total))
         if target_raw ~= cur_raw then
             self_ref._current_page = target_raw
+            self_ref._rotation_page = nil
             self_ref:_refresh(true)
         end
     end
@@ -1815,7 +1821,7 @@ function ScreenWidget:_buildCtx()
         _show_r                = show_r,
         _has_content           = (bs.current_fp and show_c) or (#bs.recent_fps > 0 and show_r),
         cfg                    = cfg,
-        has_wallpaper          = (SUIWallpaper.styleGetBgWidget() ~= nil),
+        has_wallpaper          = SUIWallpaper.isWallpaperPaintedOnHome(),
     }
 end
 
@@ -2776,7 +2782,7 @@ function ScreenWidget:_updatePage(keep_cache, books_only, stats_only)
     -- Dithering hint for e-ink: UIManager checks widget.dithered on setDirty
     -- to trigger a full pixel refresh cycle (avoids ghosting on cover bitmaps
     -- and wallpaper images).
-    self.dithered = (page_has_covers or ctx.has_wallpaper) or nil
+    self.dithered = (page_has_covers or ctx.has_wallpaper or SUIWallpaper.barsRevealWallpaper()) or nil
     self._page_has_covers = page_has_covers
 
     -- In landscape, footer and navpager reflect spread count rather than raw pages.
@@ -3844,6 +3850,7 @@ function ScreenWidget:_resumeFromPark(page)
     if turn then
         self._current_page = page
         self.page          = page
+        self._rotation_page = nil
     end
     if not self._ctx_cache then
         self:_updatePage(false)
@@ -4041,11 +4048,6 @@ function ScreenWidget:onSetRotationMode(mode)
         return
     end
 
-    -- Free the wallpaper cache now — it was drawn for the old orientation
-    -- and this screen is about to close and reopen at the new one.
-    SUIWallpaper.freeCache()
-    UI.invalidateDimCache()
-
     -- Cross-family flip (dimensions actually swap).
     --
     -- We never call Screen:setRotationMode() ourselves here. This widget
@@ -4055,16 +4057,39 @@ function ScreenWidget:onSetRotationMode(mode)
     -- reaches it further down the stack, and skip its own setupLayout --
     -- the only place that actually rebuilds the FileChooser/content at the
     -- new dimensions. So instead we close this screen, register it for
-    -- reopening, and let the event carry on down to FileManager, whose
-    -- patched setupLayout (infra/patches/sui_filemanager_patches.lua) does the real relayout
-    -- and then reopens us once it's done.
+    -- reopening, and hand the rotation to FileManager, whose patched
+    -- setupLayout (infra/patches/sui_filemanager_patches.lua) does the real
+    -- relayout and then reopens us once it's done.
     --
-    -- _navbar_closing_intentionally makes onCloseWidget() treat this like a
-    -- tab-switch close rather than a real dismissal, so _cached_books_state
-    -- / _current_page carry over to the reopened screen. _cfg_cache is the
-    -- one exception -- cleared first -- since it caches orientation-
-    -- dependent scale values that must be recomputed for the new dimensions.
+    -- A G-sensor rotation is sent to the topmost window only, so FileManager
+    -- is called directly, as KOReader's Menu does. A broadcast reaching it
+    -- afterwards finds the mode already applied and does nothing.
+    self:_closeForRotationReopen()
+    local FM = package.loaded["apps/filemanager/filemanager"]
+    local fm = FM and FM.instance
+    if fm then fm:onSetRotationMode(mode) end
+    return true
+end
+
+-- Closes this screen and registers it for reopening by FileManager's patched
+-- setupLayout (infra/patches/sui_filemanager_patches.lua) at the new
+-- orientation. _navbar_closing_intentionally makes onCloseWidget() treat this
+-- like a tab-switch close, so _cached_books_state / _current_page carry over
+-- to the reopened screen. _cfg_cache, the wallpaper cache and the dimension
+-- cache are dropped first: they were built for the old orientation.
+function ScreenWidget:_closeForRotationReopen()
+    SUIWallpaper.freeCache()
+    UI.invalidateDimCache()
     self._cfg_cache = nil
+    -- The page shown after the rotation. A landscape spread starts on the page
+    -- before an even one, so the page the last rotation opened on is kept
+    -- while its spread is shown and no page was turned since.
+    local page = self._current_page
+    if page and self._rotation_page and page == self._rotation_page - 1 then
+        page = self._rotation_page
+    end
+    self._current_page = page
+    _sset(self._id, "_rotation_page", page)
     UI.setPendingRotationReopen(self._id, self.instance, self._on_qa_tap, self._on_goal_tap)
 
     self._navbar_closing_intentionally = true
@@ -4072,7 +4097,7 @@ function ScreenWidget:onSetRotationMode(mode)
     self._navbar_closing_intentionally = nil
 
     logger.dbg("simpleui[rotation]: screen", tostring(self._id),
-        "closed for cross-family flip, waiting for FileManager to reopen it")
+        "closed for rotation, waiting for FileManager to reopen it")
 end
 
 function ScreenWidget:onCloseWidget()
@@ -4265,8 +4290,10 @@ function ScreenEngine._open(instance_cfg, on_qa_tap, on_goal_tap)
         _on_goal_tap         = on_goal_tap,
         _cached_books_state  = _sget(id, "_cached_books_state"),
         _current_page        = _sget(id, "_current_page") or 1,
+        _rotation_page       = _sget(id, "_rotation_page"),
         _cfg_cache           = _sget(id, "_cfg_cache"),
     }
+    _sset(id, "_rotation_page", nil)
     _sset(id, "_instance", w)
     UIManager:show(w)
 

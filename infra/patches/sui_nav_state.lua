@@ -27,6 +27,11 @@ end
 -- until it is exposed (see _materializeLazyListing).
 M.lazy_listing_pending = false
 
+-- The screen Dispatcher:execute sank to the bottom of the window stack while
+-- a dispatcher action runs (see sui_reader_return_patches), or nil. It stays
+-- the topmost screen for anything that orders screens meanwhile.
+M.sunk_screen = nil
+
 -- Coalescence flag: true while a navpager arrow-update is already scheduled,
 -- so duplicate scheduleIn(0) calls are dropped within the same event-loop tick.
 M.navpager_rebuild_pending = false
@@ -163,6 +168,17 @@ local function _materializeLazyListing()
 end
 
 M.materializeLazyListing = _materializeLazyListing
+
+-- Marks file manager `fm` as navigated on purpose, so the screen reopen that
+-- a close in this same tick schedules leaves the screen closed. The mark is
+-- dropped the tick after next, once that reopen has run; a newer mark is kept.
+function M.markShowFolderPending(fm)
+    local mark = {}
+    fm._sui_show_folder_pending = mark
+    UIManager:tickAfterNext(function()
+        if fm._sui_show_folder_pending == mark then fm._sui_show_folder_pending = nil end
+    end)
+end
 
 -- Lists the folders behind the folder covers of the live file manager's page.
 local function _warmFolderCovers()
