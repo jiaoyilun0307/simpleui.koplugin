@@ -393,6 +393,62 @@ local function _pageStep(total)
     return (_isLandscape() and total > 1) and 2 or 1
 end
 
+-- The text and icons of a landscape spread may grow up to this much over the
+-- size that matches the narrower columns, when the height allows it. Beyond it
+-- they get too wide for the column.
+local SPREAD_MAX_GROW = 1.25
+-- Sizes tried between the two when the largest is too tall.
+local SPREAD_FIT_TRIES = 3
+
+-- Returns the largest landscape factor between `base` and SPREAD_MAX_GROW times
+-- it (never above 1) whose spread is at most `avail_h` tall, that spread and
+-- its height. `build(factor)` returns a spread and its height; `discard(spread)`
+-- releases one not kept. `known` holds the factor and height of an earlier fit:
+-- the factor is kept while its spread has that height, and the fit worked out
+-- again once the content changed.
+local function _fitSpread(build, discard, base, avail_h, known)
+    local top = math.min(1, base * SPREAD_MAX_GROW)
+    local factor = known and known.factor or top
+    local spread, h = build(factor)
+    if known and h == known.h then return factor, spread, h end
+    if factor ~= top then
+        discard(spread)
+        factor = top
+        spread, h = build(factor)
+    end
+    if h <= avail_h or factor <= base then return factor, spread, h end
+
+    discard(spread)
+    local base_spread, base_h = build(base)
+    if base_h >= avail_h then return base, base_spread, base_h end
+    discard(base_spread)
+    -- Height grows with the factor, so interpolate between the two builds. Font
+    -- sizes are whole numbers, so the first guess can still be a little too
+    -- tall: then interpolate again, below it.
+    for _i = 1, SPREAD_FIT_TRIES do
+        local fit = base + (factor - base) * (avail_h - base_h) / (h - base_h)
+        fit = math.min(math.floor(fit * 100) / 100, factor - 0.01)
+        if fit <= base then break end
+        factor = fit
+        spread, h = build(factor)
+        if h <= avail_h then return factor, spread, h end
+        discard(spread)
+    end
+    base_spread, base_h = build(base)
+    return base, base_spread, base_h
+end
+
+-- Drops the covers queued for extraction after the first `from` entries, with
+-- their dedup marks: the build that queued them was discarded.
+local function _dropQueuedCovers(from)
+    local queue = Config._cover_extract_queue
+    for i = queue and #queue or 0, from + 1, -1 do
+        local fp = table.remove(queue, i)
+        Config._cover_extract_pending[fp] = nil
+        Config._cover_extract_specs[fp] = nil
+    end
+end
+
 -- Clamps raw page index to valid range and ensures it lands on an odd index
 -- in landscape mode (first page of a spread).
 local function _clampPage(raw, total, step)
@@ -2193,12 +2249,7 @@ end
 function ScreenWidget:_bookModHasItems(mod, col_w)
     local queued = Config._cover_extract_queue and #Config._cover_extract_queue or 0
     local widget = self:_buildModWidget(mod, col_w, self._ctx_cache)
-    local queue = Config._cover_extract_queue
-    for i = queue and #queue or 0, queued + 1, -1 do
-        local fp = table.remove(queue, i)
-        Config._cover_extract_pending[fp] = nil
-        Config._cover_extract_specs[fp] = nil
-    end
+    _dropQueuedCovers(queued)
     if not widget then return false end
     widget:free()
     return true
@@ -2247,6 +2298,26 @@ function ScreenWidget:_makeModWrapper(mod, widget, inner_w)
     return w
 end
 
+-- Clears what a build of the page's modules registers (slots, clock refs,
+-- grown heights, focus rows) before the modules are built into `body`.
+function ScreenWidget:_resetBuildState(body)
+    self._clock_body_idx    = nil
+    self._clock_min_h       = nil
+    self._grow_h            = {}
+    self._clock_live        = nil
+    self._clock_body_ref    = body
+    self._stats_mod_slots   = {}
+    self._resume_mod_slots  = {}
+    self._book_mod_slots    = {}
+    self._book_mod_empty    = {}  -- book mod id -> col_w of a module built with no items
+    self._cover_mod_slots   = {}
+    self._book_mod_label_slots = {}
+    self._clock_is_wrapped  = false
+    -- The modules register their rows of focus stops again as they build.
+    self._kb_rows       = {}
+    self._kb_row_by_key = {}
+end
+
 -- ---------------------------------------------------------------------------
 -- _updatePage — clears body and repopulates the current page slice.
 -- Called on every page turn (keep_cache=true) and on full refreshes (false).
@@ -2277,9 +2348,6 @@ function ScreenWidget:_updatePage(keep_cache, books_only, stats_only)
         self._ctx_cache = ctx
     end
     self:_acquireStatsDb(ctx)
-
-    -- Landscape scale factor; refined below once the real column width is known.
-    local _landscape_factor = ctx.landscape_factor or 1
 
     local inner_w = self._layout_inner_w or UI.getInnerW()
     local body    = self._body
@@ -2444,19 +2512,7 @@ function ScreenWidget:_updatePage(keep_cache, books_only, stats_only)
     end
 
     body:clear()
-
-    self._clock_body_idx    = nil
-    self._clock_min_h       = nil
-    self._grow_h            = {}
-    self._clock_live        = nil
-    self._clock_body_ref    = body
-    self._stats_mod_slots   = {}
-    self._resume_mod_slots  = {}
-    self._book_mod_slots    = {}
-    self._book_mod_empty    = {}  -- book mod id -> col_w of a module built with no items
-    self._cover_mod_slots   = {}
-    self._book_mod_label_slots = {}
-    self._clock_is_wrapped  = false
+    self:_resetBuildState(body)
 
     -- Reset the per-filepath extraction dedup guard at the start of every
     -- render.  The guard is an intra-render dedup (prevents the same filepath
@@ -2467,9 +2523,18 @@ function ScreenWidget:_updatePage(keep_cache, books_only, stats_only)
         Config._cover_extract_pending = {}
     end
 
-    -- The modules register their rows of focus stops again as they build.
-    self._kb_rows       = {}
-    self._kb_row_by_key = {}
+    -- In landscape, footer and navpager reflect spread count rather than raw pages.
+    -- The footer is set before the modules: the spread is sized to fit above it.
+    local footer_page, footer_total
+    if is_landscape and total_pages > 1 then
+        footer_total = math.ceil(total_pages / 2)
+        footer_page  = math.ceil(self._current_page / 2)
+    else
+        footer_total = total_pages
+        footer_page  = self._current_page
+    end
+
+    self:_updateFooter(footer_page, footer_total)
 
     local cur_page_mods  = pages_of_mods[self._current_page] or {}
     local first_mod      = true
@@ -2718,9 +2783,11 @@ function ScreenWidget:_updatePage(keep_cache, books_only, stats_only)
         if is_landscape then
             local col_w = UI.getSpreadColWidth(inner_w)
             local portrait_inner_w = UI.getPortraitInnerW()
-            _landscape_factor = (portrait_inner_w > 0) and (col_w / portrait_inner_w) or 1
-            ctx.landscape_factor = _landscape_factor
-            self._clock_landscape_factor = _landscape_factor
+            local base_factor = (portrait_inner_w > 0) and (col_w / portrait_inner_w) or 1
+            self._spread_grown = nil
+            -- landscape_factor may be larger (see _fitSpread); content bound by
+            -- the column width uses this one.
+            ctx.column_factor = base_factor
 
             -- Spread: left = current page, right = next page.
             -- Solo (odd total, last page): split this page's bento rows in
@@ -2744,23 +2811,58 @@ function ScreenWidget:_updatePage(keep_cache, books_only, stats_only)
                 end
             end
 
-            local left_group  = VerticalGroup:new{ align = "left" }
-            local right_group = VerticalGroup:new{ align = "left" }
-            local left_first, right_first = { true }, { true }
-            _pack_bento(left_mods,  left_group,  col_w, left_first)
-            _pack_bento(right_mods, right_group, col_w, right_first)
-
-            if #left_group > 0 or #right_group > 0 then
-                first_mod = false
-                body[#body+1] = HorizontalGroup:new{
+            -- Covers queued before the build of the spread being tried.
+            local queued_before
+            local function _build_spread(factor)
+                ctx.landscape_factor = factor
+                self._clock_landscape_factor = factor
+                -- State an earlier build of this update may have left.
+                self:_resetBuildState(body)
+                queued_before = Config._cover_extract_queue and #Config._cover_extract_queue or 0
+                local left_group  = VerticalGroup:new{ align = "left" }
+                local right_group = VerticalGroup:new{ align = "left" }
+                _pack_bento(left_mods,  left_group,  col_w, { true })
+                _pack_bento(right_mods, right_group, col_w, { true })
+                local spread = HorizontalGroup:new{
                     align = "center",
                     left_group,
                     HorizontalSpan:new{ width = H_COL_GAP },
                     right_group,
                 }
+                return spread, spread:getSize().h
+            end
+            local function _discard_spread(spread)
+                _dropQueuedCovers(queued_before)
+                spread:free()
+            end
+
+            if #left_mods > 0 or #right_mods > 0 then
+                first_mod = false
+                local footer_bc = self._footer_bc
+                local footer_h  = footer_bc and footer_bc.dimen.h > 0 and footer_bc[1]:getSize().h or 0
+                -- A gap is kept below the spread, as above its first row.
+                local avail_h   = (self._layout_content_h or UI.getContentHeight()) - footer_h - MOD_GAP
+                -- The fit of each spread is kept for the screen, across
+                -- refreshes and rotations, so that a refresh builds the spread
+                -- once while its content keeps the same height.
+                local fits = _sget(self._id, "_spread_fits")
+                if not fits then
+                    fits = {}
+                    _sset(self._id, "_spread_fits", fits)
+                end
+                local sig = inner_w .. ":" .. avail_h .. ":" .. layout_fingerprint
+                local known = fits[self._current_page]
+                if known and known.sig ~= sig then known = nil end
+                local factor, spread, spread_h =
+                    _fitSpread(_build_spread, _discard_spread, base_factor, avail_h, known)
+                fits[self._current_page] = { sig = sig, factor = factor, h = spread_h }
+                body[#body+1] = spread
+                self._spread_grown = factor > base_factor or nil
             end
         else
             self._clock_landscape_factor = nil
+            self._spread_grown = nil
+            ctx.column_factor = nil
             local first_state = { true }
             _pack_bento(cur_page_mods, body, inner_w, first_state)
             first_mod = first_state[1]
@@ -2785,17 +2887,6 @@ function ScreenWidget:_updatePage(keep_cache, books_only, stats_only)
     self.dithered = (page_has_covers or ctx.has_wallpaper or SUIWallpaper.barsRevealWallpaper()) or nil
     self._page_has_covers = page_has_covers
 
-    -- In landscape, footer and navpager reflect spread count rather than raw pages.
-    local footer_page, footer_total
-    if is_landscape and total_pages > 1 then
-        footer_total = math.ceil(total_pages / 2)
-        footer_page  = math.ceil(self._current_page / 2)
-    else
-        footer_total = total_pages
-        footer_page  = self._current_page
-    end
-
-    self:_updateFooter(footer_page, footer_total)
     _updateNavpager(self, footer_page, footer_total)
 
     -- Reschedule the clock tick when the clock module is on the current page,
@@ -3229,6 +3320,21 @@ function ScreenWidget:_setCoverdeckIdx(mod_id, idx)
     end
 end
 
+-- A spread laid out larger fills the height, so a module that grows in place
+-- would push it past the footer: lays the page out again, once, after the
+-- current event, which fits the spread anew.
+function ScreenWidget:_queueSpreadRefit()
+    if self._spread_refit_queued then return end
+    self._spread_refit_queued = true
+    UIManager:nextTick(function()
+        self._spread_refit_queued = nil
+        if _sget(self._id, "_instance") == self and self._body
+                and not (self._parked or self._suspended) then
+            self:_refresh(true)
+        end
+    end)
+end
+
 -- ---------------------------------------------------------------------------
 -- _refreshBookModSlot — surgical, single-module repaint for is_book_mod
 -- modules (currently, coverdeck, recent) that need an immediate rebuild
@@ -3347,8 +3453,12 @@ function ScreenWidget:_refreshBookModSlot(mod_id)
     local slot = self._book_mod_slots[mod_id]
     if not slot or not slot.mod or type(slot.mod.build) ~= "function" then return false end
 
+    local old_h = slot.widget and slot.widget:getSize().h or 0
     local new_widget, new_content = self:_buildModWidget(slot.mod, slot.col_w, self._ctx_cache, slot.min_h)
     if not new_widget then return false end
+    if self._spread_grown and new_widget:getSize().h > old_h then
+        self:_queueSpreadRefit()
+    end
 
     if slot.has_menu then
         if not (self._wrapper_pool and self._wrapper_pool[mod_id]) then return false end

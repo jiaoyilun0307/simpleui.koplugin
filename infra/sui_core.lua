@@ -172,9 +172,8 @@ M.CLR_TEXT_SUB  = SUIStyle.COLOR.text_primary
 --
 -- The home screen renders as a two-column spread in landscape (like an open
 -- book), so portrait-sized content must shrink to fit one spread column.
--- Any other SimpleUI surface that wants the same "shrink to fit" behaviour
--- in landscape (e.g. SUIWindow) reuses this exact factor rather than
--- deriving its own, so the reduction always matches the home screen's.
+-- SUIWindow is not limited to one column and sizes itself: see _windowFactor
+-- in engines/sui_window.lua.
 --
 -- getSpreadColWidth()/getPortraitInnerW() are also called directly by
 -- ScreenWidget:_updatePage() with its own inner_w, so both this file and
@@ -228,13 +227,9 @@ function M.getLandscapeFactor()
     return M.getSpreadColWidth() / portrait_inner_w
 end
 
---- Shared landscape-aware size multiplier for SUIWindow content built outside
---- sui_window.lua itself (e.g. the statistics windows). Mirrors the SZ() helper
---- in sui_window.lua, but reads the factor live from getLandscapeFactor()
---- instead of a value frozen at window-construction time — simpler for
---- consumers that don't track a per-window scale, and equivalent in practice
---- since orientation doesn't change mid-build. sui_window.lua keeps its own
---- frozen _sui_scale/SZ; this is for every other SUIWindow-content file.
+--- Size `n` shrunk by getLandscapeFactor(), for home screen content built
+--- without a ctx. SUIWindow content uses ctx.SZ instead: a window has its own
+--- factor (see _windowFactor in engines/sui_window.lua).
 function M.SZ(n)
     return math.floor(n * M.getLandscapeFactor())
 end
