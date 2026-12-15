@@ -16447,3 +16447,225 @@ msgstr "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the libr
 
 msgid "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the library, history or collections.\nAlways active when Navpager is selected."
 msgstr "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the library, history or collections.\nAlways active when Navpager is selected."
+
+msgid "  Set Goal  (%d day/week)"
+msgstr "  Set Goal  (%d day/week)"
+
+msgid "  Set Goal  (%d page/day)"
+msgstr "  Set Goal  (%d page/day)"
+
+msgid " days"
+msgstr " days"
+
+msgid " pages"
+msgstr " pages"
+
+msgid "%1 book ahead of pace"
+msgstr "%1 book ahead of pace"
+
+msgid "%1 book behind pace"
+msgstr "%1 book behind pace"
+
+msgid "%1 day to go"
+msgstr "%1 day to go"
+
+msgid "%1 done"
+msgstr "%1 done"
+
+msgid "%1 dropped"
+msgstr "%1 dropped"
+
+msgid "%1 finished · %2 in progress"
+msgstr "%1 finished · %2 in progress"
+
+msgid "%1 new"
+msgstr "%1 new"
+
+msgid "%1 of %2 books"
+msgstr "%1 of %2 books"
+
+msgid "%1 over %2 day"
+msgstr "%1 over %2 day"
+
+msgid "%1 page to go"
+msgstr "%1 page to go"
+
+msgid "%1 reading"
+msgstr "%1 reading"
+
+msgid "%1 to go"
+msgstr "%1 to go"
+
+msgid "%1 · %2 so far"
+msgstr "%1 · %2 so far"
+
+msgid "%1/%2 days"
+msgstr "%1/%2 days"
+
+msgid "%d day/week"
+msgstr "%d day/week"
+
+msgid "%d page/day"
+msgstr "%d page/day"
+
+msgid "%d/%d day"
+msgstr "%d/%d day"
+
+msgid "%d/%d page"
+msgstr "%d/%d page"
+
+msgid "A year ago"
+msgstr "A year ago"
+
+msgid "Annual goal"
+msgstr "[待翻译] Annual goal"
+
+msgid "Annual goal and pace"
+msgstr "[待翻译] Annual goal and pace"
+
+msgid "Authors in library"
+msgstr "[待翻译] Authors in library"
+
+msgid "Books by year end (projection)"
+msgstr "Books by year end (projection)"
+
+msgid "Books finished this year"
+msgstr "[待翻译] Books finished this year"
+
+msgid "Books in library"
+msgstr "[待翻译] Books in library"
+
+msgid "Consistency"
+msgstr "[待翻译] Consistency"
+
+msgid "Daily Pages Goal"
+msgstr "Daily Pages Goal"
+
+msgid "Daily goal"
+msgstr "[待翻译] Daily goal"
+
+msgid "Daily pages goal"
+msgstr "[待翻译] Daily pages goal"
+
+msgid "Daily reading time goal"
+msgstr "[待翻译] Daily reading time goal"
+
+msgid "Days with reading per week:"
+msgstr "Days with reading per week:"
+
+msgid "Goal met"
+msgstr "[待翻译] Goal met"
+
+msgid "Longest reading streak"
+msgstr "[待翻译] Longest reading streak"
+
+msgid "Longest streak"
+msgstr "[待翻译] Longest streak"
+
+msgid "Marks on each bar or ring where you should be by now, and tells in the detail how you stand against it."
+msgstr "Marks on each bar or ring where you should be by now, and tells in the detail how you stand against it."
+
+msgid "Monthly goal"
+msgstr "[待翻译] Monthly goal"
+
+msgid "Monthly reading time goal"
+msgstr "[待翻译] Monthly reading time goal"
+
+msgid "On pace"
+msgstr "[待翻译] On pace"
+
+msgid "Pages goal"
+msgstr "[待翻译] Pages goal"
+
+msgid "Pages per day:"
+msgstr "Pages per day:"
+
+msgid "Projection"
+msgstr "[待翻译] Projection"
+
+msgid "Reading consistency, 14 days"
+msgstr "Reading consistency, 14 days"
+
+msgid "Reading days per week goal"
+msgstr "[待翻译] Reading days per week goal"
+
+msgid "Scrim over the wallpaper on the Home Screen and Custom Screens. 0% shows the wallpaper, 100% hides it."
+msgstr "Scrim over the wallpaper on the Home Screen and Custom Screens. 0% shows the wallpaper, 100% hides it."
+
+msgid "Series in library"
+msgstr "[待翻译] Series in library"
+
+msgid "Share of the library finished"
+msgstr "[待翻译] Share of the library finished"
+
+msgid "Show pace"
+msgstr "[待翻译] Show pace"
+
+msgid "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the library, history or collections.\nAlways active when Navpager is selected."
+msgstr "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the library, history or collections.\nAlways active when Navpager is selected."
+
+msgid "Steady pace"
+msgstr "[待翻译] Steady pace"
+
+msgid "Tap to set a goal"
+msgstr "[待翻译] Tap to set a goal"
+
+msgid "Trending down"
+msgstr "[待翻译] Trending down"
+
+msgid "Trending up"
+msgstr "[待翻译] Trending up"
+
+msgid "Weekly Days Goal"
+msgstr "Weekly Days Goal"
+
+msgid "Weekly goal"
+msgstr "[待翻译] Weekly goal"
+
+msgid "What you read a year ago"
+msgstr "[待翻译] What you read a year ago"
+
+msgid "author"
+msgstr "author"
+
+msgid "authors"
+msgstr "authors"
+
+msgid "book"
+msgstr "book"
+
+msgid "books by year end"
+msgstr "books by year end"
+
+msgid "books finished this year"
+msgstr "books finished this year"
+
+msgid "books in library"
+msgstr "books in library"
+
+msgid "consistency (14 days)"
+msgstr "consistency (14 days)"
+
+msgid "current: %1 day"
+msgstr "current: %1 day"
+
+msgid "finished"
+msgstr "finished"
+
+msgid "last 14 days"
+msgstr "last 14 days"
+
+msgid "longest streak (days)"
+msgstr "longest streak (days)"
+
+msgid "nothing read a year ago"
+msgstr "nothing read a year ago"
+
+msgid "of %1"
+msgstr "of %1"
+
+msgid "of the library finished"
+msgstr "of the library finished"
+
+msgid "series"
+msgstr "series"
