@@ -222,6 +222,10 @@ function M.getTopbarInfo()
     end
 
     info.wifi = Wifi.isOn()
+    -- Only read when the item is shown: it queries the network interface.
+    info.wifi_connected = info.wifi
+        and (getTopbarConfigCached().side["wifi"] or "hidden") ~= "hidden"
+        and Wifi.isConnected(true)
 
     -- Only read when the item is shown: some backends spawn a process.
     if (getTopbarConfigCached().side["bluetooth"] or "hidden") ~= "hidden"
@@ -333,10 +337,10 @@ local function resolveBar()
             return nil, info.time, false
         end,
         wifi = function()
-            if info.wifi then
+            if info.wifi_connected then
                 return SUIStyle.icon("wifi"), nil, true
             elseif Wifi.isAvailable() then
-                if Config.getWifiHideWhenOff() then
+                if not info.wifi and Config.getWifiHideWhenOff() then
                     return nil, nil             -- hide when off
                 end
                 return SUIStyle.icon("wifi_off"), nil, true
@@ -718,12 +722,14 @@ local function shouldRefreshTopbar(plugin)
 end
 
 -- Returns true when the recurring minute-tick timer should keep rescheduling.
--- Requires the clock item to be visible — without it there is nothing to tick.
+-- Requires the clock or the Wi-Fi item to be visible: the clock ticks, and
+-- Wi-Fi can lose its network without a network event. A tick that changes
+-- nothing does not refresh the screen.
 local function shouldRunTimer(plugin)
     if not shouldRefreshTopbar(plugin) then return false end
     local cfg = getTopbarConfigCached()
-    if (cfg.side["clock"] or "hidden") == "hidden" then return false end
-    return true
+    return (cfg.side["clock"] or "hidden") ~= "hidden"
+        or (cfg.side["wifi"] or "hidden") ~= "hidden"
 end
 
 function M.scheduleRefresh(plugin, delay)
@@ -792,8 +798,8 @@ function M.refresh(plugin)
         local ok, err = pcall(refreshWidget, entry.widget)
         if not ok then logger.warn("simpleui: topbar refreshWidget failed:", tostring(err)) end
     end
-    -- Only keep the recurring minute-tick alive when the topbar clock is
-    -- visible.  One-shot refreshes (brightness, wifi, battery events) arrive
+    -- Only keep the recurring minute-tick alive when the topbar clock or
+    -- Wi-Fi is visible.  One-shot refreshes (brightness, wifi, battery events) arrive
     -- via M.scheduleRefresh(plugin, 0) from main.lua and are not affected —
     -- they bypass this rescheduling path entirely.
     if shouldRunTimer(plugin) then

@@ -21,6 +21,7 @@ local Size            = require("ui/size")
 local UIManager       = require("ui/uimanager")
 local VerticalGroup   = require("ui/widget/verticalgroup")
 local VerticalSpan    = require("ui/widget/verticalspan")
+local TextWidget      = require("ui/widget/textwidget")
 local Screen          = Device.screen
 local _ = require("infra/sui_i18n").translate
 local N_ = require("infra/sui_i18n").ngettext
@@ -43,6 +44,9 @@ local HD          = require("infra/stats/sui_stats_heatmap")
 local SpanGrid    = require("infra/sui_span_grid")
 local DateNames   = require("infra/sui_datenames")
 local Catalog     = require("modules/reading_stats/sui_catalog")
+local GoalPace    = require("infra/stats/sui_stats_goal_pace")
+local Goals       = require("infra/sui_goals")
+local LibraryCounts = require("features/library/sui_library_counts")
 local CLR_TEXT_SUB = UI.CLR_TEXT_SUB
 local PAD     = UI.PAD
 local MOD_GAP = UI.MOD_GAP
@@ -320,6 +324,12 @@ local function detailNaturalHeight(stat_id, m, card_h)
         body = m.dot_max
     elseif kind == "dayparts" then
         body = Charts.shareHeight(m.dot_max, m.lbl_h)
+    elseif kind == "status_share" then
+        body = m.dot_max + m.body_gap + m.lbl_h
+    elseif kind == "read_progress" then
+        body = m.dot_max
+    elseif kind == "goal" then
+        body = m.dot_max + 2 * Charts.PROGRESS_MARK_OVER + m.body_gap + m.lbl_h
     else
         body = m.chart_h
     end
@@ -424,14 +434,23 @@ end
 -- weeks the heatmap shows).
 local HEAT_DAYS = 12 * 7
 
+-- Days the reading consistency covers, today included.
+local CONSISTENCY_DAYS = 14
+
+-- Description of a goal card: the progress against its pace `p`, or how to
+-- set the goal when there is none.
+local function goalStatus(id, p)
+    return Goals.statusText(id, p) or _("Tap to set a goal")
+end
+
 -- Per stat: `display_label` names it in menus; `value` and `label` (or
 -- `label_fn`) are the number and its description. Detailed cards also use
 -- `title` (card heading), `icon` (a SUIStyle.ICON name) and the optional
 -- `unit_fn`, a unit drawn small beside the value, `detail_value`, a value that
 -- replaces `value` on detailed cards, and `value_pct`, the size of
 -- the value relative to the regular one (for text wider than a number). `detail_title` and
--- `detail_label` override `title` and `label` on detailed cards, where the
--- heading already carries part of the description.
+-- `detail_label` (or `detail_label_fn`) override `title` and `label` on
+-- detailed cards, where the heading already carries part of the description.
 local STAT_MAP = {
     today_time  = { title = _("Today"), icon = "clock", display_label = _("Reading time today"),      value = function(s) return Text.formatDuration(s.today_secs) end,   label = _("of reading today"), detail_label = _("of reading") },
     today_pages = { title = _("Today"), icon = "page", display_label = _("Pages read today"),     value = function(s) return tostring(s.today_pages) end, label = _("pages read today"), detail_label = _("pages read") },
@@ -446,12 +465,37 @@ local STAT_MAP = {
                     detail_value = function(s) return "+" .. s.today_turns end, unit_fn = function() return _("today") end },
     total_time  = { title = _("All time"), icon = "clock", display_label = _("Total reading time"),   value = function(s) return Text.formatDuration(s.total_secs) end,   label = _("of reading, all time"), detail_label = _("of reading") },
     total_books = { title = _("All time"), icon = "book", display_label = _("Books finished"),  value = function(s) return tostring(s.total_books) end, label = _("books finished") },
+    books_year  = { title = _("This year"), icon = "book", display_label = _("Books finished this year"),
+                    value = function(s) return tostring(s.books_year) end,
+                    unit_fn = function(s) return N_("book", "books", s.books_year) end,
+                    label = _("books finished this year"), detail_label = _("books finished") },
+    projection  = { title = _("Projection"), icon = "goal", display_label = _("Books by year end (projection)"),
+                    label = _("books by year end"),
+                    value = function(s)
+                        local books = s.projection.books
+                        return books > s.books_year and ("~" .. books) or tostring(books)
+                    end,
+                    unit_fn = function(s) return N_("book", "books", s.projection.books) end,
+                    detail_label_fn = function(s)
+                        local trend = s.projection.trend
+                        local text = trend == "up" and _("Trending up")
+                            or trend == "down" and _("Trending down") or _("Steady pace")
+                        return T(_("%1 · %2 so far"), text, s.books_year)
+                    end },
     streak      = { title = _("Streak"), icon = "streak", display_label = _("Reading streak"),            value = function(s) return s.streak > 0 and tostring(s.streak) or "—" end,
                     label_fn = function(s)
                         if s.streak == 0 then return _("no streak") end
                         return N_("day streak", "days streak", s.streak)
                     end,
                     unit_fn = function(s) return s.streak > 0 and N_("day", "days", s.streak) or nil end },
+    longest_streak = { title = _("Streak"), icon = "streak", display_label = _("Longest reading streak"),
+                       detail_title = _("Longest streak"), label = _("longest streak (days)"),
+                       value = function(s) return s.longest_streak > 0 and tostring(s.longest_streak) or "—" end,
+                       unit_fn = function(s) return s.longest_streak > 0 and N_("day", "days", s.longest_streak) or nil end,
+                       detail_label_fn = function(s)
+                           if s.streak == 0 then return _("no streak") end
+                           return T(N_("current: %1 day", "current: %1 days", s.streak), s.streak)
+                       end },
     session_longest = { title = _("Records"), icon = "clock", display_label = _("Longest session, 90 days"), label = _("longest session (90 days)"),
                         detail_title = _("Longest session"), detail_label = _("last 90 days"),
                         value = function(s) return s.rec_sessions > 0 and Text.formatDuration(s.rec_longest_secs) or "—" end },
@@ -475,6 +519,13 @@ local STAT_MAP = {
                         -- Weekdays are numbered from Monday here, from Sunday in DateNames.
                         return s.chart_weekday_peak and DateNames.weekdayFull()[s.chart_weekday_peak % 7 + 1] or "—"
                     end },
+    consistency = { title = _("Consistency"), icon = "calendar_select", display_label = _("Reading consistency, 14 days"),
+                    label = _("consistency (14 days)"), detail_label = _("last 14 days"),
+                    value = function(s) return s.consistency_active and (s.consistency_pct .. "%") or "—" end,
+                    unit_fn = function(s)
+                        return s.consistency_active
+                            and T(_("%1/%2 days"), s.consistency_active, CONSISTENCY_DAYS) or nil
+                    end },
     activity_map = { title = _("Activity"), icon = "calendar_select", display_label = _("Reading days, 12 weeks"), label = _("days read (12 weeks)"),
                      detail_label = _("last 12 weeks"),
                      value = function(s) return s.chart_days and tostring(s.heat_days_read) or "—" end,
@@ -489,10 +540,84 @@ local STAT_MAP = {
     day_parts   = { title = _("Time of day"), icon = "clock", display_label = _("Most-read time of day"), label = _("most-read time of day"),
                     value_pct = 0.65,
                     value = function(s) return s.chart_part_peak and DateNames.dayParts()[s.chart_part_peak] or "—" end },
+    goal_year   = { title = _("Annual goal"), icon = "goal", display_label = _("Annual goal and pace"),
+                    value = function(s) local p = s.goal_year; return p and (p.done .. "/" .. p.goal) or "—" end,
+                    unit_fn = function(s) local p = s.goal_year; return p and N_("book", "books", p.goal) or nil end,
+                    label_fn = function(s) return goalStatus("annual", s.goal_year) end },
+    goal_month  = { title = _("Monthly goal"), icon = "goal", display_label = _("Monthly reading time goal"),
+                    value = function(s) return Text.formatDuration(s.month_secs) end,
+                    unit_fn = function(s) local p = s.goal_month; return p and T(_("of %1"), Text.formatDuration(p.goal)) or nil end,
+                    label_fn = function(s) return goalStatus("monthly", s.goal_month) end },
+    goal_today  = { title = _("Daily goal"), icon = "goal", display_label = _("Daily reading time goal"),
+                    value = function(s) return Text.formatDuration(s.today_secs) end,
+                    unit_fn = function(s) local p = s.goal_today; return p and T(_("of %1"), Text.formatDuration(p.goal)) or nil end,
+                    label_fn = function(s) return goalStatus("daily", s.goal_today) end },
+    goal_pages_today = { title = _("Pages goal"), icon = "page", display_label = _("Daily pages goal"),
+                    value = function(s) return tostring(s.today_pages) end,
+                    unit_fn = function(s) local p = s.goal_pages_today; return p and T(_("of %1"), p.goal) or nil end,
+                    label_fn = function(s) return goalStatus("pages_daily", s.goal_pages_today) end },
+    goal_week_days = { title = _("Weekly goal"), icon = "calendar_select", display_label = _("Reading days per week goal"),
+                    value = function(s) return s.week_days_read and tostring(s.week_days_read) or "—" end,
+                    unit_fn = function(s) local p = s.goal_week_days; return p and T(_("of %1"), p.goal) or nil end,
+                    label_fn = function(s) return goalStatus("days_weekly", s.goal_week_days) end },
+    year_ago    = { title = _("A year ago"), icon = "history", display_label = _("What you read a year ago"),
+                    value_pct = 0.65,
+                    value = function(s) return s.year_ago and s.year_ago.title or "—" end,
+                    label_fn = function(s)
+                        local y = s.year_ago
+                        if not y then return _("nothing read a year ago") end
+                        return T(N_("%1 over %2 day", "%1 over %2 days", y.days), Text.formatDuration(y.secs), y.days)
+                    end,
+                    detail_label_fn = function(s)
+                        local y = s.year_ago
+                        if y and y.authors ~= "" then return y.authors end
+                        if not y then return _("nothing read a year ago") end
+                        return T(N_("%1 over %2 day", "%1 over %2 days", y.days), Text.formatDuration(y.secs), y.days)
+                    end },
+    library_total = { title = _("Library"), icon = "book", display_label = _("Books in library"),
+                      value = function(s) return tostring(s.library_total) end,
+                      unit_fn = function(s) return N_("book", "books", s.library_total) end,
+                      label = _("books in library"),
+                      detail_label_fn = function(s)
+                          return T(_("%1 finished · %2 in progress"), s.status_complete, s.status_reading)
+                      end },
+    library_read  = { title = _("Library"), icon = "book", display_label = _("Share of the library finished"),
+                      value = function(s) return LibraryCounts.readShare(s.status_complete, s.library_total) end,
+                      unit_fn = function() return _("finished") end,
+                      label = _("of the library finished"),
+                      detail_label_fn = function(s)
+                          return T(_("%1 of %2 books"), s.status_complete, s.library_total)
+                      end },
+    authors_count = { title = _("Library"), icon = "author", display_label = _("Authors in library"),
+                      value = function(s) local n = s.library_counts and s.library_counts.authors; return n and n > 0 and tostring(n) or "—" end,
+                      unit_fn = function(s)
+                          local n = s.library_counts and s.library_counts.authors
+                          return n and n > 0 and N_("author", "authors", n) or nil
+                      end,
+                      label = _("authors"),
+                      detail_label_fn = function(s)
+                          local top = s.library_counts and s.library_counts.top_authors
+                          return top and #top > 0 and table.concat(top, ", ") or _("authors")
+                      end },
+    series_count  = { title = _("Library"), icon = "series", display_label = _("Series in library"),
+                      value = function(s) local n = s.library_counts and s.library_counts.series; return n and n > 0 and tostring(n) or "—" end,
+                      unit_fn = function(s)
+                          local n = s.library_counts and s.library_counts.series
+                          return n and n > 0 and N_("series", "series", n) or nil
+                      end,
+                      -- One plural msgid for every use, so translations of the word do not clash.
+                      label_fn = function(s)
+                          return N_("series", "series", s.library_counts and s.library_counts.series or 0)
+                      end,
+                      detail_label_fn = function(s)
+                          local top = s.library_counts and s.library_counts.top_series
+                          if top and #top > 0 then return table.concat(top, ", ") end
+                          return N_("series", "series", s.library_counts and s.library_counts.series or 0)
+                      end },
     -- No "finished" card among the library statuses: it would near-duplicate
     -- "Books finished" (both count summary.status == "complete") with only
     -- edge-case differences, showing two near-identical numbers with no clear
-    -- reason why they'd differ.
+    -- reason why they'd differ. The library cards above count it in their own way.
     status_unread    = { title = _("Library"), icon = "book", display_label = _("Books not started"),    value = function(s) return tostring(s.status_unread) end,    label = _("unread") },
     status_reading   = { title = _("Library"), icon = "book_open", display_label = _("Books in progress"),   value = function(s) return tostring(s.status_reading) end,   label = _("in progress") },
     status_abandoned = { title = _("Library"), icon = "remove", display_label = _("Books abandoned"), value = function(s) return tostring(s.status_abandoned) end, label = _("abandoned") },
@@ -506,13 +631,17 @@ for sid, kind in pairs(Catalog.CHART) do STAT_MAP[sid].chart = kind end
 -- instead of the DB/ReadHistory-backed fields above. Kept as its own set so
 -- callers can cheaply check "is a status_* card selected" without a table
 -- walk of STAT_MAP itself.
-local STATUS_STAT_IDS = { status_unread = true, status_reading = true, status_abandoned = true }
+local STATUS_STAT_IDS = { status_unread = true, status_reading = true, status_abandoned = true,
+                          library_total = true, library_read = true }
+
+-- Stat ids backed by LibraryCounts.get() (authors and series of the library).
+local LIBRARY_STAT_IDS = { authors_count = true, series_count = true }
 
 -- Stat ids backed by SP.getSessionRecords().
 local RECORD_STAT_IDS = { session_longest = true, session_avg = true, pages_per_hour = true, sessions = true }
 
 -- Stat ids backed by the finished-books ledger (SP.get() with needs_books).
-local BOOK_STAT_IDS = { total_books = true }
+local BOOK_STAT_IDS = { total_books = true, books_year = true, projection = true, goal_year = true }
 
 -- True if one of the stat ids `ids` is in `set`.
 local function anyIn(ids, set)
@@ -562,6 +691,10 @@ local NEED_USES = {
     year    = usesYearData,
 }
 
+-- Stats reading the authors and series counts, and the year-ago book.
+local USES_LIBRARY  = usesSet(LIBRARY_STAT_IDS)
+local USES_YEAR_AGO = usesSet{ year_ago = true }
+
 local function makeNeeds(id)
     local needs = { stats = true }
     for kind, uses in pairs(NEED_USES) do
@@ -582,6 +715,10 @@ local DATA_SETS = {
       fetch = function(SP, ctx) return SP.getChartData(ctx.db_conn) end },
     { uses = NEED_USES.year,    field = "year_data",       flag = "_needs_year",
       fetch = function(SP, ctx) return SP.getYearData(ctx.db_conn) end },
+    { uses = USES_YEAR_AGO, field = "year_ago", flag = "_needs_year_ago",
+      fetch = function(SP, ctx) return SP.getYearAgo(ctx.db_conn) end },
+    { uses = USES_LIBRARY, field = "library_counts",  flag = "_needs_library",
+      fetch = function() return LibraryCounts.get() end },
 }
 
 -- Loads what the stats `ids` need, drawn in the card style `mode`, and the ctx
@@ -594,7 +731,7 @@ local function ensureData(ctx, ids, mode)
         if not ctx[set.field] and set.uses(ids, mode) then
             SP = SP or require("infra/stats/sui_stats_provider")
             ctx[set.field] = set.fetch(SP, ctx)
-            if ctx[set.field] then ctx[set.flag] = true end
+            ctx[set.flag] = true
         end
     end
     if not ctx._needs_books and anyIn(ids, BOOK_STAT_IDS) then
@@ -624,10 +761,19 @@ local STAT_CHANGED_CAT = {
     pages_total = "timeseries",
     year_time   = "timeseries",
     streak      = "streak",
+    longest_streak = "streak",
+    library_total    = "status",
+    library_read     = "status",
     status_unread    = "status",
     status_reading   = "status",
     status_abandoned = "status",
     total_books = "books",
+    books_year  = "books",
+    projection  = "books",
+    goal_month  = "timeseries",
+    goal_today  = "timeseries",
+    goal_pages_today = "timeseries",
+    goal_week_days   = "charts",
     session_longest = "records",
     session_avg     = "records",
     pages_per_hour  = "records",
@@ -637,6 +783,7 @@ local STAT_CHANGED_CAT = {
     activity_map    = "charts",
     week_compare    = "charts",
     day_parts       = "charts",
+    consistency     = "charts",
 }
 
 -- The _changed categories a card of `stat_id` drawn in the style `mode`
@@ -656,6 +803,8 @@ local GROUP_TITLES = {
     time   = _("Reading time"),
     pages  = _("Pages read"),
     books  = _("Books"),
+    library = _("Library"),
+    goals  = _("Goals"),
     habits = _("Habits"),
 }
 local _stat_pool = {}
@@ -665,16 +814,62 @@ for _, group in ipairs(Catalog.GROUPS) do
     end
 end
 
--- Stat values derived from the chart data, worked out the first time a card
--- reads them.
+-- Number of days with reading among the seconds per day `values`.
+local function daysRead(values)
+    local count = 0
+    for _i, secs in ipairs(values) do
+        if secs > 0 then count = count + 1 end
+    end
+    return count
+end
+
+-- Goal edited by tapping the card of a goal stat.
+local GOAL_OF = { goal_year = "annual", goal_month = "monthly", goal_today = "daily",
+                  goal_pages_today = "pages_daily", goal_week_days = "days_weekly" }
+
+-- Stat values derived from the gathered data, worked out the first time a
+-- card reads them.
 local DERIVED = {
     heat_days_read = function(stats)
-        if not stats.chart_days then return nil end
-        local count = 0
-        for _i, secs in ipairs(HD.lastDays(stats.chart_days, HEAT_DAYS, os.time())) do
-            if secs > 0 then count = count + 1 end
-        end
-        return count
+        return stats.chart_days and daysRead(HD.lastDays(stats.chart_days, HEAT_DAYS, os.time()))
+    end,
+    consistency_days = function(stats)
+        return stats.chart_days and HD.lastDays(stats.chart_days, CONSISTENCY_DAYS, os.time())
+    end,
+    consistency_active = function(stats)
+        return stats.consistency_days and daysRead(stats.consistency_days)
+    end,
+    consistency_pct = function(stats)
+        local active = stats.consistency_active
+        return active and math.floor(active * 100 / CONSISTENCY_DAYS + 0.5)
+    end,
+    projection = function(stats)
+        local SP = require("infra/stats/sui_stats_provider")
+        return require("modules/reading_stats/sui_projection").of(
+            stats.books_year, stats.books_recent, SP.RECENT_BOOK_DAYS, os.time())
+    end,
+    goal_year = function(stats)
+        return GoalPace.year(stats.books_year, Goals.get("annual"), os.time())
+    end,
+    goal_month = function(stats)
+        return GoalPace.period(stats.month_secs, Goals.get("monthly"), GoalPace.monthElapsed(os.time()))
+    end,
+    goal_today = function(stats)
+        return GoalPace.period(stats.today_secs, Goals.get("daily"), nil)
+    end,
+    week_days_read = function(stats)
+        return stats.chart_week and GoalPace.weekDaysRead(stats.chart_week)
+    end,
+    goal_pages_today = function(stats)
+        return GoalPace.period(stats.today_pages, Goals.get("pages_daily"), nil)
+    end,
+    goal_week_days = function(stats)
+        local read, week = stats.week_days_read, stats.chart_week
+        if not read then return nil end
+        return GoalPace.period(read, Goals.get("days_weekly"), week.today / 7)
+    end,
+    library_total = function(stats)
+        return stats.status_complete + stats.status_reading + stats.status_unread + stats.status_abandoned
     end,
     week_delta = function(stats)
         local days, week = stats.chart_days, stats.chart_week
@@ -722,8 +917,13 @@ local function _collectStats(ctx)
         today_turns = sp.today_turns or 0,
         year_secs   = sp.year_secs   or 0,
         total_books = sp.books_total or 0,
+        books_year  = sp.books_year  or 0,
+        books_months = sp.books_months,
+        books_recent = sp.books_recent or 0,
         streak      = sp.streak      or 0,
         streak_week = sp.streak_week,
+        longest_streak = sp.longest_streak or 0,
+        status_complete  = (ctx.status_counts and ctx.status_counts.complete)  or 0,
         status_unread    = (ctx.status_counts and ctx.status_counts.unread)    or 0,
         status_reading   = (ctx.status_counts and ctx.status_counts.reading)   or 0,
         status_abandoned = (ctx.status_counts and ctx.status_counts.abandoned) or 0,
@@ -737,6 +937,8 @@ local function _collectStats(ctx)
         chart_weekdays     = charts.weekdays,
         chart_weekday_peak = charts.peak_weekday,
         year_data        = ctx.year_data,
+        library_counts   = ctx.library_counts,
+        year_ago         = ctx.year_ago or nil,
         chart_days       = charts.days,
     }
     return setmetatable(stats, DERIVED_META)
@@ -905,6 +1107,44 @@ local function _buildOdometer(stats, d, max_w, free_h, clr_fill, on_accent)
     }
 end
 
+-- Legend of each segment of the library share bar, in segment order: short
+-- words, so it fits on one line of a narrow card.
+local STATUS_LEGEND = {
+    function(n) return T(N_("%1 done", "%1 done", n), n) end,
+    function(n) return T(N_("%1 reading", "%1 reading", n), n) end,
+    function(n) return T(N_("%1 new", "%1 new", n), n) end,
+    function(n) return T(N_("%1 dropped", "%1 dropped", n), n) end,
+}
+
+local LEGEND_SEP = " · "
+
+-- The legend `parts` on up to two lines `max_w` wide, broken between parts:
+-- the first line takes the parts that fit, the second the rest (cut with an
+-- ellipsis when too long). One line when `max_lines` is 1 or all parts fit.
+local function _buildLegend(parts, d, max_w, clr_sub, max_lines)
+    local function line(text)
+        return UI.makeColoredText{
+            text = text, face = d.face_lbl, bold = d.bold_lbl, fgcolor = clr_sub,
+            max_width = max_w, truncate_with_ellipsis = true,
+        }
+    end
+    local first, n = parts[1], 1
+    if max_lines > 1 then
+        for i = 2, #parts do
+            local candidate = first .. LEGEND_SEP .. parts[i]
+            local probe = TextWidget:new{ text = candidate, face = d.face_lbl, bold = d.bold_lbl }
+            local fits = probe:getSize().w <= max_w
+            probe:free()
+            if not fits then break end
+            first, n = candidate, i
+        end
+    else
+        first, n = table.concat(parts, LEGEND_SEP), #parts
+    end
+    if n == #parts then return line(first) end
+    return VerticalGroup:new{ align = "left", line(first), line(table.concat(parts, LEGEND_SEP, n + 1)) }
+end
+
 -- Chart drawn under the value of a detailed card (the stat's `chart` kind), or
 -- nil when the stat has none or it does not fit in `free_h` x `max_w`.
 local function _buildCardExtra(stat_id, stats, d, max_w, free_h, clr_blk, clr_sub, on_accent)
@@ -931,6 +1171,60 @@ local function _buildCardExtra(stat_id, stats, d, max_w, free_h, clr_blk, clr_su
     elseif kind == "year" then
         local year = stats.year_data
         return year and _buildBars(year.months, year.month, d, max_w, free_h, clr_blk)
+    elseif kind == "days14" then
+        return _buildBars(stats.consistency_days, CONSISTENCY_DAYS, d, max_w, free_h, clr_blk)
+    elseif kind == "months" then
+        return _buildBars(stats.books_months, os.date("*t").month, d, max_w, free_h, clr_blk)
+    elseif kind == "status_share" then
+        -- Finished, in progress, unread and abandoned books, with a legend under
+        -- the bar naming the non-empty segments in their order.
+        local values = { stats.status_complete, stats.status_reading, stats.status_unread, stats.status_abandoned }
+        local parts = {}
+        for i, n in ipairs(values) do
+            if n > 0 then parts[#parts + 1] = STATUS_LEGEND[i](n) end
+        end
+        if #parts == 0 then return nil end
+        local text = _buildLegend(parts, d, max_w, clr_sub, 2)
+        if text:getSize().h > free_h then
+            -- No room for two lines: one, cut with an ellipsis.
+            text:free()
+            text = _buildLegend(parts, d, max_w, clr_sub, 1)
+        end
+        local bar = Charts.share{
+            values = values, highlight = 1, w = max_w, avail_h = free_h - text:getSize().h - d.body_gap,
+            bar_h = d.dot_max, color = clr_blk,
+        }
+        if bar then
+            return VerticalGroup:new{ align = "left", bar, VerticalSpan:new{ width = d.body_gap }, text }
+        end
+        -- No room for both: the legend alone, which holds every figure.
+        return text
+    elseif kind == "read_progress" then
+        return Charts.progress{
+            done = stats.status_complete, total = stats.library_total,
+            w = max_w, avail_h = free_h, bar_h = d.dot_max, color = clr_blk,
+        }
+    elseif kind == "goal" then
+        local p = stats[stat_id]
+        if not p then return nil end
+        -- The progress bar with the pace text under it.
+        local entry = STAT_MAP[stat_id]
+        local text = UI.makeColoredText{
+            text = entry.label_fn(stats), face = d.face_lbl, bold = d.bold_lbl, fgcolor = clr_sub,
+            max_width = max_w, truncate_with_ellipsis = true,
+        }
+        local opts = {
+            done = p.done, total = p.goal, mark = p.expected or p.mark,
+            w = max_w, avail_h = free_h - text:getSize().h - d.body_gap, bar_h = d.dot_max, color = clr_blk,
+        }
+        local bar = Charts.progress(opts)
+        if bar then
+            return VerticalGroup:new{ align = "left", bar, VerticalSpan:new{ width = d.body_gap }, text }
+        end
+        -- No room for both: the bar alone, else the description.
+        text:free()
+        opts.avail_h = free_h
+        return Charts.progress(opts)
     end
 end
 
@@ -1022,7 +1316,8 @@ local function _buildDetailedInner(stat_id, stats, d, clr_blk, clr_sub, card_w, 
         - d.dots_gap - d.body_gap)
     local body_content = _buildCardExtra(stat_id, stats, d, inner_w, body_h, clr_head, clr_sub, clr_accent and true or false)
         or UI.makeColoredText{
-            text = entry.detail_label or (entry.label_fn and entry.label_fn(stats) or entry.label),
+            text = entry.detail_label or (entry.detail_label_fn and entry.detail_label_fn(stats))
+                or (entry.label_fn and entry.label_fn(stats) or entry.label),
             face = d.face_lbl, bold = d.bold_lbl, fgcolor = clr_sub,
             max_width = inner_w, truncate_with_ellipsis = true,
         }
@@ -1139,13 +1434,18 @@ local function openReadingInsights()
 end
 
 --- Opens the detail window of the stat `sid`, if it has one
---- (total_books -> finished books, streak -> Streak Manager).
+--- (total_books and books_year -> finished books, streak and longest_streak
+--- -> Streak Manager).
 --- Shared by both tap handlers in build() below. Returns true if a
 --- detail window was opened.
 local function _openStatDetail(sid)
-    if sid == "total_books" then
+    if GOAL_OF[sid] then
+        Goals.showDialog(GOAL_OF[sid])
+        return true
+    end
+    if sid == "total_books" or sid == "books_year" then
         return _openStatsWindow("finished_books")
-    elseif sid == "streak" then
+    elseif sid == "streak" or sid == "longest_streak" then
         return _openStatsWindow("streak")
     end
     return false
@@ -1184,8 +1484,18 @@ local function openEditSheet(id, pfx, stat_id, on_changed)
     }
 end
 
--- Opens the window of a tapped card: its detail window, else Reading Insights.
-local function openCard(stat_id)
+-- Quick action opened by tapping the card of a library stat.
+local QA_OF = { library_total = "home", library_read = "home", authors_count = "browse_authors",
+                series_count = "browse_series" }
+
+-- Opens the window of a tapped card: its quick action or detail window, else
+-- Reading Insights.
+local function openCard(stat_id, ctx)
+    local qa = QA_OF[stat_id]
+    if qa and ctx.on_qa_tap then
+        ctx.on_qa_tap(qa)
+        return
+    end
     if not _openStatDetail(stat_id) then openReadingInsights() end
 end
 
@@ -1388,7 +1698,7 @@ local function build(id, w, ctx)
     local function addFocusStop(cell, r, card)
         if not ctx.kbStops then return card end
         local stop = _makeFocusStop(card, cardWidth(cell.span), row_h[r], function()
-            openCard(cell.id)
+            openCard(cell.id, ctx)
         end)
         local stops = row_stops[r]
         stops[#stops + 1] = { id = cell.id, widget = stop }
@@ -1486,7 +1796,7 @@ local function build(id, w, ctx)
         return cardAt(dx, ges.pos.y - tappable.dimen.y)
     end
     function tappable:onTapStatCard(_, ges)
-        openCard(cardAtGesture(ges))
+        openCard(cardAtGesture(ges), ctx)
         return true
     end
     -- Records the held card and lets the hold through to the module wrapper,

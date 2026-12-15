@@ -1695,8 +1695,7 @@ function ScreenWidget:_buildCtx()
     end
 
     local bs          = self._cached_books_state
-    local mod_rg      = Registry.get("reading_goals")
-    local rg_active   = mod_rg and Registry.isEnabled(mod_rg, self._pfx)
+    local rg_active   = Registry.isBaseEnabled("reading_goals", self._pfx)
 
     -- Data the enabled modules ask for through M.needs (every instance of a
     -- module counts), see Registry.wantsData.
@@ -2823,8 +2822,9 @@ function ScreenWidget:_updatePage(keep_cache, books_only, stats_only)
                 local right_group = VerticalGroup:new{ align = "left" }
                 _pack_bento(left_mods,  left_group,  col_w, { true })
                 _pack_bento(right_mods, right_group, col_w, { true })
+                -- Both columns start at the top, like two pages.
                 local spread = HorizontalGroup:new{
-                    align = "center",
+                    align = "top",
                     left_group,
                     HorizontalSpan:new{ width = H_COL_GAP },
                     right_group,
@@ -3122,11 +3122,15 @@ function ScreenWidget:_scheduleDataRefresh(stats_only)
             if self._ctx_cache._needs_status and SP.getStatusCounts then
                 self._ctx_cache.status_counts = SP.getStatusCounts()
             end
+            if self._ctx_cache._needs_library then
+                self._ctx_cache.library_counts = require("features/library/sui_library_counts").get()
+            end
             Perf.mark("data refresh: status counts done")
         end },
         -- Session records and year data.
         { need = function()
             return self._ctx_cache._needs_records or self._ctx_cache._needs_year
+                or self._ctx_cache._needs_year_ago
         end, run = function()
             local SP = _getStatsProvider()
             if not SP then return end
@@ -3138,6 +3142,9 @@ function ScreenWidget:_scheduleDataRefresh(stats_only)
                 self._ctx_cache.year_data = SP.getYearData(self._db_conn)
             end
             Perf.mark("data refresh: year data done")
+            if self._ctx_cache._needs_year_ago and SP.getYearAgo then
+                self._ctx_cache.year_ago = SP.getYearAgo(self._db_conn)
+            end
         end },
         -- Chart data and per-book stats.
         { run = function()
