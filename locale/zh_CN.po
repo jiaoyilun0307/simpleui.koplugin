@@ -16675,3 +16675,12 @@ msgstr "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the libr
 
 msgid "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the library, history or collections.\nAlways active when Navpager is selected."
 msgstr "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the library, history or collections.\nAlways active when Navpager is selected."
+
+msgid "Adds the folders opened most recently to the Recent window, below the books."
+msgstr "Adds the folders opened most recently to the Recent window, below the books."
+
+msgid "Folders in Recent Window"
+msgstr "Folders in Recent Window"
+
+msgid "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the library, history or collections.\nAlways active when Navpager is selected."
+msgstr "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the library, history or collections.\nAlways active when Navpager is selected."
