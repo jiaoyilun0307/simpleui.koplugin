@@ -17295,3 +17295,6 @@ msgstr "Folders in Recent Window"
 
 msgid "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the library, history or collections.\nAlways active when Navpager is selected."
 msgstr "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the library, history or collections.\nAlways active when Navpager is selected."
+
+msgid "read"
+msgstr "read"
