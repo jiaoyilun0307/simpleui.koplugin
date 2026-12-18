@@ -102,7 +102,7 @@ local SETTING_SHOW_PREFIX   = "_show_"           -- .. element id; default ON
 local STATS_ORDER_KEY       = "_stats_order"
 local MAIN_ORDER_KEY        = "_main_order"
 
--- Progress badge (pentagon overlay on the centre cover, same drawing
+-- Progress badge (bookmark overlay on the centre cover, same drawing
 -- primitive as the book-grid modules' progress badge) — off by default,
 -- unlike the _show_* elements above. Color follows the same
 -- "Follow Style / Dark / Light" 3-way choice as the book-grid modules'
@@ -352,7 +352,7 @@ local function getSH()
 end
 
 -- ---------------------------------------------------------------------------
--- Progress badge (pentagon) — delegated to the shared helper so the
+-- Progress badge (bookmark) — delegated to the shared helper so the
 -- drawing primitive matches every other progress badge in the app. Color
 -- and size come from the module's own settings.
 -- ---------------------------------------------------------------------------
@@ -1495,9 +1495,9 @@ local function updateStats(id, widget, ctx)
         if expected_center_fp ~= fp then return false end
     end
 
-    -- Progress badge is composited into the cover widget tree at build time.
-    -- Percent/status changes on the badge require a full rebuild — same
-    -- contract as GridRenderer.updateStats for progress_style "badge".
+    -- Progress badge is composited into the cover widget tree, or into the
+    -- tilted covers' pixels, at build time. Percent/status changes on the
+    -- badge require a full rebuild.
     local pfx = (ctx and ctx.pfx) or ""
     if showProgressBadge(id, pfx) then return false end
 

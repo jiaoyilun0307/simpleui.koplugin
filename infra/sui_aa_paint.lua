@@ -1,6 +1,6 @@
 -- sui_aa_paint.lua — Simple UI
 -- Shared anti-aliasing primitives for widgets that paint curved shapes
--- (circles, rounded rects, capsule strokes, downward pentagons) directly
+-- (circles, rounded rects, capsule strokes, bookmarks) directly
 -- into an offscreen 8-bit buffer, in BLACK ink, ahead of compositing via
 -- infra/sui_core.lua's UI.paintWithAlphaMask (the same role TextWidget:paintTo
 -- plays for text) or an equivalent local colorblitFromRGB32 pass.
@@ -21,7 +21,7 @@
 -- Used by modules/sui_module_clock.lua (analogue clock face),
 -- modules/sui_module_reading_goals.lua (goal progress rings),
 -- infra/sui_backdrop.lua (rounded backdrops and frames),
--- features/library/sui_cover_widgets.lua (progress pentagon badge)
+-- features/library/sui_cover_widgets.lua (progress bookmark badge)
 -- and screens/sui_topbar_battery.lua (status bar battery and bolt).
 
 local Blitbuffer  = require("ffi/blitbuffer")
@@ -325,59 +325,18 @@ function M.ringMask(d, thickness, fraction, track_cov)
     return RasterCache.get("ring", key, _buildRingMask, d, thickness, fraction, track_cov).bb
 end
 
--- Signed distance from (px,py) to the edge of a downward-pointing pentagon
--- whose top-left is (0,0) and size is (w,h). Body is a rectangle of height
--- h * 30/42; the remaining height is a centred triangular tip. Negative =
--- inside, positive = outside. Convex, so SDF = max of outward half-plane
--- distances for the five edges.
-local function _downPentagonSDF(px, py, w, h)
-    local rect_h = h * (30 / 42)
-    local hw = w * 0.5
-    -- Outward signed distance for each edge (CCW vertices).
-    -- Top:    (0,0) → (w,0)
-    local d = -py
-    -- Right:  (w,0) → (w,rect_h)
-    local d_right = px - w
-    if d_right > d then d = d_right end
-    -- Right diagonal: (w,rect_h) → (hw,h)
-    do
-        local ex, ey = hw - w, h - rect_h
-        local len = math.sqrt(ex * ex + ey * ey)
-        if len > 0 then
-            local nx, ny = ey / len, -ex / len
-            local dd = (px - w) * nx + (py - rect_h) * ny
-            if dd > d then d = dd end
-        end
-    end
-    -- Left diagonal: (hw,h) → (0,rect_h)
-    do
-        local ex, ey = 0 - hw, rect_h - h
-        local len = math.sqrt(ex * ex + ey * ey)
-        if len > 0 then
-            local nx, ny = ey / len, -ex / len
-            local dd = (px - hw) * nx + (py - h) * ny
-            if dd > d then d = dd end
-        end
-    end
-    -- Left:   (0,rect_h) → (0,0)
-    local d_left = -px
-    if d_left > d then d = d_left end
-    return d
-end
-
--- Paints an anti-aliased filled downward-pointing pentagon (x,y,w,h) onto
--- `bb`. Geometry matches the library progress badge: rectangular body over
--- the top 30/42 of height, centred triangular tip below.
-function M.paintDownPentagonFill(bb, x, y, w, h, x0, y0, x1, y1)
+-- Paints an anti-aliased filled bookmark (x,y,w,h) onto `bb`: square at the top,
+-- with a V notch `notch` deep between two tails whose corners have `radius`. The
+-- outline through the centres of the corners is grown by the radius, so two
+-- bookmarks inset by the difference of their radii have an even border.
+function M.paintBookmarkFill(bb, x, y, w, h, radius, notch, x0, y0, x1, y1)
     if w <= 0 or h <= 0 then return end
-    local minx = math.floor(x - 1)
-    local maxx = math.floor(x + w + 1)
-    local miny = math.floor(y - 1)
-    local maxy = math.floor(y + h + 1)
-    for py = miny, maxy do
-        for px = minx, maxx do
-            local d = _downPentagonSDF(px + 0.5 - x, py + 0.5 - y, w, h)
-            M.blendPixel(bb, px, py, 0.5 - d, x0, y0, x1, y1)
+    local left, right, bottom = x + radius, x + w - radius, y + h - radius
+    local above = y - radius - 1   -- out of sight, so the top stays square
+    local pts = { left, above, right, above, right, bottom, (left + right) / 2, bottom - notch, left, bottom }
+    for py = math.floor(y), math.ceil(y + h) - 1 do
+        for px = math.floor(x), math.ceil(x + w) - 1 do
+            M.blendPixel(bb, px, py, radius + 0.5 - _polygonSDF(px + 0.5, py + 0.5, pts), x0, y0, x1, y1)
         end
     end
 end
@@ -524,6 +483,77 @@ function M.strokeRoundedRect(bb, x, y, w, h, radius, thickness, color)
     M.fillRect(bb, x,                 y + r,             thickness, edge_h,    color, 255)
     M.fillRect(bb, x + w - thickness, y + r,             thickness, edge_h,    color, 255)
     return true
+end
+
+-- Blits the two corner quadrants of `mask` on one side ("top", "left" or
+-- "right") of (x, y, w, h). Returns false when the buffer cannot colour-blit.
+local function _blitSideCorners(bb, mask, x, y, w, h, r, side, color)
+    local blit = bb.colorblitFromRGB32 or bb.colorblitFrom
+    if not blit then return false end
+    local far_x, far_y = x + w - r, y + h - r
+    if side ~= "right" then blit(bb, mask, x, y, 0, 0, r, r, color) end
+    if side ~= "left" then blit(bb, mask, far_x, y, r, 0, r, r, color) end
+    if side == "left" then
+        blit(bb, mask, x, far_y, 0, r, r, r, color)
+    elseif side == "right" then
+        blit(bb, mask, far_x, far_y, r, r, r, r, color)
+    end
+    return true
+end
+
+-- Corner radius that fits on one side of a w x h rectangle.
+local function _fitSideRadius(radius, w, h, side)
+    if side == "top" then return math.min(math.floor(radius), math.floor(w / 2), h) end
+    return math.min(math.floor(radius), w, math.floor(h / 2))
+end
+
+-- Fills the opaque rectangle (x, y, w, h) with anti-aliased rounded corners on
+-- one side only ("top", "left" or "right"); they are square when they cannot be
+-- drawn.
+function M.fillRoundedSide(bb, x, y, w, h, radius, side, color)
+    local r = _fitSideRadius(radius, w, h, side)
+    if r > 0 then
+        local mask = RasterCache.get("corner_fill", _maskKey(r, 255), _buildFillMask, r, 255).bb
+        if not _blitSideCorners(bb, mask, x, y, w, h, r, side, color) then r = 0 end
+    end
+    if side == "top" then
+        M.fillRect(bb, x + r, y,     w - 2 * r, r,     color, 255)
+        M.fillRect(bb, x,     y + r, w,         h - r, color, 255)
+    else
+        local left = side == "left"
+        M.fillRect(bb, left and x or x + w - r, y + r, r,     h - 2 * r, color, 255)
+        M.fillRect(bb, left and x + r or x,     y,     w - r, h,         color, 255)
+    end
+end
+
+-- Draws an opaque border of `thickness` inside (x, y, w, h) along one side
+-- ("top" or "left"), with anti-aliased rounded corners, and the two sides next
+-- to it; the opposite side is open. No two parts overlap, so the edges keep
+-- their coverage where the corners meet the straight lines.
+function M.strokeRoundedSide(bb, x, y, w, h, radius, thickness, side, color)
+    local r = _fitSideRadius(radius, w, h, side)
+    local depth = thickness   -- how far the rounded side reaches into the shape
+    if r > thickness then
+        local mask = RasterCache.get("corner_stroke", _maskKey(r, thickness), _buildStrokeMask, r, thickness).bb
+        if _blitSideCorners(bb, mask, x, y, w, h, r, side, color) then depth = r end
+    end
+    if side == "top" then
+        if depth > thickness then
+            M.fillRect(bb, x + r, y, w - 2 * r, thickness, color, 255)
+        else
+            M.fillRoundedSide(bb, x, y, w, thickness, r, side, color)
+        end
+        M.fillRect(bb, x,                 y + depth, thickness, h - depth, color, 255)
+        M.fillRect(bb, x + w - thickness, y + depth, thickness, h - depth, color, 255)
+    else
+        if depth > thickness then
+            M.fillRect(bb, x, y + r, thickness, h - 2 * r, color, 255)
+        else
+            M.fillRoundedSide(bb, x, y, thickness, h, r, side, color)
+        end
+        M.fillRect(bb, x + depth, y,                 w - depth, thickness, color, 255)
+        M.fillRect(bb, x + depth, y + h - thickness, w - depth, thickness, color, 255)
+    end
 end
 
 return M

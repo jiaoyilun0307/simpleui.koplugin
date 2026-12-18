@@ -108,6 +108,21 @@ local function _pageCountFromFilename(filepath)
     return n and tonumber(n) or nil
 end
 
+-- Badge settings every book cell reads, read again only after a setting changes.
+M.badgeSettings = SUISettings.memoize(function()
+    return {
+        progress_mode = CE.progressMode(),
+        show_pages    = CE.isShown("pages"),
+        show_series   = CE.isShown("series"),
+        new_mode      = CE.isShown("new") and CE.getVariant("new") or nil,
+        scale         = CE.getScale(),
+        color_pages    = CE.getColor("pages"),
+        color_series   = CE.getColor("series"),
+        color_progress = CE.getColor("progress"),
+        color_new      = CE.getColor("new"),
+    }
+end)
+
 function M.isEnabled()   return SUISettings:isTrue(SK.enabled)  end
 function M.setEnabled(v) SUISettings:saveSetting(SK.enabled, v) end
 
@@ -385,6 +400,7 @@ end
 function M.invalidateCache()
     _itc = nil
     RasterCache.clear()
+    CoverWidgets.clearBadgeCache()
     FanCards.clear()
 end
 
@@ -910,7 +926,7 @@ end
 -- ---------------------------------------------------------------------------
 -- 9. Widget builders — moved to features/sui_cover_widgets.lua
 -- ---------------------------------------------------------------------------
--- Pentagon progress badge, corner ribbon, rounded-rect badges, book pile,
+-- Bookmark progress badge, corner ribbon, rounded-rect badges, book pile,
 -- folder-name label, book-count badge, cell geometry, cover assembly, and
 -- the 2×2 quad-cover grid are all in sui_cover_widgets.lua now — pure
 -- rendering code with no settings reads (this file passes the values in).
@@ -1437,7 +1453,8 @@ function M.install()
 
     function MosaicMenuItem:update(...)
         -- Settings paintTo() needs are read here, once per update, not per paint.
-        self._fc_progress_mode = CE.progressMode()
+        local badges = M.badgeSettings()
+        self._fc_progress_mode = badges.progress_mode
         -- Invalidate the strip cache on every cover reload.
         self._simpleui_strip_data = nil
         if self._simpleui_strip_bb then
@@ -1452,7 +1469,20 @@ function M.install()
         -- Book covers are laid out in the cell minus their shadow's room.
         local inset = _bookShadowInset(self)
         self.width, self.height = self.width - inset, self.height - inset
-        original_update(self, ...)
+        -- The series badge takes the series from the record KOReader's own
+        -- update reads: no second query, and never older than that record.
+        local series_index
+        local get_book_info = BookInfoManager.getBookInfo
+        if badges.show_series and self.filepath then
+            BookInfoManager.getBookInfo = function(bim, filepath, ...)
+                local info = get_book_info(bim, filepath, ...)
+                if filepath == self.filepath and info and info.series then series_index = info.series_index end
+                return info
+            end
+        end
+        local ok, err = pcall(original_update, self, ...)
+        BookInfoManager.getBookInfo = get_book_info
+        if not ok then error(err, 0) end
         self.width, self.height = self.width + inset, self.height + inset
         if not _in_strip_init and _STRIP_H > 0 and self.height then
             self.height = self.height + _STRIP_H
@@ -1508,24 +1538,22 @@ function M.install()
 
             self._fc_underline_color  = M.getHideUnderline()
                 and SUIStyle.COLOR.surface or SUIStyle.COLOR.text_primary
-            self._fc_overlay_pages    = CE.isShown("pages")
-            self._fc_overlay_series   = CE.isShown("series")
+            self._fc_overlay_pages    = badges.show_pages
+            self._fc_overlay_series   = badges.show_series
             self._fc_overlay_progress = self._fc_progress_mode == "banner"
             -- _fc_overlay_new is set per-book below by the new-mode block.
+            -- The banner moves the collection mark to the bottom right; it
+            -- follows KOReader's "Show collection mark" like the native one.
+            self._fc_in_collection = self._fc_overlay_progress and ReadCollection
+                and ReadCollection:isFileInCollections(self.filepath) or false
 
-            if self._fc_progress_bb and self._fc_progress_bb.text_widget then
-                self._fc_progress_bb.text_widget:free()
-            end
-            if self._fc_pages_widget  then self._fc_pages_widget:free()  end
-            if self._fc_series_widget then self._fc_series_widget:free() end
-            if self._fc_new_widget    then self._fc_new_widget:free()    end
-
+            -- Badge widgets are shared (see sui_cover_widgets.lua): dropped, never freed.
             self._fc_progress_bb   = nil
             self._fc_pages_widget  = nil
             self._fc_series_widget = nil
             self._fc_new_widget    = nil
 
-            local badge_scale = CE.getScale()
+            local badge_scale = badges.scale
             self._fc_badge_scale = badge_scale
             self._fc_fade = self.status == "complete" and Finished.isFaded()
                 and M.getFadeAmount() or nil
@@ -1533,19 +1561,16 @@ function M.install()
             if self._fc_overlay_pages and self.status ~= "complete" and self._fc_pages then
                 local cell_min = math.min(self.width or 40, self.height or 40)
                 self._fc_pages_widget = CoverWidgets.buildRectBadgeWidget(
-                    self._fc_pages .. _(" p."), false, cell_min, CE.getColor("pages"), false, badge_scale)
+                    self._fc_pages .. _(" p."), false, cell_min, badges.color_pages, false, badge_scale)
             end
 
-            if self._fc_overlay_series then
-                local bookinfo = BookInfoManager:getBookInfo(self.filepath, false)
-                if bookinfo and bookinfo.series and bookinfo.series_index then
-                    local cell_min = math.min(self.width or 40, self.height or 40)
-                    self._fc_series_widget = CoverWidgets.buildRectBadgeWidget(
-                        "#" .. bookinfo.series_index, false, cell_min, CE.getColor("series"), false, badge_scale)
-                end
+            if self._fc_overlay_series and series_index then
+                local cell_min = math.min(self.width or 40, self.height or 40)
+                self._fc_series_widget = CoverWidgets.buildRectBadgeWidget(
+                    "#" .. series_index, false, cell_min, badges.color_series, false, badge_scale)
             end
 
-            -- Progress pentagon: only for books that have been opened.
+            -- Progress bookmark: only for books that have been opened.
             if self._fc_overlay_progress then
                 -- Show the progress badge whenever percent_finished is non-nil
                 -- (even 0%), or status is complete/abandoned. This correctly
@@ -1557,7 +1582,7 @@ function M.install()
                     math.min(self.width or 40, self.height or 40) * 0.14 * badge_scale))
                     local prog_desc = CoverWidgets.buildProgressBadgeDesc(
                         eff_size, self.status, self.percent_finished,
-                        SUIStyle.BADGE_BORDER_SZ, CE.getColor("progress"))
+                        badges.color_progress)
                     if prog_desc then self._fc_progress_bb = prog_desc end
                 end
             end
@@ -1565,13 +1590,13 @@ function M.install()
             -- "New" badge: unread books (percent_finished nil).
             -- The type is read once per update and stored on the item so paintTo
             -- doesn't need to read it on every frame.
-            local _new_mode = CE.isShown("new") and CE.getVariant("new")
+            local _new_mode = badges.new_mode
             self._fc_new_mode = _new_mode
             if _new_mode then
                 local is_unread = (self.percent_finished == nil)
                     and (self.status ~= "complete") and (self.status ~= "abandoned")
                 if is_unread then
-                    self._fc_new_color = CE.getColor("new")
+                    self._fc_new_color = badges.color_new
                     if _new_mode == "badge" then
                         local cell_min = math.min(self.width or 40, self.height or 40)
                         self._fc_new_widget = CoverWidgets.buildRectBadgeWidget(
@@ -1777,10 +1802,7 @@ function M.install()
                 -- corner_mark_size — same behaviour as do_hint_opened.
                 -- Set do_hint_opened=true for layout but been_opened=false to
                 -- prevent the dog-ear from being drawn.
-                if self.show_progress_bar
-                        and self.filepath
-                        and ReadCollection
-                        and ReadCollection:isFileInCollections(self.filepath) then
+                if self.show_progress_bar and self._fc_in_collection then
                     _saved_been_opened  = self.been_opened
                     self.do_hint_opened = true
                     self.been_opened    = false
@@ -1806,9 +1828,8 @@ function M.install()
         -- Redraw collection mark at bottom-right (banner mode only).
         -- orig_paintTo was prevented from drawing at top-right (menu.name spoofed).
         if _progress_mode == "banner" and not self.is_directory
-                and self.filepath
                 and self.menu and _saved_menu_name ~= nil and _saved_menu_name ~= "collections"
-                and ReadCollection and ReadCollection:isFileInCollections(self.filepath) then
+                and self._fc_in_collection then
             local cm_size   = _fc_coll_sz
             local cm_widget = _fc_coll_widget
             if cm_size and cm_widget then
@@ -1892,26 +1913,27 @@ function M.install()
             end
         end
 
-        -- Progress pentagon badge (top-right).
-        -- Drawn directly onto bb so pixels outside the pentagon are never written.
+        -- Progress bookmark badge (top-right).
+        -- Drawn directly onto bb so pixels outside the bookmark are never written.
         -- Top edge flush with the cover FrameContainer top (same as modules).
         if self._fc_overlay_progress then
             local prog_desc = self._fc_progress_bb
             if prog_desc then
                 local fr     = prog_desc.border
                 local rect_w = prog_desc.bw + 2 * fr
+                local inset  = math.floor(math.min(fw, fh) * CoverWidgets.PROGRESS_INSET)
                 local badge_x
                 if BD.mirroredUILayout() then
-                    badge_x = fx + _BADGE_RIGHT_INSET
+                    badge_x = fx + inset
                 else
-                    badge_x = fx + fw - rect_w - _BADGE_RIGHT_INSET
+                    badge_x = fx + fw - rect_w - inset
                 end
                 CoverWidgets.drawProgressBadge(bb, badge_x, fy, prog_desc)
             end
         end
 
         -- "New" badge / ribbon (top-right).
-        -- Not shown when the progress pentagon is active for this item.
+        -- Not shown when the progress bookmark is active for this item.
         if self._fc_overlay_new then
             local has_progress_badge = self._fc_overlay_progress and self._fc_progress_bb
             if not has_progress_badge then
@@ -1948,13 +1970,6 @@ function M.install()
                     CoverWidgets.paintCornerRibbon(bb,
                         cover_left, cover_right, fy, fh,
                         span, band_thick, _("New"), font_sz, self._fc_new_color)
-                    -- Repaint cover border over ribbon so it isn't obscured.
-                local brd = SUIStyle.BADGE_BORDER_SZ
-                    if brd > 0 then
-                        local bclr = SUIStyle.COLOR.text_primary
-                        bb:paintRect(cover_left,  fy, fw,  brd,  bclr)  -- top edge
-                        bb:paintRect(cover_right - brd, fy, brd, fh, bclr)  -- right edge
-                    end
                 end
             end
         end
@@ -2010,14 +2025,11 @@ function M.install()
 
     local orig_free = MosaicMenuItem.free
     function MosaicMenuItem:free()
-        if self._fc_progress_bb and self._fc_progress_bb.text_widget then
-            self._fc_progress_bb.text_widget:free()
-            self._fc_progress_bb.text_widget = nil
-        end
-        self._fc_progress_bb = nil
-        if self._fc_pages_widget  then self._fc_pages_widget:free();  self._fc_pages_widget  = nil end
-        if self._fc_series_widget then self._fc_series_widget:free(); self._fc_series_widget = nil end
-        if self._fc_new_widget    then self._fc_new_widget:free();    self._fc_new_widget    = nil end
+        -- Badge widgets are shared: dropped, never freed.
+        self._fc_progress_bb   = nil
+        self._fc_pages_widget  = nil
+        self._fc_series_widget = nil
+        self._fc_new_widget    = nil
         self._fc_overlay_new = nil
         if self._simpleui_strip_bb      then self._simpleui_strip_bb:free();      self._simpleui_strip_bb      = nil end
         self._simpleui_strip_data = nil
@@ -2399,6 +2411,7 @@ function M.uninstall()
 
     CoverFinder.clearCache()
     CoverWidgets.clearLabelMetricsCache()
+    CoverWidgets.clearBadgeCache()
     RasterCache.clear()
     FanCards.clear()
 

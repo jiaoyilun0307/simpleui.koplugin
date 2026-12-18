@@ -1516,9 +1516,12 @@ end
 -- Global border thickness for all frames and elements
 M.BORDER_SZ   = math.max(1, Screen:scaleBySize(1))
 
--- Border of every badge (and thickness of the book cover borders)
+-- Thickness of the book cover borders, and border of the percentage circle
 M.BADGE_BORDER_SZ  = require("ui/size").border.thin
 M.BADGE_BORDER_CLR = M.COLOR.text_primary
+-- Outline of the badges drawn over a cover, as thick as the cover's border. It takes the badge's text
+-- colour, so the shape stands out on covers as dark, or as light, as its fill.
+M.BADGE_OUTLINE_SZ = M.BADGE_BORDER_SZ
 
 -- Height of the progress bars shown by the modules and the Quick Settings panel
 M.PROGRESS_BAR_H = Screen:scaleBySize(8)
@@ -1528,7 +1531,7 @@ M.PROGRESS_MARK_W    = Screen:scaleBySize(2)
 M.PROGRESS_MARK_OVER = Screen:scaleBySize(4)
 
 -- Global size trim applied on top of every corner-badge scale (progress
--- pentagon, pages, series index, new book) — both the Style badges
+-- bookmark, pages, series index, new book) — both the Style badges
 -- (features/sui_cover_elements.lua's getScale) and the
 -- book-grid modules' badges (engines/sui_book_grid.lua's
 -- GridRenderer.getBadgeScale). Baked in here, instead of into either
