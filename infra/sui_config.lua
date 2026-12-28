@@ -86,8 +86,6 @@ M.ICON = {
     author         = "nerd:E712",  -- person           (SUIStyle.author)
     series         = "nerd:E7BA",  -- stacked books    (SUIStyle.series)
     tags           = "nerd:EBF8",  -- tag              (SUIStyle.tags)
-    nav_prev       = "nerd:E840",  -- chevron left
-    nav_next       = "nerd:E841",  -- chevron right
     ko_home        = "nerd:ED9F",  -- house outline
     ko_star        = "nerd:EBD1",  -- star outline
     ko_wifi        = "nerd:ECA8",  -- wifi             (SUIStyle.wifi)
@@ -144,6 +142,7 @@ M.ALL_ACTIONS = {
       browsemeta_mode = "series" },
     { id = "browse_tags",      label = _("Tags"),             icon = M.ICON.tags,
       browsemeta_mode = "tags" },
+    { id = "launcher",         label = _("Launcher"),         icon = M.ICON.group       },
 }
 
 M.ACTION_BY_ID = {}

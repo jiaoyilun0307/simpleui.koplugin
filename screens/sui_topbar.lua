@@ -700,13 +700,17 @@ function M.registerTouchZones(plugin, fm_self)
             id          = "navbar_topbar_hold_start",
             ges         = "hold",
             screen_zone = topbar_zone,
-            handler     = function(_ges) return true end,
+            handler     = function(ges)
+                _getCore().startHold("topbar", ges)
+                return true
+            end,
         },
         {
             id          = "navbar_topbar_hold_settings",
             ges         = "hold_release",
             screen_zone = topbar_zone,
             handler = function(_ges)
+                if not _getCore().takeHold("topbar") then return false end
                 if not SUISettings:nilOrTrue("simpleui_topbar_settings_on_hold") then
                     return true
                 end
