@@ -17298,3 +17298,36 @@ msgstr "Shows \\"Page X of Y\\" in the title bar subtitle when browsing the libr
 
 msgid "read"
 msgstr "read"
+
+msgid "Add"
+msgstr "添加"
+
+msgid "Add the plugins you want to open from here."
+msgstr "Add the plugins you want to open from here."
+
+msgid "Change icon"
+msgstr "[待翻译] Change icon"
+
+msgid "Choose folder…"
+msgstr "正在Choose folder…"
+
+msgid "Home Folder"
+msgstr "Home Folder"
+
+msgid "Launcher"
+msgstr "[待翻译] Launcher"
+
+msgid "Lock home folder"
+msgstr "[待翻译] Lock home folder"
+
+msgid "Plugins"
+msgstr "[待翻译] Plugins"
+
+msgid "Plugins that only work with a book open are listed while reading."
+msgstr "Plugins that only work with a book open are listed while reading."
+
+msgid "Simple UI: Launcher"
+msgstr "Simple UI: Launcher"
+
+msgid "Tools"
+msgstr "[待翻译] Tools"
