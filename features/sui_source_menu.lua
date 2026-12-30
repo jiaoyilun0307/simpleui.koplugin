@@ -12,10 +12,10 @@
 --       Sort and Arrange rows of a collection source.
 --         params  the source params, or a function returning them, read
 --                 when a row is used
---         opts.sort       { get, set } of the sort state, a { mode, sig } table
 --         opts.separator  optional; draws a separator below the Sort row
 --   SourceMenu.optionItems(ctx_menu, source_id, values)
---       One checkable row per option of the source.
+--       One checkable row per option of the source, except those that depend
+--       on a module that is not enabled on the screen.
 --         values  { get(key) -> value | nil, set(key, value) }; nil reads as
 --                 the default of the option
 --   SourceMenu.excludeCurrentItems(ctx_menu)
@@ -25,8 +25,6 @@
 --       "Hidden books" and "Hidden folders" submenus: one checkable row per
 --       book or folder hidden from the reading history; each disabled while
 --       nothing of its kind is hidden.
---   SourceMenu.keyedState(key)       -> { get, set }
---       Sort state stored under a settings key.
 
 local BD                = require("ui/bidi")
 local filemanagerutil   = require("apps/filemanager/filemanagerutil")
@@ -34,24 +32,19 @@ local GridRenderer      = require("engines/sui_book_grid")
 local CollectionArrange = require("features/sui_collection_arrange")
 local SH                = require("modules/sui_module_books_shared")
 local Sources           = require("engines/sui_book_sources")
-local SUISettings       = require("infra/sui_store")
 local VirtualPaths      = require("infra/sui_virtual_paths")
 
 local SourceMenu = {}
-
--- Key of the sort state within the values store of makeItems.
-local SORT_STATE = "sort_state"
 
 local function resolve(value)
     if type(value) == "function" then return value() end
     return value
 end
 
-function SourceMenu.keyedState(key)
-    return {
-        get = function() return SUISettings:readSetting(key) end,
-        set = function(state) SUISettings:saveSetting(key, state) end,
-    }
+local function isModuleEnabled(id, pfx)
+    local Registry = require("modules/sui_moduleregistry")
+    local mod = Registry.get(id)
+    return mod ~= nil and Registry.isEnabled(mod, pfx)
 end
 
 function SourceMenu.collectionItems(ctx_menu, source_id, params, opts)
@@ -65,11 +58,9 @@ function SourceMenu.collectionItems(ctx_menu, source_id, params, opts)
         GridRenderer.makeSortMenuItem{
             _lc         = ctx_menu._,
             refresh     = ctx_menu.refresh,
-            getState    = opts.sort.get,
-            setState    = opts.sort.set,
             getCollName = name,
             getCount    = function() return #list() end,
-            separator   = opts.separator,
+            separator   = opts and opts.separator,
             onSorted    = collection.onReordered and function() collection.onReordered(list()) end,
         },
         CollectionArrange.makeMenuItem{
@@ -94,24 +85,24 @@ function SourceMenu.optionItems(ctx_menu, source_id, values)
             if value == nil then value = option.default end
             return value == true
         end
-        items[#items + 1] = {
-            text           = option.label(),
-            checked_func   = current,
-            keep_menu_open = true,
-            callback       = function()
-                values.set(option.key, not current())
-                ctx_menu.refresh()
-            end,
-        }
+        if not option.requires or isModuleEnabled(option.requires, ctx_menu.pfx or "") then
+            items[#items + 1] = {
+                text           = option.label(),
+                checked_func   = current,
+                keep_menu_open = true,
+                callback       = function()
+                    values.set(option.key, not current())
+                    ctx_menu.refresh()
+                end,
+            }
+        end
     end
     return items
 end
 
 function SourceMenu.excludeCurrentItems(ctx_menu)
-    local pfx      = ctx_menu.pfx or ""
-    local Registry = require("modules/sui_moduleregistry")
-    local currently = Registry.get("currently")
-    if not (currently and Registry.isEnabled(currently, pfx)) then return {} end
+    local pfx = ctx_menu.pfx or ""
+    if not isModuleEnabled("currently", pfx) then return {} end
     return {
         {
             text           = ctx_menu._("Hide Currently Reading book"),
@@ -178,12 +169,7 @@ end
 
 function SourceMenu.makeItems(ctx_menu, source_id, params, values)
     local source = Sources.get(source_id)
-    local items  = SourceMenu.collectionItems(ctx_menu, source_id, params, {
-        sort = {
-            get = function() return values.get(SORT_STATE) end,
-            set = function(state) values.set(SORT_STATE, state) end,
-        },
-    })
+    local items  = SourceMenu.collectionItems(ctx_menu, source_id, params)
     for _i, item in ipairs(SourceMenu.optionItems(ctx_menu, source_id, values)) do
         items[#items + 1] = item
     end

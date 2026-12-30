@@ -838,40 +838,20 @@ local function buildRecentFps(ctx, show_fin)
     return fps
 end
 
+-- The whole list, cached apart from the one of the To Be Read row, which may
+-- leave the current book out.
 local function buildTBRFps(ctx)
-    if not ctx._tbr_fps then
-        local tbr = require("modules/sui_module_tbr")
-        ctx._tbr_fps = tbr.getTBRList()
+    if not ctx._coverdeck_tbr_fps then
+        require("engines/sui_book_grid").registerRowCache("_coverdeck_tbr_fps")
+        ctx._coverdeck_tbr_fps = require("modules/sui_module_tbr").getTBRList()
     end
-    return _prioritizeCurrent(ctx._tbr_fps, ctx.current_fp)
+    return _prioritizeCurrent(ctx._coverdeck_tbr_fps, ctx.current_fp)
 end
 
 local function buildCollectionFps(coll_name, ctx, show_fin)
-    local ok_rc, rc = pcall(require, "readcollection")
-    if not (ok_rc and rc) then return {} end
-    -- Read the in-process singleton directly, without rc:_read(): that call
-    -- reloads collections from disk and can wipe in-memory-only changes the
-    -- native Collections UI hasn't flushed yet.
-    local coll = rc.coll and rc.coll[coll_name]
-    if not coll then return {} end
-
-    local list = {}
-    local lfs = require("libs/libkoreader-lfs")
-    for fp, info in pairs(coll) do
-        local ok_attr, attr = pcall(lfs.attributes, fp, "mode")
-        local exists = ok_attr and attr == "file"
-        if exists and (show_fin or not _isBookDone(ctx, fp)) then
-            list[#list + 1] = {
-                filepath = fp,
-                order = (type(info) == "table" and info.order) or 9999
-            }
-        end
-    end
-    table.sort(list, function(a, b) return (a.order or 9999) < (b.order or 9999) end)
-
     local raw_fps = {}
-    for i = 1, #list do
-        raw_fps[i] = list[i].filepath
+    for _i, fp in ipairs(require("engines/sui_book_grid").getCollectionFileList(coll_name)) do
+        if show_fin or not _isBookDone(ctx, fp) then raw_fps[#raw_fps + 1] = fp end
     end
     return _prioritizeCurrent(raw_fps, ctx.current_fp)
 end
