@@ -365,6 +365,15 @@ local function _installItemCache()
         end)
     end
 
+    -- Folder rows of the library take their count from the cover finder, once drawn.
+    local orig_getMenuItemMandatory = FileChooser.getMenuItemMandatory
+    HookState.add(state, FileChooser, "getMenuItemMandatory", function(fc, item, collate)
+        if collate or fc.name ~= "filemanager" then
+            return orig_getMenuItemMandatory(fc, item, collate)
+        end
+        return CoverFinder.deferFolderMandatory(fc, item)
+    end)
+
     local _orig_genItemTableFromPath = FileChooser.genItemTableFromPath
 
     HookState.add(state, FileChooser, "genItemTableFromPath", function(fc, path)
@@ -410,15 +419,6 @@ end
 -- than moving into the series-grouping module).
 function M.invalidateItemTableCache()
     _itc_invalidate()
-end
-
--- Flushes every disk-derived cover cache: the .cover.* file cache, folder
--- listings and cover misses (sui_cover_finder.lua) and the font-size cache
--- (sui_cover_widgets.lua). Called
--- after the library changes on disk (books added/removed) — see
--- sui_series_grouping.lua's refreshPath override.
-function M.clearCoverFinderCache()
-    CoverFinder.clearCache()
 end
 
 -- ---------------------------------------------------------------------------
@@ -998,8 +998,7 @@ local function _folderCountLine(item)
     local star = false
     if not books then
         if not (menu and menu.getList and entry.path and _isRealFolder(entry)) then return nil end
-        local sub_dirs, files = menu:getList(entry.path)
-        books, dirs = #files, #sub_dirs
+        books, dirs = CoverFinder.countEntries(menu, entry.path)
         star = menu.ui and menu.ui.folder_shortcuts
             and menu.ui.folder_shortcuts:hasFolderShortcut(entry.path, true) or false
     end
@@ -1316,6 +1315,8 @@ function M.install()
     if not MosaicMenuItem then return end
     if rawget(MosaicMenuItem, MOSAIC_STATE) then return end
 
+    local BookStatus = require("infra/sui_book_status")
+
     local ok_bim, BookInfoManager = pcall(require, "bookinfomanager")
     if not ok_bim or not BookInfoManager then return end
 
@@ -1490,7 +1491,7 @@ function M.install()
             -- may have set it to false incorrectly. Re-apply the exact condition
             -- from mosaicmenu.lua; only force true, never false.
             if not self.show_progress_bar and self.percent_finished
-                    and self.status ~= "complete"
+                    and self.status ~= "complete" and self.status ~= "dnf"
                     and BookInfoManager:getSetting("show_progress_in_mosaic") then
                 self.show_progress_bar = true
             end
@@ -1570,14 +1571,13 @@ function M.install()
                     "#" .. series_index, false, cell_min, badges.color_series, false, badge_scale)
             end
 
+            -- A book counts as opened whenever percent_finished is non-nil (even
+            -- 0%, not yet advanced past page 1) or its status is a marked one.
+            local opened = self.percent_finished ~= nil or BookStatus.isMarked(self.status)
+
             -- Progress bookmark: only for books that have been opened.
             if self._fc_overlay_progress then
-                -- Show the progress badge whenever percent_finished is non-nil
-                -- (even 0%), or status is complete/abandoned. This correctly
-                -- handles books opened but not yet advanced past page 1.
-                local has_progress = (self.percent_finished ~= nil)
-                    or (self.status == "complete") or (self.status == "abandoned")
-                if has_progress then
+                if opened then
                 local eff_size = math.max(8, math.floor(
                     math.min(self.width or 40, self.height or 40) * 0.14 * badge_scale))
                     local prog_desc = CoverWidgets.buildProgressBadgeDesc(
@@ -1587,15 +1587,13 @@ function M.install()
                 end
             end
 
-            -- "New" badge: unread books (percent_finished nil).
+            -- "New" badge: books never opened.
             -- The type is read once per update and stored on the item so paintTo
             -- doesn't need to read it on every frame.
             local _new_mode = badges.new_mode
             self._fc_new_mode = _new_mode
             if _new_mode then
-                local is_unread = (self.percent_finished == nil)
-                    and (self.status ~= "complete") and (self.status ~= "abandoned")
-                if is_unread then
+                if not opened then
                     self._fc_new_color = badges.color_new
                     if _new_mode == "badge" then
                         local cell_min = math.min(self.width or 40, self.height or 40)
@@ -2075,9 +2073,9 @@ function M.install()
         end
 
         local orig_lm_update = ListMenuItem.update
-        local function updateFolderCover(self, ...)
-            orig_lm_update(self, ...)
-
+        -- Replaces the native content of a folder row: its covers, or its text
+        -- when the view shows none.
+        local function drawFolderRow(self)
             if self.menu and not self.do_cover_image and _isFolderRow(self.entry) then
                 self:_setListFolderText()
                 return
@@ -2155,12 +2153,22 @@ function M.install()
                 local empty = _showsEmpty(entry, plan)
                 self:_setListFolderCover(nil, empty and _("Empty folder") or name)
             end
-        end -- updateFolderCover
+        end -- drawFolderRow
+
+        local function updateNativeRow(self, ...)
+            orig_lm_update(self, ...)
+            drawFolderRow(self)
+        end
 
         function ListMenuItem:update(...)
             _stripListFolderSlash(self)
-            updateFolderCover(self, ...)
-            self:_setListBookRow()
+            local record
+            if _isFolderRow(self.entry) then
+                ListRows.updateFolderBare(self, orig_lm_update, drawFolderRow)
+            else
+                record = ListRows.updateBare(self, BookInfoManager, updateNativeRow, ...)
+            end
+            self:_setListBookRow(record)
             if self.menu and self.menu.name == "filemanager" and not M.getHintOpened() then
                 self.do_hint_opened = false
             end
@@ -2249,14 +2257,15 @@ function M.install()
         -- Redraws a known book's row in the list style of the folder rows. Rows
         -- showing the file name and books whose metadata is ignored show the
         -- file name as the title. The native row stays for books still loading,
-        -- deleted files and unsupported files.
-        function ListMenuItem:_setListBookRow()
+        -- deleted files and unsupported files. `record` is the book's record when
+        -- already read.
+        function ListMenuItem:_setListBookRow(record)
             self._fc_fade = nil
             if self.is_directory or self.file_deleted
                     or not (self.bookinfo_found and self.filepath and self.menu) then
                 return
             end
-            local bookinfo = BookInfoManager:getBookInfo(self.filepath, self.do_cover_image)
+            local bookinfo = record or BookInfoManager:getBookInfo(self.filepath, self.do_cover_image)
             if not bookinfo then return end
             -- The cover buffer is a fresh copy; the widget that takes it frees it.
             if bookinfo.unsupported then
