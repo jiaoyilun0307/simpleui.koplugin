@@ -70,7 +70,7 @@ local Font            = require("ui/font")
 local Geom            = require("ui/geometry")
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local HorizontalSpan  = require("ui/widget/horizontalspan")
-local OverlapGroup    = require("ui/widget/overlapgroup")
+local OverlapGroup    = require("infra/sui_overlap_group")
 local FrameContainer  = require("ui/widget/container/framecontainer")
 local RightContainer  = require("ui/widget/container/rightcontainer")
 local VerticalGroup   = require("ui/widget/verticalgroup")
@@ -859,11 +859,8 @@ local function makeInstance(inst_id)
                 ctx_menu = ctx_menu,
                 title    = _lc("Tabs"),
                 labels   = {
-                    action  = _lc("Arrange Tabs"),
-                    header  = _lc("Tabs"),
-                    empty   = _lc("No tabs."),
-                    too_few = _lc("Add at least 2 tabs to arrange."),
-                    add     = _lc("Add Tab"),
+                    empty = _lc("No tabs."),
+                    add   = _lc("Add Tab"),
                 },
                 getEntries = function()
                     local entries = {}

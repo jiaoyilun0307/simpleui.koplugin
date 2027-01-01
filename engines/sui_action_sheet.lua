@@ -187,7 +187,6 @@
 
 local CenterContainer = require("ui/widget/container/centercontainer")
 local Font            = require("ui/font")
-local FrameContainer  = require("ui/widget/container/framecontainer")
 local RoundedFrame    = require("infra/sui_backdrop").RoundedFrame
 local Geom            = require("ui/geometry")
 local InputContainer  = require("ui/widget/container/inputcontainer")
@@ -196,7 +195,7 @@ local HorizontalSpan  = require("ui/widget/horizontalspan")
 local InputText       = require("ui/widget/inputtext")
 local LeftContainer   = require("ui/widget/container/leftcontainer")
 local LineWidget      = require("ui/widget/linewidget")
-local OverlapGroup    = require("ui/widget/overlapgroup")
+local OverlapGroup    = require("infra/sui_overlap_group")
 local RightContainer  = require("ui/widget/container/rightcontainer")
 local Size            = require("ui/size")
 local TextBoxWidget   = require("ui/widget/textboxwidget")

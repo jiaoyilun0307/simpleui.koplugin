@@ -23,10 +23,10 @@
 --   features/sui_quickactions.lua — QA.showIconPicker's "Browse…" button,
 --     opened with path = QA.getIconsDir(), extensions = SUIStyle's
 --     SUPPORTED_ICON_EXTS, show_thumbnails = true (default).
---   screens/sui_menu.lua — the "Select Wallpaper" submenu's "Browse…"
+--   screens/settings/sui_wallpaper_menu.lua — the "Select Wallpaper" submenu's "Browse…"
 --     entry, extensions = SUIWallpaper.SUPPORTED_WALLPAPER_EXTS,
 --     show_thumbnails = true (default).
---   screens/sui_menu.lua — the "Install pack from ZIP" submenu's
+--   screens/settings/sui_icons_menu.lua — the "Install pack from ZIP" submenu's
 --     "Browse…" entry, extensions = {zip=true}, show_thumbnails = false.
 --   features/library/cover_editor/sui_cover_window.lua — "Choose from
 --     device" of the Book cover window, extensions = DocumentRegistry.image_ext.
@@ -199,6 +199,7 @@ local function _injectThumbnail(item_widget, filepath, thumb_size, center_y)
             overlap_offset = { 0, center_y },
         })
         og._size = nil
+        og.paintTo = require("infra/sui_overlap_group").keepOffsets(og.paintTo)
     end)
     if not ok then
         logger.warn("simpleui/asset_browser: thumbnail injection failed, showing no preview:", err)
