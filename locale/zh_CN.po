@@ -17331,3 +17331,12 @@ msgstr "Simple UI: Launcher"
 
 msgid "Tools"
 msgstr "[待翻译] Tools"
+
+msgid "Abandoned – 1 page"
+msgstr "Abandoned – 1 page"
+
+msgid "Books on hold"
+msgstr "[待翻译] Books on hold"
+
+msgid "on hold"
+msgstr "on hold"
