@@ -8,6 +8,8 @@ local Config          = require("infra/sui_config")
 local Text            = require("infra/sui_text")
 local SUIStreak       = require("infra/stats/sui_stats_streak")
 local Ledger          = require("infra/stats/sui_stats_ledger")
+local Clock           = require("infra/stats/sui_stats_clock")
+local Days            = require("infra/stats/sui_stats_days")
 local DateNames       = require("infra/sui_datenames")
 
 local Data = {}
@@ -27,7 +29,8 @@ end
 -- ---------------------------------------------------------------------------
 -- Kept per-year; cleared when the window is closed.
 -- _ri_cache[year] = { yearly_stats, monthly_data }
--- _ri_cache.periods / .alltime: the period figures of the session.
+-- _ri_cache.periods / .alltime / .records: the period figures and the reading
+-- records of the session.
 -- _ledger: the stats ledger snapshot (infra/stats/sui_stats_ledger) the Reading
 -- Insights and Streak windows read their daily history from, taken once per
 -- window session.
@@ -48,7 +51,7 @@ end
 
 -- Returns { min_year, max_year } of the recorded reading.
 local function _riGetYearRange()
-    local current_year = tonumber(os.date("%Y"))
+    local current_year = tonumber(os.date("%Y", Clock.now()))
     local ledger = _getLedger()
     local min_year, max_year = ledger and ledger:yearRange()
     return { min_year = min_year or current_year, max_year = max_year or current_year }
@@ -58,8 +61,8 @@ end
 local function _riGetYearlyStats(year)
     local ledger = _getLedger()
     if not ledger then return { days = 0, pages = 0, duration = 0 } end
-    local days, duration = ledger:yearTotals(year)
-    return { days = days, pages = ledger:pagesInYear(year) or 0, duration = duration }
+    local days, duration, pages = ledger:yearTotals(year)
+    return { days = days, pages = pages, duration = duration }
 end
 
 -- Returns an array[1..12] of { month="YYYY-MM", days=N, hours=H,
@@ -108,7 +111,7 @@ local function _riGetStreaks()
         -- so both feed the same days into the sui_stats_streak walks.
         local dates = ledger:activeDates()
 
-        local today     = os.date("%Y-%m-%d")
+        local today     = Clock.today()
         local yesterday = SUIStreak.prevDay(today)
 
         -- Current and best streaks both go through the shared sui_stats_streak walks
@@ -155,8 +158,8 @@ local function _riGetStreaks()
             return false
         end
 
-        local cur_wk  = os.date("%G-%V")
-        local now_t   = os.date("*t")
+        local cur_wk  = os.date("%G-%V", Clock.now())
+        local now_t   = os.date("*t", Clock.now())
         local last_wk = os.date("%G-%V", os.time{ year = now_t.year, month = now_t.month, day = now_t.day - 7, hour = 12 })
 
         -- Week streak entries are {first_ts, last_ts}: [1] marks the current
@@ -200,7 +203,7 @@ local function _periodTotals()
     if not _ri_cache.periods then
         local ledger = _getLedger()
         local SP = require("infra/stats/sui_stats_provider")
-        _ri_cache.periods = ledger and SP.periodTotals(ledger, os.date("*t"))
+        _ri_cache.periods = ledger and SP.periodTotals(ledger, os.date("*t", Clock.now()))
             or { today_secs = 0, today_pages = 0, week_secs = 0, week_pages = 0,
                  avg_secs = 0, avg_pages = 0, month_secs = 0, month_pages = 0 }
     end
@@ -214,7 +217,6 @@ local function _riGetTodayStats()
 end
 
 -- Returns { hours=N, pages=N, book_count=N } across all recorded history.
--- Pages are the sum of the distinct pages of each year.
 local function _riGetAllTimeStats()
     if _ri_cache["alltime"] then return _ri_cache["alltime"] end
     local r = { hours = 0, pages = 0, book_count = 0 }
@@ -222,20 +224,23 @@ local function _riGetAllTimeStats()
     local ledger = _getLedger()
     if ledger then
         r.hours = math.floor(ledger:totalSeconds() / 3600)
-        local year_range = _riGetYearRange()
-        for y = year_range.min_year, year_range.max_year do
-            r.pages = r.pages + (ledger:pagesInYear(y) or 0)
-        end
+        r.pages = ledger:totalPages()
     end
 
-    local ok_sp, SP = pcall(require, "infra/stats/sui_stats_provider")
-    if ok_sp and SP and SP.get then
-        local s = SP.get(nil, os.date("%Y"), true)
-        r.book_count = s and s.books_total or 0
-    end
+    local _in_year, total = require("infra/stats/sui_stats_finished").countFinishedBooks(os.date("%Y"))
+    r.book_count = total
 
     _ri_cache["alltime"] = r
     return r
+end
+
+-- Best day, week and month of the recorded history (see Days.records).
+local function _riGetRecords()
+    if not _ri_cache.records then
+        local ledger = _getLedger()
+        _ri_cache.records = Days.records(ledger and ledger.list or {})
+    end
+    return _ri_cache.records
 end
 
 -- ---------------------------------------------------------------------------
@@ -322,6 +327,7 @@ Data.getYearRange     = _riGetYearRange
 Data.getStreaks       = _riGetStreaks
 Data.getTodayStats    = _riGetTodayStats
 Data.getPeriodStats   = _riGetPeriodStats
+Data.getRecords       = _riGetRecords
 Data.getActivity      = _riGetActivity
 Data.getActivityYears = _riGetActivityYears
 Data.getOrFetchYear   = _riGetOrFetchYear
