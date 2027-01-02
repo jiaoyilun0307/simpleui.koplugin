@@ -17340,3 +17340,30 @@ msgstr "[待翻译] Books on hold"
 
 msgid "on hold"
 msgstr "on hold"
+
+msgid "Best day"
+msgstr "[待翻译] Best day"
+
+msgid "Best month"
+msgstr "[待翻译] Best month"
+
+msgid "Best week"
+msgstr "[待翻译] Best week"
+
+msgid "Day"
+msgstr "[待翻译] Day"
+
+msgid "Month"
+msgstr "[待翻译] Month"
+
+msgid "No reading on this day"
+msgstr "[待翻译] No reading on this day"
+
+msgid "The file of this book was not found."
+msgstr "The file of this book was not found."
+
+msgid "Week"
+msgstr "[待翻译] Week"
+
+msgid "Years"
+msgstr "[待翻译] Years"
